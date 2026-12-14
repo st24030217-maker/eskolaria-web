@@ -1,0 +1,27 @@
+export default function Portada() {
+  return (
+    <section className="hero" id="inicio">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <div className="kicker rv">ERP escolar · Hecho en México</div>
+          <h1 className="display hero-t" aria-label="Comunicación educativa a través de la tecnología.">
+            <span className="w"><span style={{ '--i': "0" }}>Comunicación</span></span><br />{" "}<span className="w"><span className="m" style={{ '--i': "1" }}>educativa</span></span>{" "}<span className="w"><span className="ghost-k" style={{ '--i': "2" }}><img src="/assets/isotipo.png" alt="" /></span></span><br />{" "}<span className="w"><span style={{ '--i': "3" }}>a</span></span>{" "}<span className="w"><span style={{ '--i': "3" }}>través</span></span>{" "}<span className="w"><span style={{ '--i': "4" }}>de</span></span>{" "}<span className="w"><span style={{ '--i': "4" }}>la</span></span><br />{" "}<span className="w"><span className="r" style={{ '--i': "5" }}>tecnología.</span></span>
+          </h1>
+          <div className="rv d2">
+            <p>Plataforma y App Móvil de gestión para servicios escolares.</p>
+            <div className="actions">
+              <a className="btn btn-red mag" href="#contacto">Comienza tu prueba gratuita ahora{" "}<span className="arr">→</span></a>{" "}<a className="btn btn-line" href="#nosotros">Saber más</a>
+            </div>
+          </div>
+        </div>
+        <div className="stage rv d3">
+          <figure className="browser">
+            <div className="bbar" aria-hidden="true"><i /><i /><i /></div>
+            <img src="/assets/capturas/web-grados.png" alt="Eskolaria en la web: catálogo de grados por nivel escolar" width="1868" height="956" />
+          </figure>
+          <img className="hand" src="/assets/capturas/app-pagos-mano.png" alt="EskolariApp en el celular: pagos pendientes de colegiatura con saldo, descuento y recargo" width="726" height="709" />
+        </div>
+      </div>
+    </section>
+  );
+}

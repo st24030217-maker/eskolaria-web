@@ -1,0 +1,78 @@
+/* Comportamiento general de las páginas: aparición al hacer scroll, encabezado,
+   barra de progreso, línea del día, botones magnéticos y tarjetas con inclinación 3D.
+   Devuelve una función que lo apaga todo (para el desmontaje de React). */
+export function initSite() {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const off = [];
+
+  /* Aparición al entrar en pantalla (lo que no maneja scrollFx) */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv, .kicker').forEach(el => io.observe(el));
+  off.push(() => io.disconnect());
+
+  /* Línea del día: resalta el momento actual */
+  const slots = $$('.slot');
+  const DAY = [[6, 8], [8, 11], [11, 13], [13, 15], [15, 18], [18, 21], [21, 24]];
+  let lastIdx = -2;
+  const tick = () => {
+    let h = new Date().getHours(); if (h < 6) h += 24;
+    const i = DAY.findIndex(([a, b]) => h >= a && h < b);
+    if (i !== lastIdx) { lastIdx = i; slots.forEach((s, k) => s.classList.toggle('live', k === i)); }
+  };
+  if (slots.length) { tick(); const t = setInterval(tick, 60000); off.push(() => clearInterval(t)); }
+
+  if (!reduce) {
+    const hdr = $('#hdr'), bar = $('#progress'), ghost = $('#ghost'), rail = $('#rail'), tl = $('#timeline'), pay = $('#pagos');
+    let lastY = scrollY, raf = 0;
+    const frame = () => {
+      const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
+      if (hdr) {
+        hdr.classList.toggle('solid', y > 40);
+        hdr.classList.toggle('hide', dy > 4 && y > 400);
+        if (dy < -4) hdr.classList.remove('hide');
+      }
+      if (bar) bar.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - vh)})`;
+      if (tl && rail) {
+        const tr = tl.getBoundingClientRect(), mark = vh * .6;
+        rail.style.transform = `scaleY(${Math.min(1, Math.max(0, (mark - tr.top) / tr.height))})`;
+        slots.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top + 40 < mark));
+      }
+      const pr = pay && ghost ? pay.getBoundingClientRect() : null;
+      if (pr && pr.bottom > 0 && pr.top < vh) {
+        const p = (vh - pr.top) / (vh + pr.height);
+        ghost.style.transform = `translate(${(.2 - p) * 60}vw, -50%)`;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    off.push(() => cancelAnimationFrame(raf));
+
+    if (fine) {
+      const on = (el, type, fn) => { el.addEventListener(type, fn); off.push(() => el.removeEventListener(type, fn)); };
+      /* Inclinación 3D con brillo en tarjetas */
+      $$('.tilt').forEach(c => {
+        on(c, 'mousemove', e => {
+          const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          c.style.transform = `rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 10}deg) translateY(-6px)`;
+          c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
+        });
+        on(c, 'mouseleave', () => { c.style.transform = ''; });
+      });
+      /* Botones magnéticos */
+      $$('.mag').forEach(b => {
+        on(b, 'mousemove', e => {
+          const r = b.getBoundingClientRect();
+          b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+        });
+        on(b, 'mouseleave', () => { b.style.transform = ''; });
+        b.style.transition = 'background .2s, color .2s, border-color .2s, transform .35s cubic-bezier(.2,.8,.2,1)';
+      });
+    }
+  }
+
+  return () => off.forEach(f => f());
+}
