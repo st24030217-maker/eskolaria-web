@@ -779,10 +779,22 @@
   .f-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:70px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
   .f-bottom nav{display:flex;gap:22px}
 
+  /* detalles */
+  .sec.bone .kicker{background:var(--canvas)}
+  .display,.form h3,.fcard h3,.qa summary{text-wrap:balance}
+  .sec-head p,.cta p,.fcard p,.quote blockquote,.crm-item p{text-wrap:pretty}
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .cinfo{grid-auto-rows:1fr}
+  .row{border-top:0}
+  .row::after{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--ash);transition:opacity .3s}
+  .row:hover::after,.row:focus-visible::after{opacity:0}
+  .row:focus-visible{box-shadow:inset 0 0 0 2px var(--aub)}
+
   @media (max-width:980px){
     .sec{padding:100px 0}
     .sec-head,.crm,.palm,.contact{grid-template-columns:1fr}
     .sec-head p{justify-self:start}
+    .sec-head{gap:22px;margin-bottom:48px}
     .fgrid,.fgrid.five,.quotes{grid-template-columns:1fr 1fr}
     .fgrid.five>*{grid-column:auto!important}
     .counts{grid-template-columns:1fr 1fr 1fr}
@@ -801,7 +813,8 @@
     .qa details p{padding-right:0}
     .f-grid{grid-template-columns:1fr}
     .tabs{display:flex}
-    .tabs button{flex:1;padding:11px 12px}
+    .tabs button{flex:1;padding:11px 8px;font-size:14px;white-space:nowrap}
+    .stores .store{min-width:196px;justify-content:center}
   }
 </style>
 </head>
@@ -1476,16 +1489,23 @@
   const counts = $$('.count b').map(b => ({el: b.closest('.count'), node: b.firstChild, n: parseInt(b.firstChild.nodeValue, 10)}));
   const hero = document.querySelector('.hero'), mega = document.querySelector('.mega'), pay = document.querySelector('.pay');
   /* inercia: cada valor se desliza hacia su objetivo en vez de saltar (suave pero igual de marcado) */
-  const K = .085, glide = (cur, target) => Math.abs(target - cur) < .0004 ? target : cur + (target - cur) * K;
+  /* la inercia depende del tiempo, no de los fps: se siente igual en 60 Hz, 120 Hz o un celular lento */
+  let k = .13, last = performance.now();
+  const glide = (cur, target) => Math.abs(target - cur) < .0004 ? target : cur + (target - cur) * k;
+  /* Cada bloque empieza a aparecer al asomarse por abajo y termina cuando su borde superior
+     llega a la zona de lectura (~55% de la pantalla). Así lo que lees ya está completo. */
+  const RANGE = .55;
   let hCur = 0, mCur = 0;
-  function frame() {
+  function frame(now = performance.now()) {
+    k = 1 - Math.pow(1 - .13, Math.min(now - last, 250) / 16.67); last = now;
     const vh = innerHeight;
+    const atEnd = scrollY + vh >= document.documentElement.scrollHeight - 4;
     for (const it of items) {
       const r = it.el.getBoundingClientRect();
       let target;
       if (r.top > vh * 1.4) target = 0;
-      else if (r.bottom < -vh * .4) target = 1;
-      else target = ease(clamp(((vh - r.top) / vh - it.d) / it.span));
+      else if (r.bottom < -vh * .4 || (atEnd && r.top < vh)) target = 1;
+      else target = ease(clamp(((vh - r.top) / vh - it.d * .5) / (it.span * RANGE)));
       const cur = it.cur === undefined ? target : glide(it.cur, target);
       if (cur !== it.cur) { it.cur = cur; it.el.style.setProperty('--p', cur.toFixed(4)); }
     }
