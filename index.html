@@ -555,8 +555,12 @@
   @media (prefers-reduced-motion:reduce){.fx{--p:1!important}.mega{height:auto}.mega-pin{position:relative;height:70vh}}
 
   /* ===== Video en la portada ===== */
-  .hero-grid{grid-template-columns:.9fr 1.25fr}
-  .hero-video{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:16/9;background:#eef2f4;box-shadow:0 40px 80px -40px rgba(0,55,70,.35),0 0 0 1px var(--ash);
+  .hero-grid{grid-template-columns:1fr;gap:56px;justify-items:center}
+  .hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .hero h1{font-size:clamp(48px,8vw,124px);margin:24px 0 26px}
+  .hero p{margin:0 auto;max-width:620px}
+  .hero .actions{justify-content:center}
+  .hero-video{width:100%;max-width:1180px;position:relative;border-radius:32px;overflow:hidden;aspect-ratio:16/9;background:#eef2f4;box-shadow:0 40px 80px -40px rgba(0,55,70,.35),0 0 0 1px var(--ash);
     rotate:x calc(var(--h,0) * 35deg);scale:calc(1 + var(--h,0) * .2);translate:0 calc(var(--h,0) * 80px);opacity:calc(1 - var(--h,0) * .9);transform-origin:50% 0}
   .hero-video video{display:block;width:100%;height:100%;object-fit:cover}
   @media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-video{border-radius:24px}}
@@ -612,7 +616,7 @@
       <div class="hero-copy">
         <div class="kicker rv">ERP escolar · Hecho en México</div>
         <h1 class="display" aria-label="Tu escuela entera, en orden.">
-          <span class="w"><span style="--i:0">Tu</span></span> <span class="w"><span style="--i:1">escuela</span></span><br>
+          <span class="w"><span style="--i:0">Tu</span></span> <span class="w"><span style="--i:1">escuela</span></span>
           <span class="w"><span class="m" style="--i:2">entera,</span></span> <span class="w"><span class="ghost-k" style="--i:2"><img src="assets/isotipo.png" alt=""></span></span><br>
           <span class="w"><span class="r" style="--i:3">en</span></span> <span class="w"><span class="r" style="--i:4">orden.</span></span>
         </h1>
