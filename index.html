@@ -596,7 +596,7 @@
   <nav class="wrap nav">
     <a href="#inicio" aria-label="Eskolaria inicio"><img src="assets/logo-eskolaria.png" alt="Eskolaria"></a>
     <ul>
-      <li><a href="#dia">Un día</a></li>
+      <li><a href="dia.html">Un día</a></li>
       <li><a href="#portales">Portales</a></li>
       <li><a href="#pagos">Pagos</a></li>
       <li><a href="#modulos">Módulos</a></li>
@@ -620,7 +620,6 @@
           <p>Admisiones, control escolar, cobranza, facturación y padres de familia. Todo conectado, de la primera llamada a la última factura.</p>
           <div class="actions">
             <a class="btn btn-red mag" href="#contacto">Agenda una demo <span class="arr">→</span></a>
-            <a class="btn btn-line mag" href="#dia">Mira un día con Eskolaria</a>
           </div>
         </div>
       </div>
@@ -697,64 +696,6 @@
     </div>
   </section>
 
-  <!-- A DAY -->
-  <section class="day" id="dia">
-    <div class="wrap">
-      <div class="day-head">
-        <div>
-          <div class="kicker rv">Un día con Eskolaria</div>
-          <h2 class="display rv mask">De la campana<br>a la cena.</h2>
-        </div>
-        <p class="rv d2">Así se ve un día normal cuando toda la escuela trabaja sobre el mismo sistema. Cada persona ve lo suyo y nadie captura lo mismo dos veces.</p>
-      </div>
-
-      <div class="timeline" id="timeline">
-        <div class="rail" aria-hidden="true"><i id="rail"></i></div>
-        <div class="slot rv" data-from="6" data-to="8">
-          <div class="t">07:30</div>
-          <h3>Entrada y pase de lista</h3>
-          <p>Control de accesos en puertas, roles de guardia y asistencia por grupo desde el primer minuto.</p>
-          <div class="who"><svg class="i"><use href="#i-door"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="8" data-to="11">
-          <div class="t">09:00</div>
-          <h3>Clases en marcha</h3>
-          <p>Los docentes suben planeaciones, tareas y guías, y registran reportes de conducta.</p>
-          <div class="who"><svg class="i"><use href="#i-book"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="11" data-to="13">
-          <div class="t">11:00</div>
-          <h3>Llega un prospecto</h3>
-          <p>Admisiones registra el contacto, asigna promotor y le da seguimiento hasta inscribirlo.</p>
-          <div class="who"><svg class="i"><use href="#i-userplus"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="13" data-to="15">
-          <div class="t">13:00</div>
-          <h3>Pagos que se concilian solos</h3>
-          <p>Una mamá paga la colegiatura en OXXO y el estado de cuenta se actualiza sin capturas manuales.</p>
-          <div class="who"><svg class="i"><use href="#i-card"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="15" data-to="18">
-          <div class="t">16:00</div>
-          <h3>Factura emitida</h3>
-          <p>Facturación CFDI para padres, facturas globales, corte de caja y registro de gastos.</p>
-          <div class="who"><svg class="i"><use href="#i-receipt"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="18" data-to="21">
-          <div class="t">19:00</div>
-          <h3>Las familias se ponen al día</h3>
-          <p>Desde su portal, padres y tutores ven calificaciones, tareas, avisos y su estado de cuenta.</p>
-          <div class="who"><svg class="i"><use href="#i-home"/></svg></div>
-        </div>
-        <div class="slot rv" data-from="21" data-to="24">
-          <div class="t">21:00</div>
-          <h3>Dirección cierra el día</h3>
-          <p>Reportes directivos, escolares y administrativos de todos los planteles en una sola vista.</p>
-          <div class="who"><svg class="i"><use href="#i-chart"/></svg></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- PORTALS -->
   <section class="paper" id="portales">
@@ -882,18 +823,19 @@
   $$('.rv, .kicker').forEach(el => io.observe(el));
 
   /* Live clock + moment of the school day */
-  const slots = $$('.slot'), titles = slots.map(s => s.querySelector('h3').textContent);
+  const slots = $$('.slot');
+  const DAY = [[6,8,'Entrada y pase de lista'],[8,11,'Clases en marcha'],[11,13,'Llega un prospecto'],[13,15,'Pagos que se concilian solos'],[15,18,'Factura emitida'],[18,21,'Las familias se ponen al día'],[21,24,'Dirección cierra el día']];
   const clock = $('#clock'), what = $('#what');
   let lastIdx = -2;
   function tick(){
     const d = new Date(), p = n => String(n).padStart(2, '0');
-    clock.innerHTML = p(d.getHours()) + '<em>:</em>' + p(d.getMinutes()) + '<em>:</em>' + p(d.getSeconds());
+    if (clock) clock.innerHTML = p(d.getHours()) + '<em>:</em>' + p(d.getMinutes()) + '<em>:</em>' + p(d.getSeconds());
     let h = d.getHours(); if (h < 6) h += 24;
-    const i = slots.findIndex(s => h >= +s.dataset.from && h < +s.dataset.to);
+    const i = DAY.findIndex(([a, b]) => h >= a && h < b);
     if (i !== lastIdx) {
       lastIdx = i;
       slots.forEach((s, k) => s.classList.toggle('live', k === i));
-      what.innerHTML = i >= 0 ? 'Momento del día: <b>' + titles[i] + '</b>' : 'La escuela descansa. <b>Eskolaria no.</b>';
+      if (what) what.innerHTML = i >= 0 ? 'Momento del día: <b>' + DAY[i][2] + '</b>' : 'La escuela descansa. <b>Eskolaria no.</b>';
     }
   }
   tick(); setInterval(tick, 1000);
@@ -921,13 +863,15 @@
     }
 
     // timeline rail + active slots
-    const tr = tl.getBoundingClientRect(), mark = vh * .6;
-    rail.style.transform = `scaleY(${Math.min(1, Math.max(0, (mark - tr.top) / tr.height))})`;
-    slots.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top + 40 < mark));
+    if (tl && rail) {
+      const tr = tl.getBoundingClientRect(), mark = vh * .6;
+      rail.style.transform = `scaleY(${Math.min(1, Math.max(0, (mark - tr.top) / tr.height))})`;
+      slots.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top + 40 < mark));
+    }
 
     // payment ghost text drifts sideways
-    const pr = pay.getBoundingClientRect();
-    if (pr.bottom > 0 && pr.top < vh) {
+    const pr = pay ? pay.getBoundingClientRect() : null;
+    if (pr && ghost && pr.bottom > 0 && pr.top < vh) {
       const p = (vh - pr.top) / (vh + pr.height);
       ghost.style.transform = `translate(${(.2 - p) * 60}vw, -50%)`;
     }
