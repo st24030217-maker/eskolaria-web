@@ -23,7 +23,7 @@ export default function Encabezado() {
         <button className="menu-btn" type="button" aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} onClick={() => setAbierto(o => !o)}>
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>{' '}
-        <a className="btn btn-red mag" href="#contacto">Pruébala gratis</a>
+        <a className="btn btn-red mag" href="#app">Descarga la app</a>
       </nav>
     </header>
   );

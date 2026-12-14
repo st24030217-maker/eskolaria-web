@@ -77,12 +77,12 @@ export default function HomePage() {
         <NumerosApp />
         <Crm />
         <Palma />
+        <DescargaApp />
         <Modulos />
         <Opiniones />
         <Paquetes onElegir={setPlan} />
         <Preguntas />
         <Mision />
-        <DescargaApp />
         <Contacto plan={plan} />
       </main>
       <PiePagina />

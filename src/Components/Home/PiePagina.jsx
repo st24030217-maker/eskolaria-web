@@ -1,3 +1,5 @@
+import { APP_STORE, PLAY_STORE } from '../../lib/tiendas';
+
 export default function PiePagina() {
   return (
     <footer className="footer">
@@ -7,7 +9,7 @@ export default function PiePagina() {
             <img src="/assets/logo-eskolaria-blanco.png" alt="Eskolaria" />
             <p>Plataforma y App Móvil de gestión para servicios escolares.</p>
             <div className="f-stores">
-              <a href="https://www.apple.com/store">App Store</a><a href="https://play.google.com/store">Play Store</a>
+              <a href={APP_STORE} target="_blank" rel="noopener">App Store</a><a href={PLAY_STORE} target="_blank" rel="noopener">Play Store</a>
             </div>
           </div>
           <div>

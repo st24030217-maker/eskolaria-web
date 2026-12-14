@@ -578,7 +578,7 @@
   .gallery .col:first-child{translate:calc(var(--h,0) * -90px) calc(var(--h,0) * 140px)}
   .gallery .c2{translate:calc(var(--h,0) * 90px) calc(var(--h,0) * -200px)}
   /* bloque gigante fijo: Una escuela. Un sistema. */
-  .mega{height:320vh;position:relative;background:var(--aub)}
+  .mega{height:220vh;position:relative;background:var(--aub)}
   .mega-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--aub)}
   .mega-dot{position:absolute;left:50%;top:50%;width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;background:var(--red);scale:calc(var(--m,0) * 6);opacity:calc(var(--m,0) * 1.2)}
   .mega-t{position:relative;font-family:var(--body);font-weight:300;letter-spacing:-.05em;line-height:.92;color:#fff;text-align:center;font-size:clamp(56px,13vw,220px);scale:var(--mz,1);opacity:calc(1.6 - var(--m,0) * 1.6);transform-origin:50% 62%}
