@@ -508,9 +508,9 @@
   /* Sellos: entrada suave (aparece y sube un poco) y luego flota apenas */
   .stamp{opacity:0;transform:translateY(8px) scale(.94) rotate(-4deg)}
   .ticket.in .stamp{animation:stamp-in .9s cubic-bezier(.22,.8,.3,1) forwards,stamp-float 5s ease-in-out infinite}
-  .ticket:nth-child(1).in .stamp{animation-delay:.3s,1.2s}
-  .ticket:nth-child(2).in .stamp{animation-delay:.5s,1.4s}
-  .ticket:nth-child(3).in .stamp{animation-delay:.7s,1.6s}
+  .ticket:nth-child(1).in .stamp{animation-delay:0s,.9s}
+  .ticket:nth-child(2).in .stamp{animation-delay:.12s,1s}
+  .ticket:nth-child(3).in .stamp{animation-delay:.24s,1.1s}
   @keyframes stamp-in{to{opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}}
   @keyframes stamp-float{0%,100%{opacity:1;transform:translateY(0) rotate(-4deg)}50%{opacity:1;transform:translateY(-3px) rotate(-3deg)}}
 
@@ -1487,6 +1487,8 @@
   }
   /* cifras: el número cuenta conforme entra */
   const counts = $$('.count b').map(b => ({el: b.closest('.count'), node: b.firstChild, n: parseInt(b.firstChild.nodeValue, 10)}));
+  const tickets = $$('.ticket');
+  tickets.forEach(t => t.classList.remove('rv', 'in', 'd1', 'd2'));
   const hero = document.querySelector('.hero'), mega = document.querySelector('.mega'), pay = document.querySelector('.pay');
   /* inercia: cada valor se desliza hacia su objetivo en vez de saltar (suave pero igual de marcado) */
   /* la inercia depende del tiempo, no de los fps: se siente igual en 60 Hz, 120 Hz o un celular lento */
@@ -1495,13 +1497,21 @@
   /* Cada bloque empieza a aparecer al asomarse por abajo y termina cuando su borde superior
      llega a la zona de lectura (~55% de la pantalla). Así lo que lees ya está completo. */
   const RANGE = .55;
+  /* Posición real de cada bloque en la página, sin contar su propia animación
+     (getBoundingClientRect incluye translate/scale y retrasaba la aparición). */
+  const absTop = el => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return t; };
+  const measure = () => items.forEach(it => { it.top = absTop(it.el); it.h = it.el.offsetHeight; });
+  measure();
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener('load', measure);
   let hCur = 0, mCur = 0;
   function frame(now = performance.now()) {
     k = 1 - Math.pow(1 - .13, Math.min(now - last, 250) / 16.67); last = now;
     const vh = innerHeight;
     const atEnd = scrollY + vh >= document.documentElement.scrollHeight - 4;
+    const sy = scrollY;
     for (const it of items) {
-      const r = it.el.getBoundingClientRect();
+      const r = {top: it.top - sy, bottom: it.top + it.h - sy};
       let target;
       if (r.top > vh * 1.4) target = 0;
       else if (r.bottom < -vh * .4 || (atEnd && r.top < vh)) target = 1;
@@ -1519,6 +1529,12 @@
     if (pay) {
       const r = pay.getBoundingClientRect();
       pay.style.backgroundPosition = `center ${50 + ((vh - r.top) / (vh + r.height) - .5) * -60}%`;
+    }
+    /* sellos de los tickets: caen al llegar a la zona de lectura y se reinician al regresar */
+    for (const t of tickets) {
+      const top = t.getBoundingClientRect().top;
+      if (top < vh * .72) t.classList.add('in');
+      else if (top > vh * .85) t.classList.remove('in');
     }
     for (const c of counts) c.node.nodeValue = Math.round(c.n * (parseFloat(c.el.style.getPropertyValue('--p')) || 0));
     requestAnimationFrame(frame);
