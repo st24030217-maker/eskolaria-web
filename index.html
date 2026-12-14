@@ -501,69 +501,7 @@
 
   /* ===== SCROLL-DRIVEN ANIMATIONS (CSS animation-timeline) =====
      Browsers without support keep the IntersectionObserver reveals above. */
-  @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* hand the reveals over to the scroll timeline */
-    .rv,.rv.mask,.row.rv,.ticket.rv{opacity:1;transform:none;clip-path:none;transition:none}
-
-    @keyframes sd-rise{from{opacity:0;translate:0 200px;scale:.8;filter:blur(18px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
-    @keyframes sd-pop{from{opacity:0;translate:0 160px;scale:.7;rotate:-8deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
-    @keyframes sd-mark{from{background-size:0% .34em}to{background-size:100% .34em}}
-    @keyframes sd-hero-out{to{opacity:0;translate:0 -280px;scale:.82;filter:blur(16px)}}
-    @keyframes sd-fan-l{to{rotate:-16deg;translate:-160px 110px;scale:1.14}}
-    @keyframes sd-fan-r{to{rotate:16deg;translate:160px -60px;scale:1.14}}
-    @keyframes sd-from-right{from{opacity:0;translate:360px 0;rotate:5deg;filter:blur(8px)}to{opacity:1;translate:0 0;rotate:0deg;filter:blur(0)}}
-    @keyframes sd-from-left{from{opacity:0;translate:-280px 0;scale:.9}to{opacity:1;translate:0 0;scale:1}}
-    @keyframes sd-from-right-s{from{opacity:0;translate:280px 0;scale:.9}to{opacity:1;translate:0 0;scale:1}}
-    @keyframes sd-hour{from{scale:2.6;opacity:0;filter:blur(6px)}to{scale:1;opacity:1;filter:blur(0)}}
-    @keyframes sd-tilt{from{opacity:0;rotate:x 65deg;translate:0 280px;scale:.72}to{opacity:1;rotate:x 0deg;translate:0 0;scale:1}}
-    @keyframes sd-ticket{from{opacity:0;translate:120% 0;rotate:22deg}to{opacity:1;translate:0 0;rotate:0deg}}
-    @keyframes sd-window{from{clip-path:inset(38% 30% round 160px);scale:.7}to{clip-path:inset(0 0 round 44px);scale:1}}
-    @keyframes sd-scale-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    @keyframes sd-scale-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-
-    /* reading progress bar */
-    .progress{animation:sd-scale-x linear both;animation-timeline:scroll(root)}
-
-    /* hero: copy lifts away, gallery fans out */
-    .hero-copy{animation:sd-hero-out linear both;animation-timeline:scroll(root);animation-range:0 75vh}
-    .gallery .col:first-child .mock{animation:sd-fan-l linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-    .gallery .c2 .mock{animation:sd-fan-r linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-
-    /* section titles + red marker sweep */
-    section:not(.hero) h2.display,.day-head>p,.pay p{animation:sd-rise linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .paper h2 em,.pay h2 span,.cta h2 span{background:linear-gradient(rgba(255,7,66,.14),rgba(255,7,66,.14)) no-repeat 0 88%/0% .34em;animation:sd-mark linear both;animation-timeline:view();animation-range:cover 25% cover 50%}
-    .cta h2 span{background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12))}
-
-    /* facts band: staggered pop */
-    .fact{animation:sd-pop linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .fact:nth-child(2){animation-range:entry 15% cover 35%}
-    .fact:nth-child(3){animation-range:entry 30% cover 40%}
-    .fact:nth-child(4){animation-range:entry 45% cover 45%}
-
-    /* a day: rows slide in, hours zoom, red rail fills with the scroll */
-    .timeline{view-timeline:--day block}
-    .timeline .rail i{animation:sd-scale-y linear both;animation-timeline:--day;animation-range:cover 10% cover 75%}
-    .slot{animation:sd-from-right linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .slot .t{animation:sd-hour linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
-
-    /* portals: cards rise with a 3D flip */
-    .cell{animation:sd-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .c-adm,.c-pad{animation-range:entry 15% cover 42%}
-
-    /* payments: tickets fly in from the right */
-    .ticket{animation:sd-ticket linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .ticket:nth-child(2){animation-range:entry 15% cover 42%}
-    .ticket:nth-child(3){animation-range:entry 30% cover 50%}
-
-    /* modules: rows come in from alternating sides */
-    .row{animation:sd-from-left linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
-    .row:nth-child(even){animation-name:sd-from-right-s}
-
-    /* final CTA opens like a window */
-    .cta-box{animation:sd-window linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-  }
-  }
+  /* (las animaciones de scroll ahora van por JS, ver FX) */
 
   /* Pagos: tarjetas fijas, solo los sellos se animan */
   .tickets .ticket,.tickets .ticket.rv,.tickets .ticket.rv.in{opacity:1!important;transform:none!important;translate:none!important;rotate:none!important;animation:none!important}
@@ -587,6 +525,34 @@
     .nav.open ul{opacity:1;visibility:visible;transform:none}
   }
   @media (max-width:640px){.menu-btn{margin-right:0}}
+
+  /* ===== FX: animaciones ligadas al scroll (JS, funcionan en todos los navegadores) ===== */
+  .fx{--p:1;will-change:transform,opacity,filter}
+  .fx-rise{opacity:calc(.05 + var(--p));translate:0 calc((1 - var(--p)) * 320px);scale:calc(.55 + .45 * var(--p));filter:blur(calc((1 - var(--p)) * 26px))}
+  .fx-soft{opacity:var(--p);translate:0 calc((1 - var(--p)) * 140px);filter:blur(calc((1 - var(--p)) * 12px))}
+  .fx-wipe{clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0 round 100px);translate:calc((1 - var(--p)) * -60px) 0}
+  .fx-l{opacity:var(--p);translate:calc((1 - var(--p)) * -70vw) calc((1 - var(--p)) * 120px);rotate:calc((1 - var(--p)) * -28deg);scale:calc(.6 + .4 * var(--p))}
+  .fx-r{opacity:var(--p);translate:calc((1 - var(--p)) * 70vw) calc((1 - var(--p)) * 120px);rotate:calc((1 - var(--p)) * 28deg);scale:calc(.6 + .4 * var(--p))}
+  .fx-flip{opacity:var(--p);translate:0 calc((1 - var(--p)) * 380px);rotate:x calc((1 - var(--p)) * 85deg);scale:calc(.5 + .5 * var(--p));transform-origin:50% 100%}
+  .fx-zoom{opacity:var(--p);scale:calc(3.2 - 2.2 * var(--p));filter:blur(calc((1 - var(--p)) * 14px))}
+  .fx-window{clip-path:inset(calc((1 - var(--p)) * 30%) calc((1 - var(--p)) * 34%) round calc(44px + (1 - var(--p)) * 200px));scale:calc(.6 + .4 * var(--p));rotate:calc((1 - var(--p)) * -6deg)}
+  .bento,.facts-grid{perspective:1400px}
+  .fx-l,.fx-r,.fx-flip{transform-style:preserve-3d}
+  /* hero que explota al bajar */
+  .hero-copy{translate:0 calc(var(--h,0) * -260px);scale:calc(1 - var(--h,0) * .25);opacity:calc(1 - var(--h,0) * 1.4);filter:blur(calc(var(--h,0) * 18px))}
+  .hero{overflow:visible}.hero-grid{perspective:1300px}
+  .gallery{rotate:x calc(var(--h,0) * 55deg);scale:calc(1 + var(--h,0) * .45);translate:0 calc(var(--h,0) * 120px);opacity:calc(1 - var(--h,0) * .9);transform-origin:50% 0}
+  .gallery .col:first-child{translate:calc(var(--h,0) * -90px) calc(var(--h,0) * 140px)}
+  .gallery .c2{translate:calc(var(--h,0) * 90px) calc(var(--h,0) * -200px)}
+  /* bloque gigante fijo: Una escuela. Un sistema. */
+  .mega{height:320vh;position:relative;background:var(--aub)}
+  .mega-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--aub)}
+  .mega-dot{position:absolute;left:50%;top:50%;width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;background:var(--red);scale:calc(var(--m,0) * 6);opacity:calc(var(--m,0) * 1.2)}
+  .mega-t{position:relative;font-family:var(--body);font-weight:300;letter-spacing:-.05em;line-height:.92;color:#fff;text-align:center;font-size:clamp(56px,13vw,220px);scale:var(--mz,1);opacity:calc(1.6 - var(--m,0) * 1.6);transform-origin:50% 62%}
+  .mega-t span{color:var(--red);display:block}
+  .mega-sub{position:absolute;bottom:9vh;left:0;right:0;text-align:center;color:#B8B8BE;font-size:15px;letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--m,0) * 4)}
+  .mega-end{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--body);font-weight:300;letter-spacing:-.04em;color:#fff;font-size:clamp(40px,7vw,120px);text-align:center;opacity:calc((var(--m,0) - .72) * 4.5);scale:calc(1.6 - (var(--m,0) - .72) * 2.2)}
+  @media (prefers-reduced-motion:reduce){.fx{--p:1!important}.mega{height:auto}.mega-pin{position:relative;height:70vh}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .w>span{transform:none}
@@ -710,6 +676,17 @@
           </article>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- BLOQUE GIGANTE -->
+  <section class="mega" id="mega" aria-label="Una escuela, un sistema">
+    <div class="mega-pin">
+      <div class="mega-dot"></div>
+      <h2 class="mega-t">Una escuela.<span>Un sistema.</span></h2>
+      <div class="mega-end">Todo conectado.</div>
+      <div class="mega-sub">Sigue bajando</div>
     </div>
   </section>
 
@@ -885,7 +862,6 @@
 
     // hero gallery: columns drift apart slightly on scroll
     if (y < vh * 1.2) {
-      cols.forEach((c, k) => c.style.translate = `0 ${y * (k ? -.08 : .05)}px`);
     }
 
     // timeline rail + active slots
@@ -926,6 +902,52 @@
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
     b.style.transition = 'background .2s, color .2s, border-color .2s, transform .35s cubic-bezier(.2,.8,.2,1)';
   });
+})();
+</script>
+<script>
+/* FX: animaciones ligadas al scroll */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = s => [...document.querySelectorAll(s)];
+  const ease = t => 1 - Math.pow(1 - t, 3), clamp = t => Math.max(0, Math.min(1, t));
+  const items = [];
+  const add = (sel, cls, delay = 0, span = .75) => $$(sel).forEach((el, i) => {
+    el.classList.remove('rv', 'mask', 'in', 'd1', 'd2', 'd3');
+    const c = typeof cls === 'function' ? cls(i) : cls;
+    el.classList.add('fx', 'fx-' + c);
+    items.push({el, d: typeof delay === 'function' ? delay(i) : delay, span});
+  });
+  add('section:not(.hero):not(.cta):not(.mega) h2.display', 'rise', 0, .8);
+  add('section:not(.hero) .kicker', 'wipe', 0, .5);
+  add('.day-head > p, .pay p, .paper > .wrap > p', 'soft', .05, .7);
+  add('.fact', i => i % 2 ? 'r' : 'l', i => i * .06, .8);
+  add('.cell', i => ['l', 'r', 'flip', 'r'][i % 4], i => (i % 2) * .08, .85);
+  add('.row', i => i % 2 ? 'r' : 'l', i => (i % 2) * .05, .7);
+  add('.slot', i => i % 2 ? 'r' : 'l', 0, .7);
+  add('.slot .t', 'zoom', .1, .6);
+  add('.cta-box', 'window', 0, 1);
+  const hero = document.querySelector('.hero'), mega = document.querySelector('.mega'), pay = document.querySelector('.pay');
+  function frame() {
+    const vh = innerHeight;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect();
+      if (r.top > vh * 1.4 || r.bottom < -vh * .4) { if (r.top > vh) it.el.style.setProperty('--p', 0); continue; }
+      const t = clamp(((vh - r.top) / vh - it.d) / it.span);
+      it.el.style.setProperty('--p', ease(t).toFixed(4));
+    }
+    if (hero) hero.style.setProperty('--h', clamp(scrollY / (vh * .9)).toFixed(4));
+    if (mega) {
+      const r = mega.getBoundingClientRect();
+      const m = clamp(-r.top / (r.height - vh));
+      mega.style.setProperty('--m', m.toFixed(4)); mega.style.setProperty('--mz', (1 + m * m * m * 28).toFixed(3));
+    }
+    if (pay) {
+      const r = pay.getBoundingClientRect();
+      pay.style.backgroundPosition = `center ${50 + ((vh - r.top) / (vh + r.height) - .5) * -60}%`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 <script>
