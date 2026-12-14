@@ -565,6 +565,14 @@
   }
   }
 
+  /* Pagos: tarjetas fijas, solo los sellos se animan */
+  .tickets .ticket,.tickets .ticket.rv,.tickets .ticket.rv.in{opacity:1!important;transform:none!important;translate:none!important;rotate:none!important;animation:none!important}
+  .ticket.in .stamp{animation:slam .5s forwards,stamp-bob 2.8s ease-in-out infinite}
+  .ticket:nth-child(1).in .stamp{animation-delay:.4s,1.4s}
+  .ticket:nth-child(2).in .stamp{animation-delay:.7s,1.9s}
+  .ticket:nth-child(3).in .stamp{animation-delay:1s,2.4s}
+  @keyframes stamp-bob{0%,100%{opacity:1;transform:scale(1) rotate(-6deg)}50%{opacity:1;transform:scale(1.08) rotate(-2deg)}}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .w>span{transform:none}
