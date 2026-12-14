@@ -562,6 +562,20 @@
   }
   }
 
+
+  /* ===== Responsivo: sin desbordes laterales y menú para tablet/celular ===== */
+  html,body{overflow-x:clip;max-width:100%}
+  .menu-btn{display:none}
+  @media (max-width:980px){
+    .nav{position:relative}
+    .menu-btn{display:grid;place-items:center;width:48px;height:48px;border-radius:100px;background:var(--bone);border:0;color:var(--aub);margin-left:auto;margin-right:10px;cursor:pointer}
+    .menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+    .nav ul{display:flex!important;flex-direction:column;gap:2px;position:absolute;top:84px;left:20px;right:20px;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--ash);box-shadow:0 24px 48px -24px rgba(0,55,70,.4);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+    .nav ul a{display:block;padding:14px 16px;font-size:18px;border-radius:14px}
+    .nav ul a:active{background:var(--lav)}
+    .nav.open ul{opacity:1;visibility:visible;transform:none}
+  }
+  @media (max-width:640px){.menu-btn{margin-right:0}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .w>span{transform:none}
@@ -603,6 +617,7 @@
       <li><a href="index.html#pagos">Pagos</a></li>
       <li><a href="index.html#modulos">Módulos</a></li>
     </ul>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="btn btn-red mag" href="#contacto">Pide tu demo</a>
   </nav>
 </header>
@@ -784,6 +799,16 @@
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
     b.style.transition = 'background .2s, color .2s, border-color .2s, transform .35s cubic-bezier(.2,.8,.2,1)';
   });
+})();
+</script>
+<script>
+(() => {
+  const nav = document.querySelector('.nav'), b = nav && nav.querySelector('.menu-btn');
+  if (!b) return;
+  const set = o => { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+  b.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
 })();
 </script>
 </body>
