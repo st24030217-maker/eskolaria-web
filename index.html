@@ -506,19 +506,19 @@
     /* hand the reveals over to the scroll timeline */
     .rv,.rv.mask,.row.rv,.ticket.rv{opacity:1;transform:none;clip-path:none;transition:none}
 
-    @keyframes sd-rise{from{opacity:0;translate:0 90px;scale:.92;filter:blur(10px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
-    @keyframes sd-pop{from{opacity:0;translate:0 60px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+    @keyframes sd-rise{from{opacity:0;translate:0 200px;scale:.8;filter:blur(18px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+    @keyframes sd-pop{from{opacity:0;translate:0 160px;scale:.7;rotate:-8deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
     @keyframes sd-mark{from{background-size:0% .34em}to{background-size:100% .34em}}
-    @keyframes sd-hero-out{to{opacity:0;translate:0 -140px;scale:.94;filter:blur(8px)}}
-    @keyframes sd-fan-l{to{rotate:-7deg;translate:-60px 40px;scale:1.05}}
-    @keyframes sd-fan-r{to{rotate:7deg;translate:60px -20px;scale:1.05}}
-    @keyframes sd-from-right{from{opacity:0;translate:160px 0}to{opacity:1;translate:0 0}}
-    @keyframes sd-from-left{from{opacity:0;translate:-110px 0}to{opacity:1;translate:0 0}}
-    @keyframes sd-from-right-s{from{opacity:0;translate:110px 0}to{opacity:1;translate:0 0}}
-    @keyframes sd-hour{from{scale:1.6;opacity:0}to{scale:1;opacity:1}}
-    @keyframes sd-tilt{from{opacity:0;rotate:x 38deg;translate:0 140px;scale:.86}to{opacity:1;rotate:x 0deg;translate:0 0;scale:1}}
+    @keyframes sd-hero-out{to{opacity:0;translate:0 -280px;scale:.82;filter:blur(16px)}}
+    @keyframes sd-fan-l{to{rotate:-16deg;translate:-160px 110px;scale:1.14}}
+    @keyframes sd-fan-r{to{rotate:16deg;translate:160px -60px;scale:1.14}}
+    @keyframes sd-from-right{from{opacity:0;translate:360px 0;rotate:5deg;filter:blur(8px)}to{opacity:1;translate:0 0;rotate:0deg;filter:blur(0)}}
+    @keyframes sd-from-left{from{opacity:0;translate:-280px 0;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+    @keyframes sd-from-right-s{from{opacity:0;translate:280px 0;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+    @keyframes sd-hour{from{scale:2.6;opacity:0;filter:blur(6px)}to{scale:1;opacity:1;filter:blur(0)}}
+    @keyframes sd-tilt{from{opacity:0;rotate:x 65deg;translate:0 280px;scale:.72}to{opacity:1;rotate:x 0deg;translate:0 0;scale:1}}
     @keyframes sd-ticket{from{opacity:0;translate:120% 0;rotate:22deg}to{opacity:1;translate:0 0;rotate:0deg}}
-    @keyframes sd-window{from{clip-path:inset(24% 18% round 80px);scale:.88}to{clip-path:inset(0 0 round 44px);scale:1}}
+    @keyframes sd-window{from{clip-path:inset(38% 30% round 160px);scale:.7}to{clip-path:inset(0 0 round 44px);scale:1}}
     @keyframes sd-scale-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @keyframes sd-scale-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
@@ -531,7 +531,7 @@
     .gallery .c2 .mock{animation:sd-fan-r linear both;animation-timeline:scroll(root);animation-range:0 100vh}
 
     /* section titles + red marker sweep */
-    section:not(.hero) h2.display,.day-head>p,.pay p{animation:sd-rise linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    section:not(.hero) h2.display,.day-head>p,.pay p{animation:sd-rise linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
     .paper h2 em,.pay h2 span,.cta h2 span{background:linear-gradient(rgba(255,7,66,.14),rgba(255,7,66,.14)) no-repeat 0 88%/0% .34em;animation:sd-mark linear both;animation-timeline:view();animation-range:cover 25% cover 50%}
     .cta h2 span{background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12))}
 
@@ -548,11 +548,11 @@
     .slot .t{animation:sd-hour linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
 
     /* portals: cards rise with a 3D flip */
-    .cell{animation:sd-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .cell{animation:sd-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
     .c-adm,.c-pad{animation-range:entry 15% cover 42%}
 
     /* payments: tickets fly in from the right */
-    .ticket{animation:sd-ticket linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .ticket{animation:sd-ticket linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
     .ticket:nth-child(2){animation-range:entry 15% cover 42%}
     .ticket:nth-child(3){animation-range:entry 30% cover 50%}
 
