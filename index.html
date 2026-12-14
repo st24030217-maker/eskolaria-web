@@ -553,6 +553,14 @@
   .mega-sub{position:absolute;bottom:9vh;left:0;right:0;text-align:center;color:#B8B8BE;font-size:15px;letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--m,0) * 4)}
   .mega-end{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--body);font-weight:300;letter-spacing:-.04em;color:#fff;font-size:clamp(40px,7vw,120px);text-align:center;opacity:calc((var(--m,0) - .72) * 4.5);scale:calc(1.6 - (var(--m,0) - .72) * 2.2)}
   @media (prefers-reduced-motion:reduce){.fx{--p:1!important}.mega{height:auto}.mega-pin{position:relative;height:70vh}}
+
+  /* ===== Video en la portada ===== */
+  .hero-grid{grid-template-columns:.9fr 1.25fr}
+  .hero-video{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:16/9;background:#eef2f4;box-shadow:0 40px 80px -40px rgba(0,55,70,.35),0 0 0 1px var(--ash);
+    rotate:x calc(var(--h,0) * 35deg);scale:calc(1 + var(--h,0) * .2);translate:0 calc(var(--h,0) * 80px);opacity:calc(1 - var(--h,0) * .9);transform-origin:50% 0}
+  .hero-video video{display:block;width:100%;height:100%;object-fit:cover}
+  @media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-video{border-radius:24px}}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .w>span{transform:none}
@@ -616,65 +624,8 @@
         </div>
       </div>
 
-      <div class="gallery rv d3">
-        <div class="col">
-          <article class="mock">
-            <div class="app app-logo"><img src="assets/isotipo.png" alt=""></div>
-            <div class="screen">
-              <div class="s-top"><b>Hola, familia</b><span class="dots"><i></i><i></i><i></i></span></div>
-              <div class="note"><svg class="i"><use href="#i-bell"/></svg>Junta el viernes, 8:00</div>
-              <div class="li">Matemáticas<em>9.4</em></div>
-              <div class="li">Tarea de Ciencias<em>Mañana</em></div>
-              <div class="li">Colegiatura<em class="ok">Al corriente</em></div>
-            </div>
-          </article>
-          <article class="mock" aria-live="polite">
-            <div class="app app-red"><svg class="i"><use href="#i-door"/></svg></div>
-            <div class="screen m-clock">
-              <small><i></i>En tu escuela, ahora mismo</small>
-              <div class="clock" id="clock">--:--</div>
-              <div class="what" id="what">Eskolaria está trabajando.</div>
-            </div>
-          </article>
-          <article class="mock">
-            <div class="app app-dark"><svg class="i"><use href="#i-book"/></svg></div>
-            <div class="screen">
-              <div class="s-top"><b>Pase de lista · 3° B</b><span class="pill">28/30</span></div>
-              <div class="st"><span class="av">AR</span>Ana R.<i class="chk on"></i></div>
-              <div class="st"><span class="av">DM</span>Diego M.<i class="chk on"></i></div>
-              <div class="st"><span class="av">SL</span>Sofía L.<i class="chk"></i></div>
-              <div class="st"><span class="av">LP</span>Luis P.<i class="chk on"></i></div>
-            </div>
-          </article>
-        </div>
-        <div class="col c2">
-          <article class="mock">
-            <div class="app app-dark"><svg class="i"><use href="#i-chart"/></svg></div>
-            <div class="screen">
-              <small class="lbl">Cobrado en diciembre</small>
-              <div class="big">72<span>%</span></div>
-              <div class="chart"><i style="height:38%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:68%"></i><i style="height:60%"></i><i class="hi" style="height:92%"></i><i style="height:64%"></i></div>
-            </div>
-          </article>
-          <article class="mock">
-            <div class="app app-light"><svg class="i"><use href="#i-card"/></svg></div>
-            <div class="screen">
-              <small class="lbl">Colegiatura · Enero</small>
-              <div class="big">$3,450<span>.00</span></div>
-              <div class="barcode" aria-hidden="true"></div>
-              <div class="li">Referencia OXXO<em class="ok">Generada</em></div>
-            </div>
-          </article>
-          <article class="mock">
-            <div class="app app-red"><svg class="i"><use href="#i-userplus"/></svg></div>
-            <div class="screen">
-              <div class="s-top"><b>Admisiones</b><span class="pill">Ciclo 26-27</span></div>
-              <div class="fun"><span>Prospectos</span><i style="width:100%"></i><em>48</em></div>
-              <div class="fun"><span>En seguimiento</span><i style="width:44%"></i><em>21</em></div>
-              <div class="fun"><span>Inscritos</span><i class="hi" style="width:25%"></i><em>12</em></div>
-            </div>
-          </article>
-        </div>
+      <div class="hero-video rv d3">
+        <video src="assets/eskolaria-promo.mp4" poster="assets/eskolaria-promo.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video de Eskolaria: tu escuela entera, en orden"></video>
       </div>
     </div>
   </section>
