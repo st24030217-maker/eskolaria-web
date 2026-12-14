@@ -2,7 +2,7 @@ import Celular from './Celular';
 
 export default function Palma() {
   return (
-    <section className="sec" id="palma" style={{ paddingTop: "0" }}>
+    <section className="sec" id="palma" style={{ paddingBottom: "0" }}>
       <div className="wrap">
         <div className="palm rv">
           <div>
@@ -21,7 +21,6 @@ export default function Palma() {
                 <svg className="i"><use href="#i-check" /></svg>Pide el desayuno de tus hijos sin bajarte del coche con EskolariApp Food.
               </li>
             </ul>
-            <a className="btn btn-red" href="#app">Descarga la App{" "}<span className="arr">→</span></a>
           </div>
           <Celular />
         </div>

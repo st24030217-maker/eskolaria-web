@@ -1,6 +1,6 @@
 export default function NumerosApp() {
   return (
-    <section className="sec bone" aria-label="EskolariApp en números" style={{ paddingTop: "0" }}>
+    <section className="sec bone" aria-label="EskolariApp en números" style={{ padding: "90px 0" }}>
       <div className="wrap counts">
         <div className="count rv">
           <b>56<sup>+</sup></b>

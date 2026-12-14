@@ -18,7 +18,7 @@ export default function PiePagina() {
               <li><a href="#inicio">Inicio</a></li>
               <li><a href="#nosotros">Nosotros</a></li>
               <li><a href="#beneficios">Beneficios</a></li>
-              <li><a href="#paga-con-eskolaria">Paga con Eskolaria</a></li>
+              <li><a href="#pagos">Pagos y facturación</a></li>
               <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
               <li><a href="#opiniones">Opiniones</a></li>
             </ul>

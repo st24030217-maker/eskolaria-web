@@ -152,6 +152,8 @@
   .pay h2 span{color:var(--black)}
   .pay p{font-size:19px;max-width:500px;color:rgba(255,255,255,.9)}
   .tickets{display:grid;gap:14px}
+  .pay-feats{position:relative;margin-top:110px}
+  @media (max-width:760px){.pay-feats{margin-top:64px}}
   .ticket{background:#fff;color:var(--black);border-radius:22px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 24px 40px -24px rgba(0,0,0,.45)}
   .ticket.rv{opacity:0;transform:translateX(160px) rotate(12deg)}
   .ticket.rv.in:nth-child(1){opacity:1;transform:rotate(-2deg) translateX(-14px)}

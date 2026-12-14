@@ -12,7 +12,6 @@ import Nosotros from '../Components/Home/Nosotros';
 import Portales from '../Components/Home/Portales';
 import Beneficios from '../Components/Home/Beneficios';
 import Pagos from '../Components/Home/Pagos';
-import PagaConEskolaria from '../Components/Home/PagaConEskolaria';
 import NumerosApp from '../Components/Home/NumerosApp';
 import Crm from '../Components/Home/Crm';
 import Palma from '../Components/Home/Palma';
@@ -29,7 +28,7 @@ import PiePagina from '../Components/Home/PiePagina';
 const FX = [
   ['section:not(.hero):not(.cta):not(.mega) h2.display', 'rise', 0, .8],
   ['section:not(.hero) .kicker', 'wipe', 0, .5],
-  ['.day-head > p, .pay p, .paper > .wrap > p', 'soft', .05, .7],
+  ['.day-head > p, .pay-grid p, .paper > .wrap > p', 'soft', .05, .7],
   ['.fact', i => (i % 2 ? 'r' : 'l'), i => i * .06, .8],
   ['.cell', i => ['l', 'r', 'flip', 'r'][i % 4], i => (i % 2) * .08, .85],
   ['.row', i => (i % 2 ? 'r' : 'l'), i => (i % 2) * .05, .7],
@@ -72,13 +71,12 @@ export default function HomePage() {
         <Nosotros />
         <Portales />
         <Beneficios />
-        <Pagos />
-        <PagaConEskolaria />
-        <NumerosApp />
-        <Crm />
         <Palma />
         <DescargaApp />
+        <Pagos />
+        <Crm />
         <Modulos />
+        <NumerosApp />
         <Opiniones />
         <Paquetes onElegir={setPlan} />
         <Preguntas />
