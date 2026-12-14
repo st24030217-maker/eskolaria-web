@@ -554,16 +554,20 @@
   .mega-end{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--body);font-weight:300;letter-spacing:-.04em;color:#fff;font-size:clamp(40px,7vw,120px);text-align:center;opacity:calc((var(--m,0) - .72) * 4.5);scale:calc(1.6 - (var(--m,0) - .72) * 2.2)}
   @media (prefers-reduced-motion:reduce){.fx{--p:1!important}.mega{height:auto}.mega-pin{position:relative;height:70vh}}
 
-  /* ===== Video en la portada ===== */
-  .hero-grid{grid-template-columns:1fr;gap:56px;justify-items:center}
+  /* ===== Video de fondo en la portada ===== */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;background:#002a35;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-1;scale:calc(1 + var(--h,0) * .12)}
+  .hero-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) saturate(1.1);scale:1.04}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,42,53,.86) 0%,rgba(0,55,70,.74) 45%,rgba(0,42,53,.94) 100%)}
+  .hero-grid{grid-template-columns:1fr;justify-items:center;width:100%}
   .hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-  .hero h1{font-size:clamp(48px,8vw,124px);margin:24px 0 26px}
-  .hero p{margin:0 auto;max-width:620px}
+  .hero .kicker{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+  .hero h1{font-size:clamp(48px,8.4vw,132px);margin:24px 0 26px;color:#fff}
+  .hero h1 .m{color:#fff}
+  .hero h1 .r{color:var(--red)}
+  .hero h1 .ghost-k{background:rgba(255,255,255,.92)}
+  .hero p{margin:0 auto;max-width:620px;color:rgba(255,255,255,.86)}
   .hero .actions{justify-content:center}
-  .hero-video{width:100%;max-width:1180px;position:relative;border-radius:32px;overflow:hidden;aspect-ratio:16/9;background:#eef2f4;box-shadow:0 40px 80px -40px rgba(0,55,70,.35),0 0 0 1px var(--ash);
-    rotate:x calc(var(--h,0) * 35deg);scale:calc(1 + var(--h,0) * .2);translate:0 calc(var(--h,0) * 80px);opacity:calc(1 - var(--h,0) * .9);transform-origin:50% 0}
-  .hero-video video{display:block;width:100%;height:100%;object-fit:cover}
-  @media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-video{border-radius:24px}}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -612,6 +616,9 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <video src="assets/eskolaria-promo.mp4" poster="assets/eskolaria-promo.jpg" autoplay muted loop playsinline preload="auto"></video>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="kicker rv">ERP escolar · Hecho en México</div>
@@ -628,9 +635,6 @@
         </div>
       </div>
 
-      <div class="hero-video rv d3">
-        <video src="assets/eskolaria-promo.mp4" poster="assets/eskolaria-promo.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video de Eskolaria: portales, pagos y un día en la escuela"></video>
-      </div>
     </div>
   </section>
 
