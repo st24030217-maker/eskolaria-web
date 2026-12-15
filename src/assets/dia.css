@@ -143,6 +143,10 @@ footer{padding:40px 0;background:var(--ink)}
   .slot .t{grid-row:auto}
   .cta-box{padding:80px 24px;border-radius:32px}
 }
+/* en celular el desenfoque animado es lo más caro: se quita y el movimiento se mantiene */
+@media (max-width:640px),(pointer:coarse){
+  .fx{filter:none!important}
+}
 
 /* ===== Movimiento reducido ===== */
 @media (prefers-reduced-motion:reduce){
