@@ -1,4 +1,7 @@
 import { APP_STORE, PLAY_STORE } from '../../lib/tiendas';
+import TextoRota from './TextoRota';
+
+const PALABRAS = ['calificaciones', 'avisos', 'tareas', 'pagos'];
 
 export default function DescargaApp() {
   return (
@@ -8,8 +11,8 @@ export default function DescargaApp() {
           <div className="ring" aria-hidden="true" />
           <div className="c">
             <div className="kicker" style={{ margin: "0 auto 26px", background: "rgba(255,255,255,.12)", color: "#fff" }}>Para familias</div>
-            <h2 className="display">La escuela de tus hijos,{" "}<span>en tu celular.</span></h2>
-            <p>Calificaciones, avisos, tareas y pagos en EskolariApp. Descárgala gratis.</p>
+            <h2 className="display">La escuela de tus hijos en tu celular:{" "}<br /><TextoRota textos={PALABRAS} /></h2>
+            <p>Todo en EskolariApp. Descárgala gratis.</p>
             <div className="stores">
               <a className="store" href={PLAY_STORE} target="_blank" rel="noopener">
                 <svg className="i"><use href="#i-google" /></svg><span><small>Disponible en</small><b>Google Play</b></span>

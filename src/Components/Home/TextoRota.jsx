@@ -1,0 +1,57 @@
+import { useEffect, useRef, useState } from 'react';
+
+// Palabra que rota dentro de una pastilla: las letras de la nueva suben desde abajo,
+// empezando por la última, y las de la anterior salen hacia arriba. El ancho de la
+// pastilla se ajusta a cada palabra. Solo rota mientras se ve en pantalla y no rota
+// con "reducir movimiento". Los lectores de pantalla leen la lista completa.
+export default function TextoRota({ textos, intervalo = 2000 }) {
+  const [estado, setEstado] = useState({ actual: 0, anterior: null, vuelta: 0 });
+  const [ancho, setAncho] = useState();
+  const caja = useRef(null);
+  const palabra = useRef(null);
+
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(caja.current);
+    const t = setInterval(() => {
+      if (!visible || document.hidden) return;
+      setEstado(s => ({ actual: (s.actual + 1) % textos.length, anterior: s.actual, vuelta: s.vuelta + 1 }));
+    }, intervalo);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [textos.length, intervalo]);
+
+  // Mide la palabra que entra (y vuelve a medir si cambia la fuente o el tamaño de pantalla).
+  // offsetWidth y no getBoundingClientRect: la tarjeta entra escalada y eso no debe contar.
+  useEffect(() => {
+    const el = palabra.current;
+    const ro = new ResizeObserver(() => setAncho(el.offsetWidth + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [estado.vuelta]);
+
+  const letras = texto => {
+    const l = Array.from(texto);
+    return l.map((c, j) => (
+      <span key={j} className="ch" style={{ '--d': `${(l.length - 1 - j) * 25}ms` }}>{c}</span>
+    ));
+  };
+
+  const { actual, anterior, vuelta } = estado;
+  // La nueva espera a que salga la anterior (salida de .3s más el escalonado de sus letras).
+  const espera = anterior === null ? 0 : 300 + (Array.from(textos[anterior]).length - 1) * 25;
+  return (
+    <>
+      <span className="rota" ref={caja} aria-hidden="true">
+        <span className="pista" style={{ width: ancho, transitionDelay: `${espera}ms` }}>
+          {anterior !== null && (
+            <span key={`s${vuelta}`} className="palabra sale">{letras(textos[anterior])}</span>
+          )}
+          <span key={vuelta} ref={palabra} className={vuelta ? 'palabra entra' : 'palabra'} style={{ '--espera': `${espera}ms` }}>{letras(textos[actual])}</span>
+        </span>
+      </span>
+      <span className="sr">{textos.join(', ')}</span>
+    </>
+  );
+}
