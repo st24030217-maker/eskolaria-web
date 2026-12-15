@@ -1,18 +1,55 @@
-# Diseño en Figma: Landing de Eskolaria
+# Diseño de Eskolaria
 
-Archivo de Figma: https://www.figma.com/design/CNrB4NMhTOlaBldza0g0aH
+La fuente de verdad del diseño es el código: [`src/assets/main.css`](../src/assets/main.css) (portada) y [`src/assets/dia.css`](../src/assets/dia.css) ("Un día con Eskolaria"). Las dos hojas usan los mismos tokens con los mismos nombres. Si cambias un color o una medida, cámbialo en las dos.
 
-Diseño de escritorio (1440 px) de la landing, tomado de `index.html`. Todas las capas son editables: textos, componentes y variables. No hay capturas pegadas.
+## Archivo de Figma (desactualizado)
 
-![Landing de Eskolaria (escritorio)](landing-desktop.png)
+Archivo: https://www.figma.com/design/CNrB4NMhTOlaBldza0g0aH
 
-## Qué incluye el archivo
+> **Ojo:** el archivo de Figma y `landing-desktop.png` muestran el **diseño anterior**: tema oscuro, títulos en Bricolage Grotesque, el reloj "ahora mismo" y otras variables (`red-2`, `black`, `graphite`, `mist`, `paper`). El sitio actual es claro, usa solo Inter y tiene otras secciones. Toma el Figma como historial, no como referencia para construir.
 
-- **Página:** navegación, portada con el reloj "ahora mismo", franjas de módulos, "Un día con Eskolaria", portales (bento), pagos y facturación, índice de módulos, llamada a la acción y pie de página.
-- **Variables de color** (`Eskolaria / Color`): `red`, `red-2`, `black`, `graphite`, `mist`, `paper`, `white` y grises de apoyo. Son los mismos valores que las variables CSS de `:root`.
-- **Estilos de texto:** Bricolage Grotesque para títulos e Inter para el cuerpo (`Display/*`, `Heading/*`, `Body/*`, `UI/*`, `Kicker`).
-- **Componentes:** `Button` (Rojo / Contorno), `Kicker`, `Tag`, `Slot` (fila del día, con ícono intercambiable), `Ticket` (Pagado / Generada / Timbrada), `ModuleRow` y los íconos del sprite (`Icon/*`).
+![Diseño anterior de la landing (escritorio)](landing-desktop.png)
 
-## Archivos
+## Tokens actuales
 
-- `landing-desktop.png`: exportación del frame completo a 1x.
+Están definidos en el `:root` de cada hoja.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--red` | `#FF0742` | Acento y llamadas a la acción |
+| `--red-soft` | `#FFE3EB` | Rosa suave: botones secundarios, íconos, tarjetas destacadas |
+| `--ink` | `#003746` | Petróleo: texto principal y fondos oscuros |
+| `--ink-2` | `#3A3A3A` | Texto secundario |
+| `--muted` | `#8A8A90` | Texto terciario, etiquetas |
+| `--on-dark` | `#B8B8BE` | Texto secundario sobre petróleo |
+| `--line` | `#E6E6E4` | Bordes |
+| `--bone` | `#F2F2F0` | Superficies grises |
+| `--white` | `#FFFFFF` | Fondo |
+| `--green` | `#2EC08B` | Estados de éxito (pagado, en línea) |
+| `--glow` | `0 0 4px 0 #FFE3EB` | Brillo de botones |
+| `--ease` | `cubic-bezier(.2,.8,.2,1)` | Curva de todas las transiciones |
+| `--max` | `1200px` | Ancho máximo del contenido |
+
+## Tipografía
+
+El sitio usa una sola familia, **Inter** (`--body`), que se carga desde Google Fonts en `index.html` y `dia.html`. Los títulos van en pesos ligeros con interletrado cerrado:
+
+- Títulos de sección: peso 350, `letter-spacing: -.025em`.
+- Bloque grande de la portada (`.mega`): peso 300.
+- Cuerpo: peso 400. Botones y etiquetas: peso 500 a 600.
+
+## Formas
+
+- Botones, etiquetas y chips en forma de píldora (radio completo).
+- Tarjetas con borde `--line` sobre fondo blanco o `--bone`.
+- Las animaciones de scroll las aplica `src/lib/scrollFx.js`, que solo agrega clases. Con "reducir movimiento" activado no hay animaciones.
+
+## Páginas y secciones
+
+**Portada (`index.html`)**, en este orden: encabezado, portada (capturas reales del sistema y de la app), "Una escuela. Un sistema.", cifras, nosotros, portales, beneficios para familias, EskolariApp, descarga la app, pagos y facturación, CRM, índice de módulos, cifras de la app, opiniones, paquetes, preguntas frecuentes, misión, contacto y pie de página.
+
+**Un día con Eskolaria (`dia.html`)**: encabezado, línea del tiempo del día (de la entrada a la cena), llamada a pedir una demostración y pie de página.
+
+## Archivos de esta carpeta
+
+- `landing-desktop.png`: exportación del frame de Figma a 1x. Es el diseño anterior.
