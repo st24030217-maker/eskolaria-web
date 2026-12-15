@@ -23,6 +23,7 @@ import Mision from '../Components/Home/Mision';
 import DescargaApp from '../Components/Home/DescargaApp';
 import Contacto from '../Components/Home/Contacto';
 import PiePagina from '../Components/Home/PiePagina';
+import Hablamos from '../Components/Home/Hablamos';
 
 /* Animaciones de scroll de la portada: [selector, efecto, retraso, tramo] */
 const FX = [
@@ -84,6 +85,7 @@ export default function HomePage() {
         <Contacto plan={plan} />
       </main>
       <PiePagina />
+      <Hablamos />
     </>
   );
 }

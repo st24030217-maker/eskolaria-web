@@ -426,6 +426,34 @@ header.hide{transform:translateY(-100%)}
 @keyframes stamp-in{to{opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}}
 @keyframes stamp-float{0%,100%{opacity:1;transform:translateY(0) rotate(-4deg)}50%{opacity:1;transform:translateY(-3px) rotate(-3deg)}}
 
+/* ===== Vista expandible (VistaExpandible.jsx) ===== */
+/* píldora que crece a tarjeta; el cubic-bezier pasado de 1 da el rebote de resorte */
+.vx{--w1:170px;--h1:50px;--r1:99px;--w2:330px;--h2:350px;--r2:30px;--spring:cubic-bezier(.34,1.45,.55,1);position:relative;width:var(--w1);height:var(--h1);border-radius:var(--r1);overflow:hidden;transition:width .6s var(--spring),height .6s var(--spring),border-radius .45s var(--ease),transform .3s var(--spring)}
+.vx.abierta{width:var(--w2);height:var(--h2);border-radius:var(--r2)}
+.vx:not(.abierta):has(.vx-pildora:active){transform:scale(1.06)}
+.vx-pildora{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity .25s,transform .6s var(--spring)}
+.vx.abierta .vx-pildora{opacity:0;transform:translateY(60px);pointer-events:none}
+/* el panel mide siempre lo de la tarjeta abierta: el contenido no se reacomoda al crecer */
+.vx-panel{position:absolute;right:0;bottom:0;width:var(--w2);height:var(--h2);opacity:0;pointer-events:none;transition:opacity .2s}
+.vx.abierta .vx-panel{opacity:1;pointer-events:auto;transition:opacity .45s .12s}
+.vx-cerrar{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;opacity:0;transition:opacity .2s}
+.vx.abierta .vx-cerrar{opacity:1;transition:opacity .3s .35s}
+.vx-cerrar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* botón flotante de contacto (Hablamos.jsx): crece hacia arriba y a la izquierda */
+.hablamos{--h2:410px;position:fixed;right:24px;bottom:24px;z-index:55;background:var(--ink);color:#fff;box-shadow:0 18px 40px -14px rgba(0,55,70,.55)}
+.hablamos .vx-pildora{font-size:16px;font-weight:500;letter-spacing:-.01em}
+.hablamos .punto{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,7,66,.25)}
+.hablamos .vx-panel{padding:26px 22px 22px}
+.hablamos h3{font-size:26px;font-weight:500;letter-spacing:-.03em;margin:0}
+.hablamos p{margin:6px 0 18px;color:var(--on-dark);font-size:14.5px}
+.hablamos ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hablamos li a{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(255,255,255,.07);transition:background .2s}
+.hablamos li a:hover{background:rgba(255,255,255,.14)}
+.hablamos .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:18px;flex:none}
+.hablamos b{display:block;font-weight:500;font-size:15.5px}
+.hablamos small{display:block;color:var(--on-dark);font-size:13px}
+
 /* ===== Responsivo ===== */
 @media (max-width:980px){
   .nav{position:relative}
@@ -463,6 +491,7 @@ header.hide{transform:translateY(-100%)}
   .nav .btn{display:none}
   .stage{height:330px}
   .browser{top:10px}
+  .hablamos{right:16px;bottom:16px;--w2:min(330px,calc(100vw - 32px))}
   .hand{width:200px;left:-10px;top:70px}
   .facts-grid{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
