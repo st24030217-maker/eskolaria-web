@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Shader, Satin, RadialGradient, Liquify } from "shaders/react";
+import { Shader, Satin, RadialGradient } from "shaders/react";
 import { useWebGPU } from "../../lib/useWebGPU";
 
-// Fondo claro del hero: seda perlada que se tiñe de rosa detrás del producto y
-// ondula bajo el cursor. Diseñado en el editor de Shaders (id 4758403).
-// Sin WebGPU (o con "reducir movimiento") el hero conserva su fondo blanco.
+// Fondo claro del hero: seda perlada que se tiñe de rosa detrás del producto.
+// Diseñado en el editor de Shaders (id 4758403); aquí va sin el efecto del
+// cursor (Liquify), que agregaba una pasada de GPU y hacía lenta la página.
+// Sin WebGPU, en celular o con "reducir movimiento" el hero queda blanco.
 export default function FondoSeda() {
   const [activo, setActivo] = useWebGPU();
   const [listo, setListo] = useState(false);
@@ -12,8 +13,8 @@ export default function FondoSeda() {
 
   return (
     <div className={`hero-fondo${listo ? " on" : ""}`} aria-hidden="true">
-      {/* El canvas se dibuja a media resolución y se escala al doble con CSS:
-          la seda es suave, no se nota, y cuesta ~4 veces menos GPU. */}
+      {/* El canvas se dibuja a 1/3 de resolución y se escala al triple con CSS:
+          la seda es suave, casi no se nota, y cuesta ~9 veces menos GPU. */}
       <Shader
         className="hero-fondo-canvas"
         toneMapping="neutral"
@@ -49,9 +50,7 @@ export default function FondoSeda() {
             { color: "#ffe3eb", position: 0.55 },
             { color: "#ffffff", position: 1 },
           ]}
-        />
-        <Liquify intensity={6} radius={1.1} stiffness={3} damping={2} edges="mirror" />
-      </Shader>
+        />      </Shader>
     </div>
   );
 }
