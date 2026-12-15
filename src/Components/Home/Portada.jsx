@@ -1,6 +1,14 @@
+import { lazy, Suspense } from "react";
+
+// La librería de shaders pesa ~1 MB: el fondo se carga en un archivo aparte,
+// después de la página, y aparece con un fundido cuando está listo.
+const FondoSeda = lazy(() => import("./FondoSeda"));
+
 export default function Portada() {
   return (
     <section className="hero" id="inicio">
+      <Suspense fallback={null}><FondoSeda /></Suspense>
+      <div className="hero-fade" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <div className="kicker rv">App para familias y escuelas · Hecho en México</div>

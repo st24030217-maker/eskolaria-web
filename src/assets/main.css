@@ -107,6 +107,15 @@ header.hide{transform:translateY(-100%)}
 
 /* ===== Portada ===== */
 .hero{position:relative;padding:136px 0 64px;background:var(--white);overflow:visible}
+/* fondo de seda animado (FondoSeda.jsx): va detrás porque está antes
+   en el DOM y .hero-grid crea su propia capa con perspective. El canvas mide la
+   mitad y se escala al doble: dibuja a media resolución para gastar menos GPU. */
+.hero-fondo{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-fondo.on{opacity:1}
+.hero-fondo-canvas{position:absolute;top:0;left:0;width:50%;height:50%;transform:scale(2);transform-origin:0 0}
+/* funde el pie del hero con el petróleo de la sección siguiente (.mega); con
+   varias paradas para que la transición sea suave y sin bandas */
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;background:linear-gradient(to bottom,rgba(0,55,70,0) 0%,rgba(0,55,70,.04) 20%,rgba(0,55,70,.14) 40%,rgba(0,55,70,.32) 60%,rgba(0,55,70,.58) 78%,rgba(0,55,70,.85) 92%,var(--ink) 100%)}
 .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;perspective:1300px}
 .hero h1{margin:24px 0 28px}
 .hero h1.hero-t{font-size:clamp(44px,5.6vw,84px)}
@@ -122,13 +131,14 @@ header.hide{transform:translateY(-100%)}
 /* el texto se aleja al bajar (--h lo pone scrollFx) */
 .hero-copy{translate:0 calc(var(--h,0) * -260px);scale:calc(1 - var(--h,0) * .25);opacity:calc(1 - var(--h,0) * 1.4);filter:blur(calc(var(--h,0) * 18px))}
 /* capturas reales: web en navegador + app en la mano */
-.stage{position:relative;height:620px}
-.browser{position:absolute;top:40px;right:0;width:100%;margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,55,70,.35);translate:0 calc(var(--h,0) * -70px);rotate:calc(var(--h,0) * 3deg)}
+/* navegador a la derecha y la mano a su lado, encimada sobre su orilla izquierda */
+.stage{position:relative;height:500px}
+.browser{position:absolute;top:40px;right:0;width:84%;margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,55,70,.35);translate:0 calc(var(--h,0) * -70px);rotate:calc(var(--h,0) * 3deg)}
 .browser img{width:100%;height:auto;display:block}
 .bbar{display:flex;gap:6px;padding:12px 16px;background:var(--bone)}
 .bbar i{width:10px;height:10px;border-radius:50%;background:#D6D6D8}
 .bbar i:first-child{background:var(--red)}
-.hand{position:absolute;left:-70px;bottom:-150px;width:400px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,55,70,.18));translate:calc(var(--h,0) * -40px) calc(var(--h,0) * -260px);rotate:calc(var(--h,0) * -10deg);animation:bob 7s ease-in-out infinite}
+.hand{position:absolute;left:-90px;top:110px;width:340px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,55,70,.18));translate:calc(var(--h,0) * -40px) calc(var(--h,0) * -260px);rotate:calc(var(--h,0) * -10deg);animation:bob 7s ease-in-out infinite}
 
 /* ===== Una escuela. Un sistema. (bloque fijo, --m lo pone scrollFx) ===== */
 .mega{height:220vh;position:relative;background:var(--ink)}
@@ -426,8 +436,8 @@ header.hide{transform:translateY(-100%)}
   .nav ul a:active{background:var(--red-soft)}
   .nav.open ul{opacity:1;visibility:visible;transform:none}
   .hero-grid{grid-template-columns:1fr;gap:40px}
-  .stage{height:540px;max-width:640px;margin:0 auto;width:100%}
-  .hand{left:-20px;width:340px;bottom:-130px}
+  .stage{height:480px;max-width:640px;margin:0 auto;width:100%}
+  .hand{left:-20px;width:300px;top:100px}
   .facts-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr 1fr}
   .c-dir,.c-pad{grid-column:span 2}
@@ -451,9 +461,9 @@ header.hide{transform:translateY(-100%)}
   .wrap{padding:0 20px}
   .menu-btn{margin-right:0}
   .nav .btn{display:none}
-  .stage{height:400px}
+  .stage{height:330px}
   .browser{top:10px}
-  .hand{width:250px;left:-10px;bottom:-110px}
+  .hand{width:200px;left:-10px;top:70px}
   .facts-grid{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .cell{padding:28px}
