@@ -51,6 +51,7 @@ export default function Celular() {
         <div className="lock-pill" />
         <div className={'lock-phone' + (ping ? ' ping' : '')} ref={phone}>
           <span className="island"><img src="/assets/isotipo.png" alt="" /><i /></span>
+          <img className="lock-logo" src="/assets/logo-eskolaria-blanco.png" alt="" width="600" height="150" />
           <div className="lock-time"><small>lunes 15 de diciembre</small>9:41</div>
           <div className="notifs">
             {lista.map(({ id, msg: [titulo, texto], etapa, hace }) => (

@@ -1,7 +1,20 @@
 import { paquetes } from '../../Data/paquetes';
+import { auraLift } from '../../lib/auraLift';
 
-/* onElegir avisa al formulario de contacto qué plan se eligió, para dejar el mensaje listo */
+/* onElegir avisa al formulario de contacto qué plan se eligió, para dejar el mensaje listo.
+   Al elegir, la tarjeta hace el efecto aura-lift y luego baja al formulario. */
 export default function Paquetes({ onElegir }) {
+  const elegir = (e, p) => {
+    e.preventDefault();
+    onElegir?.(p.nombre);
+    auraLift(e.currentTarget.closest('.plan'), { claro: !p.destacado, ms: 1600 })
+      .then(() => {
+        // scrollIntoView y no location.hash: si la dirección ya dice #contacto, el hash no movería nada
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', '#contacto');
+      });
+  };
+
   return (
     <section className="sec bone" id="paquetes">
       <div className="wrap">
@@ -21,7 +34,7 @@ export default function Paquetes({ onElegir }) {
               <ul>
                 {p.funciones.map(f => <li key={f}><svg className="i"><use href="#i-check" /></svg>{f}</li>)}
               </ul>
-              <a className={'btn ' + (p.destacado ? 'btn-red' : 'btn-line')} href="#contacto" onClick={() => onElegir?.(p.nombre)}>
+              <a className={'btn ' + (p.destacado ? 'btn-red' : 'btn-line')} href="#contacto" onClick={e => elegir(e, p)}>
                 Elegir plan {p.corto} <span className="arr">→</span>
               </a>
             </article>

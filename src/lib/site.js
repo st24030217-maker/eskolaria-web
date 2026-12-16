@@ -27,13 +27,20 @@ export function initSite() {
 
   if (!reduce) {
     const hdr = $('#hdr'), bar = $('#progress'), ghost = $('#ghost'), rail = $('#rail'), tl = $('#timeline'), pay = $('#pagos');
-    let lastY = scrollY, raf = 0;
+    let lastY = scrollY, raf = 0, recorrido = 0;
     const frame = () => {
       const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
       if (hdr) {
         hdr.classList.toggle('solid', y > 40);
-        hdr.classList.toggle('hide', dy > 4 && y > 400);
-        if (dy < -4) hdr.classList.remove('hide');
+        // Se esconde al bajar y solo vuelve al subir de verdad (80 px seguidos).
+        // Se acumula el recorrido en una dirección para que un scroll lento
+        // (pocos px por cuadro) no lo haga aparecer y desaparecer.
+        if (y < 400) { recorrido = 0; hdr.classList.remove('hide'); }
+        else if (dy) {
+          recorrido = (dy > 0) === (recorrido > 0) ? recorrido + dy : dy;
+          if (recorrido > 30) hdr.classList.add('hide');
+          else if (recorrido < -80) hdr.classList.remove('hide');
+        }
       }
       if (bar) bar.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - vh)})`;
       if (tl && rail) {
@@ -62,6 +69,17 @@ export function initSite() {
         });
         on(c, 'mouseleave', () => { c.style.transform = ''; });
       });
+      /* Mockup de la app (AppMovil.jsx): el teléfono se inclina hacia el cursor en toda la sección */
+      const palm = $('.palm'), appm = $('.appm-in');
+      if (palm && appm) {
+        on(palm, 'mousemove', e => {
+          const r = appm.getBoundingClientRect();
+          const ax = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * .9)));
+          const ay = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * .7)));
+          appm.style.setProperty('--ax', ax.toFixed(3)); appm.style.setProperty('--ay', ay.toFixed(3));
+        });
+        on(palm, 'mouseleave', () => { appm.style.setProperty('--ax', 0); appm.style.setProperty('--ay', 0); });
+      }
       /* Botones magnéticos */
       $$('.mag').forEach(b => {
         on(b, 'mousemove', e => {

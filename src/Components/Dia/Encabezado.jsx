@@ -5,6 +5,7 @@ const enlaces = [
   ['index.html#portales', 'Portales'],
   ['index.html#pagos', 'Pagos'],
   ['index.html#modulos', 'Módulos'],
+  ['opiniones.html', 'Opiniones'],
 ];
 
 export default function Encabezado() {

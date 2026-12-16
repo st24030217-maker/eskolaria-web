@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Palabra que rota dentro de una pastilla: las letras de la nueva suben desde abajo,
-// empezando por la última, y las de la anterior salen hacia arriba. El ancho de la
+// Palabra que rota dentro de una pastilla (movimiento de animated-text de reacticx):
+// las letras de la nueva entran de izquierda a derecha, desenfocadas y pequeñas, con
+// rebote; las de la anterior salen hacia arriba girando y se desenfocan. El ancho de la
 // pastilla se ajusta a cada palabra. Solo rota mientras se ve en pantalla y no rota
 // con "reducir movimiento". Los lectores de pantalla leen la lista completa.
 export default function TextoRota({ textos, intervalo = 2000 }) {
@@ -31,24 +32,22 @@ export default function TextoRota({ textos, intervalo = 2000 }) {
     return () => ro.disconnect();
   }, [estado.vuelta]);
 
-  const letras = texto => {
-    const l = Array.from(texto);
-    return l.map((c, j) => (
-      <span key={j} className="ch" style={{ '--d': `${(l.length - 1 - j) * 25}ms` }}>{c}</span>
-    ));
-  };
+  // Escalonado: 40 ms por letra al entrar, la mitad al salir.
+  const letras = (texto, paso) => Array.from(texto).map((c, j) => (
+    <span key={j} className="ch" style={{ '--d': `${j * paso}ms` }}>{c}</span>
+  ));
 
   const { actual, anterior, vuelta } = estado;
-  // La nueva espera a que salga la anterior (salida de .3s más el escalonado de sus letras).
-  const espera = anterior === null ? 0 : 300 + (Array.from(textos[anterior]).length - 1) * 25;
+  // La nueva espera a que salga la anterior (salida de .25s más el escalonado de sus letras).
+  const espera = anterior === null ? 0 : 250 + (Array.from(textos[anterior]).length - 1) * 20;
   return (
     <>
       <span className="rota" ref={caja} aria-hidden="true">
         <span className="pista" style={{ width: ancho, transitionDelay: `${espera}ms` }}>
           {anterior !== null && (
-            <span key={`s${vuelta}`} className="palabra sale">{letras(textos[anterior])}</span>
+            <span key={`s${vuelta}`} className="palabra sale">{letras(textos[anterior], 20)}</span>
           )}
-          <span key={vuelta} ref={palabra} className={vuelta ? 'palabra entra' : 'palabra'} style={{ '--espera': `${espera}ms` }}>{letras(textos[actual])}</span>
+          <span key={vuelta} ref={palabra} className={vuelta ? 'palabra entra' : 'palabra'} style={{ '--espera': `${espera}ms` }}>{letras(textos[actual], 40)}</span>
         </span>
       </span>
       <span className="sr">{textos.join(', ')}</span>

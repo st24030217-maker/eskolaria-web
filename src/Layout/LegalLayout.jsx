@@ -15,7 +15,7 @@ export default function LegalLayout({ titulo, children }) {
       </main>
       <footer className="foot">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Eskolaria · Desarrollado por RESO Sistemas</span>
+          <span>© {new Date().getFullYear()} Eskolaria · Desarrollado por Grupo RESO</span>
           <nav><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos y condiciones</a></nav>
         </div>
       </footer>

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { preguntas } from '../../Data/preguntas';
 
 /* Preguntas frecuentes con pestañas por perfil (se cambian con clic o con las flechas del teclado).
-   Los tres paneles siempre están en la página y solo se ocultan, para que las animaciones de scroll los encuentren. */
+   Vive en su propia página (preguntas.html), donde el título es el h1. */
 export default function Preguntas() {
   const [activa, setActiva] = useState(0);
   const tabs = useRef([]);
@@ -16,12 +16,12 @@ export default function Preguntas() {
   };
 
   return (
-    <section className="sec" id="preguntas-frecuentes">
+    <section className="sec pag-aparte" id="preguntas-frecuentes">
       <div className="wrap">
         <div className="sec-head solo">
           <div>
             <div className="kicker rv">Preguntas frecuentes</div>
-            <h2 className="display">Lo que más nos <em>preguntan.</em></h2>
+            <h1 className="display">Lo que más nos <em>preguntan.</em></h1>
           </div>
         </div>
         <div className="tabs rv" role="tablist" aria-label="Preguntas por perfil">

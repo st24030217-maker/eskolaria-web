@@ -16,14 +16,11 @@ import NumerosApp from '../Components/Home/NumerosApp';
 import Crm from '../Components/Home/Crm';
 import Palma from '../Components/Home/Palma';
 import Modulos from '../Components/Home/Modulos';
-import Opiniones from '../Components/Home/Opiniones';
 import Paquetes from '../Components/Home/Paquetes';
-import Preguntas from '../Components/Home/Preguntas';
 import Mision from '../Components/Home/Mision';
 import DescargaApp from '../Components/Home/DescargaApp';
 import Contacto from '../Components/Home/Contacto';
 import PiePagina from '../Components/Home/PiePagina';
-import Hablamos from '../Components/Home/Hablamos';
 
 /* Animaciones de scroll de la portada: [selector, efecto, retraso, tramo] */
 const FX = [
@@ -40,14 +37,12 @@ const FX = [
   ['.crm-item', 'r', i => i * .07, .7],
   ['.palm', 'window', 0, 1],
   ['.checks li', 'slide', i => .15 + i * .03, .5],
-  ['.lock', 'lock', 0, .9],
   ['.quote', 'flip', i => i * .08, .8],
   ['.plan', i => (i % 2 ? 'r' : 'l'), 0, .85],
   ['.tabs', 'wipe', 0, .5],
   ['.qa details', 'slide', i => i * .04, .6],
   ['.cbox', 'l', i => i * .06, .7],
   ['.form', 'r', 0, .8],
-  ['.mision', 'words', 0, 1.15],
 ];
 
 export default function HomePage() {
@@ -78,14 +73,11 @@ export default function HomePage() {
         <Crm />
         <Modulos />
         <NumerosApp />
-        <Opiniones />
         <Paquetes onElegir={setPlan} />
-        <Preguntas />
         <Mision />
         <Contacto plan={plan} />
       </main>
       <PiePagina />
-      <Hablamos />
     </>
   );
 }

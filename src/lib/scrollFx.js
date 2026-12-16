@@ -26,6 +26,7 @@ export function initScrollFx(registros) {
   const tickets = $$('.ticket');
   tickets.forEach(t => t.classList.remove('rv', 'in', 'd1', 'd2'));
   const hero = document.querySelector('.hero'), mega = document.querySelector('.mega'), pay = document.querySelector('.pay');
+  const mvz = document.querySelector('.mvz');
 
   /* Posición real de cada bloque en la página, sin contar su propia animación
      (getBoundingClientRect incluye translate/scale y retrasaría la aparición). */
@@ -41,7 +42,7 @@ export function initScrollFx(registros) {
   let k = .13, last = performance.now();
   const glide = (cur, target) => Math.abs(target - cur) < .0004 ? target : cur + (target - cur) * k;
   const setVar = (el, name, v) => { if (el['_' + name] !== v) { el['_' + name] = v; el.style.setProperty(name, v); } };
-  let hCur = 0, mCur = 0, prevY = -1, prevVh = 0, raf = 0;
+  let hCur = 0, mCur = 0, qCur = 0, prevY = -1, prevVh = 0, raf = 0;
 
   function frame(now = performance.now()) {
     k = 1 - Math.pow(1 - .13, Math.min(now - last, 250) / 16.67); last = now;
@@ -69,6 +70,12 @@ export function initScrollFx(registros) {
       const r = mega.getBoundingClientRect(), m = glide(mCur, clamp(-r.top / (r.height - vh)));
       if (m !== mCur) { mCur = m; moving = true; }
       setVar(mega, '--m', m.toFixed(4)); setVar(mega, '--mz', (1 + m * m * m * 28).toFixed(3));
+    }
+    /* misión: mismo bloque fijo que .mega, su avance va en --q */
+    if (mvz) {
+      const r = mvz.getBoundingClientRect(), q = glide(qCur, clamp(-r.top / (r.height - vh)));
+      if (q !== qCur) { qCur = q; moving = true; }
+      setVar(mvz, '--q', q.toFixed(4));
     }
     if (pay) {
       const r = pay.getBoundingClientRect();

@@ -64,7 +64,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .sec.bone .kicker{background:var(--white)}
 .sec .display em{font-style:normal;color:var(--red)}
 .sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
-.sec-head h2{font-size:clamp(40px,5.6vw,80px);margin-top:22px}
+.sec-head h2,.sec-head h1{font-size:clamp(40px,5.6vw,80px);margin-top:22px}
+/* secciones en su propia página (opiniones.html, preguntas.html): espacio para el encabezado fijo */
+.pag-aparte{min-height:calc(100vh - 200px);padding-top:180px}
 .sec-head p{font-size:18px;line-height:1.4;color:var(--ink-2);max-width:460px;justify-self:end}
 .sec.dark .sec-head p{color:var(--on-dark)}
 .sec-head.solo{grid-template-columns:1fr;max-width:900px}
@@ -100,10 +102,21 @@ header.hide{transform:translateY(-100%)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
 .nav img{height:26px;width:auto}
 .nav ul{display:flex;gap:30px;list-style:none;padding:14px 28px;border-radius:100px;background:var(--white);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:350}
-.nav ul a{position:relative}
-.nav ul a:hover{color:var(--red)}
+/* lupa al pasar el mouse: --z lo pone Encabezado.jsx */
+.nav ul a{position:relative;display:inline-block;transform:scale(var(--z,1));transform-origin:50% 75%;transition:transform .25s cubic-bezier(.3,1.4,.5,1),color .2s}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--red)}
 .nav .btn{padding:13px 26px;font-size:15px}
-.menu-btn{display:none}
+
+/* dock del menú en celular y tableta (Dock.jsx, versión web de mobile-dock).
+   --s es el ancho de cada lugar en px (44 en reposo); el ícono crece desde abajo en proporción. */
+.dock{display:none}
+.dock ul{display:flex;align-items:flex-end;padding:6px 6px 8px;list-style:none;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 0 0 1px rgba(0,55,70,.08),0 18px 40px -16px rgba(0,55,70,.45);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dock-item{--s:44;position:relative;display:flex;justify-content:center;align-items:flex-end;width:calc(var(--s) * 1px);height:44px;margin:0 1px;-webkit-tap-highlight-color:transparent;transition:width .3s cubic-bezier(.3,1.35,.5,1)}
+.dock-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--red-soft);color:var(--red);font-size:20px;transform-origin:50% 100%;scale:calc(var(--s) / 44);transition:scale .3s cubic-bezier(.3,1.35,.5,1),background .2s,color .2s}
+.dock .activa .dock-item,.dock .activa .dock-ico{transition-duration:.12s}
+.dock-item[aria-current] .dock-ico{background:var(--red);color:#fff}
+.dock-tip{position:absolute;left:50%;bottom:calc(var(--s) * 1px + 6px);padding:4px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;opacity:0;translate:-50% 6px;pointer-events:none;transition:opacity .15s,translate .2s}
+.dock-item.foco .dock-tip,.dock-item:focus-visible .dock-tip{opacity:1;translate:-50% 0}
 
 /* ===== Portada ===== */
 .hero{position:relative;padding:136px 0 64px;background:var(--white);overflow:visible}
@@ -123,22 +136,25 @@ header.hide{transform:translateY(-100%)}
 .hero h1 .r{color:var(--red)}
 .hero h1 .ghost-k{display:inline-grid;place-items:center;width:1.25em;height:.82em;margin:0 .06em;border-radius:100px;background:var(--red-soft);vertical-align:-.04em}
 .hero h1 .ghost-k img{height:.56em;width:auto}
-.hero p{max-width:470px;font-size:18px;line-height:1.4;color:var(--ink-2)}
+.hero-copy p{max-width:470px;font-size:18px;line-height:1.4;color:var(--ink-2)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
 /* palabras del título que suben al cargar */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .w>span{display:inline-block;transform:translateY(110%) rotate(6deg);animation:up 1.1s var(--ease) forwards;animation-delay:calc(var(--i)*.09s + .15s)}
 /* el texto se aleja al bajar (--h lo pone scrollFx) */
 .hero-copy{translate:0 calc(var(--h,0) * -260px);scale:calc(1 - var(--h,0) * .25);opacity:calc(1 - var(--h,0) * 1.4);filter:blur(calc(var(--h,0) * 18px))}
-/* capturas reales: web en navegador + app en la mano */
-/* navegador a la derecha y la mano a su lado, encimada sobre su orilla izquierda */
+/* capturas reales: la web en un navegador atrás y la app en el celular al frente */
 .stage{position:relative;height:500px}
-.browser{position:absolute;top:40px;right:0;width:84%;margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,55,70,.35);translate:0 calc(var(--h,0) * -70px);rotate:calc(var(--h,0) * 3deg)}
+.browser{position:absolute;top:30px;left:0;width:88%;margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,55,70,.35);translate:0 calc(var(--h,0) * -70px);rotate:calc(var(--h,0) * 3deg)}
 .browser img{width:100%;height:auto;display:block}
 .bbar{display:flex;gap:6px;padding:12px 16px;background:var(--bone)}
 .bbar i{width:10px;height:10px;border-radius:50%;background:#D6D6D8}
 .bbar i:first-child{background:var(--red)}
-.hand{position:absolute;left:-90px;top:110px;width:340px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,55,70,.18));translate:calc(var(--h,0) * -40px) calc(var(--h,0) * -260px);rotate:calc(var(--h,0) * -10deg);animation:bob 7s ease-in-out infinite}
+/* celular con notificaciones (Celular.jsx: caja de 520×560, el teléfono va de 130 a 390px)
+   al frente, sobre la esquina inferior derecha del navegador; sin la píldora con foto de atrás.
+   left = 100% − 390px × escala deja la orilla derecha del teléfono en la del escenario. */
+.hero-cel .lock-pill{display:none}
+.hero-cel{--s:.62;position:absolute;left:calc(100% - 390px * var(--s));top:150px;width:520px;height:560px;scale:var(--s);transform-origin:0 0;translate:calc(var(--h,0) * -40px) calc(var(--h,0) * -260px);rotate:calc(var(--h,0) * -6deg)}
 
 /* ===== Una escuela. Un sistema. (bloque fijo, --m lo pone scrollFx) ===== */
 .mega{height:220vh;position:relative;background:var(--ink)}
@@ -193,13 +209,74 @@ header.hide{transform:translateY(-100%)}
 .mini-phone span em{font-style:normal;color:#7A7A80}
 .mini-phone span.n{justify-content:flex-start;border:0;background:var(--red);color:#fff;font-weight:600;animation:nudge 2.6s ease-in-out infinite}
 
-/* ===== EskolariApp: todo en la palma de tu mano ===== */
-.palm{display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center;padding:80px;border-radius:48px;background:var(--red-soft);overflow:hidden}
+/* ===== Eskolaria App: todo en la palma de tu mano ===== */
+.palm{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:80px;border-radius:48px;background:var(--red-soft);overflow:hidden}
+/* fondo con shader (FondoPalma.jsx): a media resolución y escalado, detrás del contenido */
+.palm{position:relative}
+.palm>*:not(.palm-fondo){position:relative;z-index:1}
+.palm-fondo{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.palm-fondo.on{opacity:1}
+.palm-fondo-canvas{position:absolute;top:0;left:0;width:50%;height:50%;transform:scale(2);transform-origin:0 0}
 .palm h2{font-size:clamp(40px,5vw,72px);margin:22px 0 32px}
 .palm .kicker{background:var(--white)}
 .checks{list-style:none;display:grid;gap:10px;margin-bottom:34px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--ink)}
 .checks li svg{width:24px;height:24px;padding:4px;margin-top:-1px;flex:none;border-radius:50%;background:var(--red);color:#fff;stroke-width:3}
+/* app abierta (AppMovil.jsx): teléfono inclinado en 3D con tarjetas flotando alrededor.
+   .appm-in mide siempre 440×600; en celular se escala desde el centro.
+   --e = lo que falta de la entrada (1 − --p de .palm): el teléfono llega acostado y girado
+   y se endereza; las tarjetas vuelan desde fuera. --ax/--ay (−1…1) los pone site.js con
+   el mouse: el teléfono se inclina hacia el cursor y las tarjetas se mueven con profundidad. */
+.appm{position:relative;height:600px}
+.appm-in{--e:calc(1 - var(--p,1));position:absolute;left:50%;top:0;width:440px;height:600px;margin-left:-220px;perspective:1100px}
+.appm-glow{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,7,66,.42),rgba(255,7,66,.14) 55%,transparent);scale:calc(.3 + var(--p,1) * .7);opacity:var(--p,1)}
+.appm-phone{position:absolute;left:80px;top:10px;width:280px;height:580px;padding:10px;border-radius:46px;background:#0d0d0f;box-shadow:0 0 0 1.5px #3a3a3e,0 60px 90px -40px rgba(0,55,70,.55);
+  transform:translateY(calc(var(--e) * 220px)) scale(calc(1 - var(--e) * .3)) rotateY(calc(-18deg - var(--e) * 55deg + var(--ax,0) * 16deg)) rotateX(calc(8deg + var(--e) * 50deg - var(--ay,0) * 12deg)) rotateZ(calc(4deg - var(--e) * 18deg));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:appm-flota 7s ease-in-out infinite}
+/* brillo que corre por la pantalla al mover el mouse */
+.appm-screen{position:relative}
+.appm-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:calc(50% - var(--ax,0) * 45%) 0;mix-blend-mode:soft-light;transition:background-position .6s cubic-bezier(.2,.8,.2,1)}
+.appm-screen{display:flex;flex-direction:column;gap:10px;height:100%;padding:10px 14px 0;border-radius:37px;background:#F6F6F4;overflow:hidden;color:var(--ink);font-size:11px;line-height:1.3;letter-spacing:-.01em}
+.appm-status{display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:11px;font-weight:600}
+.appm-status i{width:78px;height:22px;border-radius:99px;background:#0d0d0f}
+.appm-top{display:flex;align-items:center;gap:9px;margin-top:4px}
+.appm-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.appm-logo img{width:22px}
+.appm-top small{display:block;color:var(--muted);font-size:10px}
+.appm-top b{display:block;font-size:15px;font-weight:600}
+.appm-chip{margin-left:auto;padding:5px 9px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:9.5px;white-space:nowrap}
+.appm-pay{position:relative;display:grid;gap:1px;padding:14px 14px 15px;border-radius:20px;background:var(--red);color:#fff}
+.appm-pay small{font-size:10px;opacity:.85}
+.appm-pay b{font-size:25px;font-weight:500;letter-spacing:-.03em}
+.appm-pay span{font-size:9.5px;opacity:.85}
+.appm-pay em{position:absolute;right:12px;bottom:13px;padding:7px 15px;border-radius:99px;background:#fff;color:var(--red);font-style:normal;font-weight:600;font-size:11px;animation:appm-late 2.4s ease-in-out infinite}
+.appm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.appm-tiles span{display:grid;justify-items:center;gap:5px;padding:9px 2px 8px;border-radius:14px;background:#fff;font-size:8.5px;text-align:center;hyphens:manual}
+.appm-tiles i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:15px}
+.appm-grades{display:grid;gap:9px;padding:12px;border-radius:18px;background:#fff}
+.appm-grades p{font-weight:600;font-size:11.5px}
+.appm-grades div{display:grid;grid-template-columns:1fr auto;row-gap:4px;font-size:10.5px}
+.appm-grades div b{font-weight:600}
+.appm-grades div i{grid-column:1/-1;height:5px;border-radius:9px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/calc(var(--v) * 100% * var(--p,1)) 100%,var(--bone)}
+.appm-grades div:nth-of-type(1) i{background-image:linear-gradient(var(--red),var(--red))}
+.appm-tabs{display:flex;justify-content:space-around;margin:auto -14px 0;padding:11px 0 20px;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:18px}
+.appm-tabs svg:first-child{color:var(--red)}
+.appm-float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:#fff;box-shadow:0 24px 44px -20px rgba(0,55,70,.4);color:var(--ink);font-size:12px;line-height:1.25;
+  --t:clamp(0, (1 - var(--e)) * 1.6 - var(--tarde,0), 1);
+  transform:translate(calc((1 - var(--t)) * var(--dx) + var(--ax,0) * var(--prof)), calc((1 - var(--t)) * var(--dy) + var(--ay,0) * var(--prof))) rotate(calc((1 - var(--t)) * var(--gira))) scale(calc(.6 + var(--t) * .4));
+  opacity:var(--t);filter:blur(calc((1 - var(--t)) * 14px));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:appm-flota 6s ease-in-out infinite}
+.appm-float i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:16px}
+.appm-float i.ok{background:#DDF5EC;color:var(--green)}
+.appm-float b{display:block;font-weight:600}
+.appm-float small{display:block;color:var(--muted);font-size:11px}
+/* cada tarjeta: de dónde viene (--dx/--dy/--gira), qué tan tarde llega y su profundidad al mouse */
+.appm-float.f1{left:-30px;top:96px;animation-delay:-2s;--dx:-320px;--dy:-140px;--gira:-25deg;--tarde:.1;--prof:-26px}
+.appm-float.f2{right:-24px;top:318px;animation-delay:-4s;--dx:340px;--dy:60px;--gira:22deg;--tarde:.3;--prof:34px}
+.appm-float.f3{left:4px;bottom:44px;gap:8px;padding:12px 16px;animation-delay:-1s;--dx:-260px;--dy:220px;--gira:18deg;--tarde:.5;--prof:-40px}
+.appm-float.f3 b{font-size:30px;font-weight:500;letter-spacing:-.04em;color:var(--red)}
+@keyframes appm-flota{50%{translate:0 -12px}}
+@keyframes appm-late{50%{scale:1.08}}
 /* celular con pantalla de bloqueo: la foto continúa en la píldora de atrás (--p lo pone scrollFx) */
 .lock-wrap{justify-self:center;width:520px;height:560px}
 .lock{--img:url(/assets/pago-familia.jpg);--bgw:995px;--bgx:-300px;position:relative;width:520px;height:560px;margin:0}
@@ -214,7 +291,8 @@ header.hide{transform:translateY(-100%)}
 .island i{width:7px;height:7px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .25s}
 .lock-phone.ping .island{width:150px;margin-left:-75px}
 .lock-phone.ping .island img,.lock-phone.ping .island i{opacity:1;transition-delay:.2s}
-.lock-time{position:relative;z-index:1;margin-top:54px;text-align:center;color:#fff;font-weight:500;font-size:64px;letter-spacing:-.03em;line-height:1}
+.lock-logo{position:relative;z-index:1;display:block;width:auto;height:22px;margin:52px auto 0}
+.lock-time{position:relative;z-index:1;margin-top:12px;text-align:center;color:#fff;font-weight:500;font-size:64px;letter-spacing:-.03em;line-height:1}
 .lock-time small{display:block;margin-bottom:4px;font-size:13px;font-weight:500;letter-spacing:0;opacity:.9}
 .home-bar{position:absolute;bottom:8px;left:50%;z-index:1;width:96px;height:4px;margin-left:-48px;border-radius:9px;background:#fff}
 /* notificaciones que entran y salen */
@@ -245,10 +323,11 @@ header.hide{transform:translateY(-100%)}
 .rota .palabra{display:inline-block;white-space:nowrap}
 .rota .sale{position:absolute;left:0;top:0}
 .rota .ch{display:inline-block}
-.rota .entra .ch{animation:ch-entra .55s cubic-bezier(.3,1.25,.5,1) calc(var(--espera) + var(--d)) both}
-.rota .sale .ch{animation:ch-sale .3s cubic-bezier(.5,0,.75,0) var(--d) both}
-@keyframes ch-entra{from{transform:translateY(110%)}}
-@keyframes ch-sale{to{transform:translateY(-130%)}}
+.rota .entra .ch{animation:ch-entra .6s cubic-bezier(.34,1.45,.55,1) calc(var(--espera) + var(--d)) both,ch-enfoca .3s ease-out calc(var(--espera) + var(--d)) both}
+.rota .sale .ch{animation:ch-sale .25s cubic-bezier(.5,0,.75,0) var(--d) both}
+@keyframes ch-entra{from{transform:translateY(.4em) scale(.5)}}
+@keyframes ch-enfoca{from{opacity:0;filter:blur(10px)}}
+@keyframes ch-sale{to{opacity:0;filter:blur(10px);transform:translateY(-.35em) scale(.8) rotate(-15deg)}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cta p{font-size:19px;max-width:560px;margin:0 auto 34px;color:var(--on-dark)}
 .stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -315,7 +394,7 @@ header.hide{transform:translateY(-100%)}
 .row.rv{transform:translateX(-40px)}
 .row.rv.in{transform:none}
 
-/* ===== EskolariApp en números ===== */
+/* ===== Eskolaria App en números ===== */
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .count{padding:44px 40px;border-radius:32px;background:var(--white)}
 .count b{display:block;font-weight:300;font-size:clamp(64px,7.4vw,112px);letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -340,10 +419,28 @@ header.hide{transform:translateY(-100%)}
 .plan .price{margin:26px 0 6px;font-weight:300;font-size:80px;letter-spacing:-.05em;line-height:1;color:var(--ink)}
 .plan .price small{margin-left:6px;font-size:18px;letter-spacing:-.02em;color:var(--muted)}
 .plan>p{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink-2)}
-.plan ul{flex:1;list-style:none;display:grid;gap:10px;margin:28px 0 36px}
+/* la lista ocupa el alto sobrante (el botón queda abajo) pero sus renglones van juntos arriba */
+.plan ul{flex:1;list-style:none;display:grid;align-content:start;gap:12px;margin:28px 0 36px}
 .plan li{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink)}
 .plan li svg{color:var(--red);font-size:18px;stroke-width:2.5}
 .plan .btn{justify-content:center}
+.plan{position:relative;overflow:hidden}
+
+/* aura-lift (lib/auraLift.js): capa que se monta un momento sobre la tarjeta elegida.
+   En tarjetas oscuras las auras suman luz (screen); en claras tiñen (multiply), como el original. */
+.aura{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:inherit;pointer-events:none}
+.aura-desenfoque{position:absolute;inset:0;opacity:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:linear-gradient(transparent 35%,#000);mask:linear-gradient(transparent 35%,#000)}
+.aura-b{position:absolute;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:50%;opacity:0;translate:-50% 40%;mix-blend-mode:screen}
+.aura-b.b1{background:radial-gradient(closest-side,rgba(120,235,255,.55),transparent)}
+.aura-b.b2{background:radial-gradient(closest-side,rgba(255,236,140,.5),transparent)}
+.aura-b.b3{background:radial-gradient(closest-side,rgba(255,110,150,.6),transparent)}
+.aura.claro .aura-b{mix-blend-mode:multiply}
+.aura.claro .aura-b.b1{background:radial-gradient(closest-side,rgba(170,245,255,.9),transparent)}
+.aura.claro .aura-b.b2{background:radial-gradient(closest-side,rgba(255,246,190,.9),transparent)}
+.aura.claro .aura-b.b3{background:radial-gradient(closest-side,rgba(255,205,215,.95),transparent)}
+.aura-anillo{position:absolute;left:50%;bottom:0;width:160%;aspect-ratio:2;margin-left:-80%;translate:0 50%;border-radius:50%;opacity:0;transform-origin:50% 50%;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 40px 6px rgba(255,255,255,.35),0 0 40px 6px rgba(255,255,255,.3)}
+.aura.claro .aura-anillo{box-shadow:inset 0 0 0 2px rgba(255,7,66,.35),inset 0 0 40px 6px rgba(255,7,66,.12),0 0 40px 6px rgba(255,7,66,.1)}
 .plan .btn-line{background:var(--bone)}
 .plan.pro{background:var(--ink);border-color:var(--ink)}
 .plan.pro .tag{background:rgba(255,255,255,.12);color:#fff}
@@ -364,9 +461,27 @@ header.hide{transform:translateY(-100%)}
 .qa details[open] summary i{transform:rotate(45deg);background:var(--red);color:#fff}
 .qa details p{padding:0 60px 28px 0;font-size:17px;line-height:1.5;color:var(--ink-2)}
 
-/* ===== Misión ===== */
-.mision{max-width:1040px;margin-top:28px;font-weight:350;font-size:clamp(26px,3.2vw,44px);line-height:1.22;letter-spacing:-.03em;color:var(--ink);text-wrap:pretty}
-.mision em{font-style:normal;color:var(--red)}
+/* ===== Misión (bloque fijo, --q lo pone scrollFx) =====
+   El reverso de .mega: allá el texto se acerca y lo traga un círculo rojo; aquí
+   "Nuestra misión." llega de cerca y se aleja (fase a), sube a ser título (fase b)
+   y el texto se enciende palabra por palabra (fase c). */
+.mvz{--a:clamp(0, var(--q,0) / .3, 1);--b:clamp(0, (var(--q,0) - .32) / .16, 1);--c:clamp(0, (var(--q,0) - .46) / .5, 1);height:360vh;position:relative;background:var(--bone)}
+.mvz-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.mvz-t{position:relative;z-index:1;font-weight:300;letter-spacing:-.05em;line-height:.92;color:var(--ink);text-align:center;font-size:clamp(56px,12vw,200px);
+  translate:0 calc(var(--b) * -34vh);scale:calc((3 - var(--a) * 2) * (1 - var(--b) * .64));opacity:var(--a);filter:blur(calc((1 - var(--a)) * 22px))}
+.mvz-t span{color:var(--red)}
+.mvz-body{position:absolute;inset:0;display:grid;align-items:center;padding-top:16vh;opacity:clamp(0, (var(--q,0) - .4) * 10, 1);translate:0 calc((1 - var(--b)) * 60px)}
+.mision{max-width:1040px;margin:0 auto;text-align:center;font-weight:350;font-size:clamp(22px,2.7vw,40px);line-height:1.24;letter-spacing:-.03em;color:var(--ink);text-wrap:pretty;perspective:900px}
+/* ola de palabras: --t (0 → 1) es el avance de cada palabra; tres van en movimiento a la vez.
+   Entra girando en 3D desde abajo, desenfocada, y al pasar se enciende en rojo con
+   resplandor (--rojo es 1 a media entrada y 0 al principio y al final) antes de asentarse. */
+.mision .wd{--t:clamp(0, (var(--c) * (var(--n) + 6) - var(--i)) / 3, 1);--rojo:min(var(--t), 1 - var(--t));display:inline-block;transform-origin:50% 100%;
+  opacity:calc(.1 + var(--t) * .9);translate:0 calc((1 - var(--t)) * .55em);rotate:x calc((1 - var(--t)) * 75deg);scale:calc(.82 + var(--t) * .18);
+  filter:blur(calc((1 - var(--t)) * 7px));color:color-mix(in oklab, var(--red) calc(var(--rojo) * 200%), currentColor);
+  text-shadow:0 0 calc(var(--rojo) * 36px) rgba(255,7,66,.55)}
+/* la frase clave: un subrayado de marcador que se dibuja cuando la ola pasa por ella */
+.mision em{--marca:clamp(0, (var(--c) * (var(--n) + 6) - 4) / 5, 1);font-style:normal;color:var(--red);
+  background:linear-gradient(var(--red-soft),var(--red-soft)) no-repeat 0 88%/calc(var(--marca) * 100%) 38%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ===== Contacto ===== */
 .contact{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;align-items:stretch}
@@ -415,7 +530,6 @@ header.hide{transform:translateY(-100%)}
 .fx-window{clip-path:inset(calc((1 - var(--p)) * 30%) calc((1 - var(--p)) * 34%) round calc(44px + (1 - var(--p)) * 200px));scale:calc(.6 + .4 * var(--p));rotate:calc((1 - var(--p)) * -6deg)}
 .fx-pop{opacity:var(--p);scale:calc(.25 + .75 * var(--p));rotate:calc((1 - var(--p)) * -14deg);translate:0 calc((1 - var(--p)) * 180px);filter:blur(calc((1 - var(--p)) * 16px))}
 .fx-slide{opacity:var(--p);translate:calc((1 - var(--p)) * -160px) 0;filter:blur(calc((1 - var(--p)) * 6px))}
-.fx-words .wd{opacity:clamp(.12, calc(var(--p) * (var(--n) + 8) - var(--i)), 1);transition:none}
 
 @keyframes up{to{transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -426,46 +540,15 @@ header.hide{transform:translateY(-100%)}
 @keyframes stamp-in{to{opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}}
 @keyframes stamp-float{0%,100%{opacity:1;transform:translateY(0) rotate(-4deg)}50%{opacity:1;transform:translateY(-3px) rotate(-3deg)}}
 
-/* ===== Vista expandible (VistaExpandible.jsx) ===== */
-/* píldora que crece a tarjeta; el cubic-bezier pasado de 1 da el rebote de resorte */
-.vx{--w1:170px;--h1:50px;--r1:99px;--w2:330px;--h2:350px;--r2:30px;--spring:cubic-bezier(.34,1.45,.55,1);position:relative;width:var(--w1);height:var(--h1);border-radius:var(--r1);overflow:hidden;transition:width .6s var(--spring),height .6s var(--spring),border-radius .45s var(--ease),transform .3s var(--spring)}
-.vx.abierta{width:var(--w2);height:var(--h2);border-radius:var(--r2)}
-.vx:not(.abierta):has(.vx-pildora:active){transform:scale(1.06)}
-.vx-pildora{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity .25s,transform .6s var(--spring)}
-.vx.abierta .vx-pildora{opacity:0;transform:translateY(60px);pointer-events:none}
-/* el panel mide siempre lo de la tarjeta abierta: el contenido no se reacomoda al crecer */
-.vx-panel{position:absolute;right:0;bottom:0;width:var(--w2);height:var(--h2);opacity:0;pointer-events:none;transition:opacity .2s}
-.vx.abierta .vx-panel{opacity:1;pointer-events:auto;transition:opacity .45s .12s}
-.vx-cerrar{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;opacity:0;transition:opacity .2s}
-.vx.abierta .vx-cerrar{opacity:1;transition:opacity .3s .35s}
-.vx-cerrar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-
-/* botón flotante de contacto (Hablamos.jsx): crece hacia arriba y a la izquierda */
-.hablamos{--h2:410px;position:fixed;right:24px;bottom:24px;z-index:55;background:var(--ink);color:#fff;box-shadow:0 18px 40px -14px rgba(0,55,70,.55)}
-.hablamos .vx-pildora{font-size:16px;font-weight:500;letter-spacing:-.01em}
-.hablamos .punto{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,7,66,.25)}
-.hablamos .vx-panel{padding:26px 22px 22px}
-.hablamos h3{font-size:26px;font-weight:500;letter-spacing:-.03em;margin:0}
-.hablamos p{margin:6px 0 18px;color:var(--on-dark);font-size:14.5px}
-.hablamos ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.hablamos li a{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(255,255,255,.07);transition:background .2s}
-.hablamos li a:hover{background:rgba(255,255,255,.14)}
-.hablamos .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:18px;flex:none}
-.hablamos b{display:block;font-weight:500;font-size:15.5px}
-.hablamos small{display:block;color:var(--on-dark);font-size:13px}
-
 /* ===== Responsivo ===== */
 @media (max-width:980px){
-  .nav{position:relative}
-  .menu-btn{display:grid;place-items:center;width:48px;height:48px;margin-left:auto;margin-right:10px;border:0;border-radius:100px;background:var(--bone);color:var(--ink);cursor:pointer}
-  .menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-  .nav ul{display:flex!important;flex-direction:column;gap:2px;position:absolute;top:84px;left:20px;right:20px;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 48px -24px rgba(0,55,70,.4);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
-  .nav ul a{display:block;padding:14px 16px;font-size:18px;border-radius:14px}
-  .nav ul a:active{background:var(--red-soft)}
-  .nav.open ul{opacity:1;visibility:visible;transform:none}
+  /* el menú de arriba se cambia por el dock fijo abajo */
+  .nav ul{display:none}
+  .dock{display:block;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;translate:-50% 0}
+  .footer{padding-bottom:120px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .stage{height:480px;max-width:640px;margin:0 auto;width:100%}
-  .hand{left:-20px;width:300px;top:100px}
+  .hero-cel{top:120px}
   .facts-grid{grid-template-columns:1fr 1fr}
   .bento{grid-template-columns:1fr 1fr}
   .c-dir,.c-pad{grid-column:span 2}
@@ -487,12 +570,10 @@ header.hide{transform:translateY(-100%)}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
-  .menu-btn{margin-right:0}
   .nav .btn{display:none}
-  .stage{height:330px}
   .browser{top:10px}
-  .hablamos{right:16px;bottom:16px;--w2:min(330px,calc(100vw - 32px))}
-  .hand{width:200px;left:-10px;top:70px}
+  .stage{height:400px}
+  .hero-cel{--s:.5;top:90px}
   .facts-grid{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .cell{padding:28px}
@@ -508,8 +589,8 @@ header.hide{transform:translateY(-100%)}
   .fcard,.quote,.plan{padding:30px;border-radius:28px}
   .form{grid-template-columns:1fr;padding:30px;border-radius:28px}
   .palm{padding:44px 24px;border-radius:32px}
-  .lock-wrap{position:relative;width:100%;height:350px}
-  .lock{position:absolute;left:50%;margin-left:-260px;scale:.62;transform-origin:50% 0}
+  .appm{height:470px}
+  .appm-in{scale:.78;transform-origin:50% 0}
   .plan .price{font-size:64px}
   .qa summary{font-size:19px}
   .qa details p{padding-right:0}
@@ -520,7 +601,7 @@ header.hide{transform:translateY(-100%)}
 }
 /* en celular el desenfoque animado es lo más caro: se quita y el movimiento se mantiene */
 @media (max-width:640px),(pointer:coarse){
-  .fx{filter:none!important}
+  .fx,.mvz-t,.appm-float,.mision .wd{filter:none!important}
 }
 
 /* ===== Movimiento reducido ===== */
@@ -533,4 +614,6 @@ header.hide{transform:translateY(-100%)}
   .stamp{opacity:1!important;transform:rotate(-4deg)!important}
   .mega{height:auto}
   .mega-pin{position:relative;height:70vh}
+  .mvz{height:auto;--q:1!important}
+  .mvz-pin{position:relative}
 }

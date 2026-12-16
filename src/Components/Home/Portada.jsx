@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import Celular from "./Celular";
 
 // La librería de shaders pesa ~1 MB: el fondo se carga en un archivo aparte,
 // después de la página, y aparece con un fundido cuando está listo.
@@ -27,7 +28,7 @@ export default function Portada() {
             <div className="bbar" aria-hidden="true"><i /><i /><i /></div>
             <img src="/assets/capturas/web-grados.png" alt="Eskolaria en la web: catálogo de grados por nivel escolar" width="1868" height="956" />
           </figure>
-          <img className="hand" src="/assets/capturas/app-pagos-mano.png" alt="EskolariApp en el celular: pagos pendientes de colegiatura con saldo, descuento y recargo" width="726" height="709" />
+          <div className="hero-cel"><Celular /></div>
         </div>
       </div>
     </section>

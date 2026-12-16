@@ -46,7 +46,7 @@ El sitio usa una sola familia, **Inter** (`--body`), que se carga desde Google F
 
 ## Páginas y secciones
 
-**Portada (`index.html`)**, en este orden: encabezado, portada (capturas reales del sistema y de la app), "Una escuela. Un sistema.", cifras, nosotros, portales, beneficios para familias, EskolariApp, descarga la app, pagos y facturación, CRM, índice de módulos, cifras de la app, opiniones, paquetes, preguntas frecuentes, misión, contacto y pie de página.
+**Portada (`index.html`)**, en este orden: encabezado, portada (capturas reales del sistema y de la app), "Una escuela. Un sistema.", cifras, nosotros, portales, beneficios para familias, Eskolaria App, descarga la app, pagos y facturación, CRM, índice de módulos, cifras de la app, opiniones, paquetes, preguntas frecuentes, misión, contacto y pie de página.
 
 **Un día con Eskolaria (`dia.html`)**: encabezado, línea del tiempo del día (de la entrada a la cena), llamada a pedir una demostración y pie de página.
 

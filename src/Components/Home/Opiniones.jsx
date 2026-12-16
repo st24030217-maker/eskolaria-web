@@ -1,13 +1,14 @@
 import { opiniones } from '../../Data/opiniones';
 
+// Vive en su propia página (opiniones.html), donde el título es el h1.
 export default function Opiniones() {
   return (
-    <section className="sec" id="opiniones">
+    <section className="sec pag-aparte" id="opiniones">
       <div className="wrap">
         <div className="sec-head solo">
           <div>
             <div className="kicker rv">Opiniones</div>
-            <h2 className="display">¿Qué dicen nuestros <em>clientes?</em></h2>
+            <h1 className="display">¿Qué dicen nuestros <em>clientes?</em></h1>
           </div>
         </div>
         <div className="quotes">

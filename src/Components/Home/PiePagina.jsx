@@ -1,6 +1,7 @@
 import { APP_STORE, PLAY_STORE } from '../../lib/tiendas';
 
-export default function PiePagina() {
+// base: "index.html" cuando el pie está en otra página (las anclas son de la portada).
+export default function PiePagina({ base = '' }) {
   return (
     <footer className="footer">
       <div className="wrap">
@@ -15,22 +16,22 @@ export default function PiePagina() {
           <div>
             <h4>Navegación</h4>
             <ul>
-              <li><a href="#inicio">Inicio</a></li>
-              <li><a href="#nosotros">Nosotros</a></li>
-              <li><a href="#beneficios">Beneficios</a></li>
-              <li><a href="#pagos">Pagos y facturación</a></li>
-              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
-              <li><a href="#opiniones">Opiniones</a></li>
+              <li><a href={base + "#inicio"}>Inicio</a></li>
+              <li><a href={base + "#nosotros"}>Nosotros</a></li>
+              <li><a href={base + "#beneficios"}>Beneficios</a></li>
+              <li><a href={base + "#pagos"}>Pagos y facturación</a></li>
+              <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+              <li><a href="opiniones.html">Opiniones</a></li>
             </ul>
           </div>
           <div>
             <h4>Rápida</h4>
             <ul>
-              <li><a href="#mision">Misión</a></li>
-              <li><a href="#crm">CRM</a></li>
-              <li><a href="#palma">EskolariApp</a></li>
-              <li><a href="#paquetes">Paquetes</a></li>
-              <li><a href="#contacto">Contacto</a></li>
+              <li><a href={base + "#mision"}>Misión</a></li>
+              <li><a href={base + "#crm"}>CRM</a></li>
+              <li><a href={base + "#palma"}>Eskolaria App</a></li>
+              <li><a href={base + "#paquetes"}>Paquetes</a></li>
+              <li><a href={base + "#contacto"}>Contacto</a></li>
               <li><a href="dia.html">Un día con Eskolaria</a></li>
             </ul>
           </div>
@@ -45,7 +46,7 @@ export default function PiePagina() {
           </div>
         </div>
         <div className="f-bottom">
-          <span>©{" "}{new Date().getFullYear()}{" "}Eskolaria · Desarrollado por RESO Sistemas</span>
+          <span>©{" "}{new Date().getFullYear()}{" "}Eskolaria · Desarrollado por Grupo RESO</span>
           <nav aria-label="Legal"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos y condiciones</a></nav>
         </div>
       </div>

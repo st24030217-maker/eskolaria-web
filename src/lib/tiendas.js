@@ -1,5 +1,5 @@
 /*
- * Enlaces de descarga de EskolariApp. Todo el sitio los toma de aquí.
+ * Enlaces de descarga de Eskolaria App. Todo el sitio los toma de aquí.
  * Por ahora llevan a la búsqueda de "Eskolaria" en cada tienda: cámbialos
  * por la ficha de la app en cuanto la tengas (por ejemplo
  * https://play.google.com/store/apps/details?id=... y https://apps.apple.com/mx/app/...).
