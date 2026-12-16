@@ -1,5 +1,8 @@
 import { lazy, Suspense } from "react";
 import Celular from "./Celular";
+import Laptop from "./Laptop";
+import PantallaErp from "./PantallaErp";
+import Tableta from "./Tableta";
 
 // La librería de shaders pesa ~1 MB: el fondo se carga en un archivo aparte,
 // después de la página, y aparece con un fundido cuando está listo.
@@ -23,11 +26,9 @@ export default function Portada() {
           </div>
         </div>
         <div className="stage rv d3">
-          <figure className="browser">
-            <div className="bbar" aria-hidden="true"><i /><i /><i /></div>
-            <img src="/assets/capturas/web-grados.png" alt="Eskolaria en la web: catálogo de grados por nivel escolar" width="1868" height="956" />
-          </figure>
+          <Laptop className="hero-lap" label="Eskolaria en la web: inicio del sistema con alumnos, timbres CFDI, ventas, recibos, cobranza y eventos"><PantallaErp /></Laptop>
           <div className="hero-cel"><Celular /></div>
+          <Tableta />
         </div>
       </div>
     </section>

@@ -30,10 +30,8 @@ export default function Portales() {
               <p>Todo lo de sus hijos en un lugar: calificaciones, boletines, tareas, avisos, pagos y sus facturas.</p>
               <div className="tags"><span>Boletines</span><span>Tareas</span><span>Avisos</span><span>Pagos</span></div>
             </div>
-            <div className="mini-phone" aria-hidden="true">
-              <div>
-                <b>Hola, familia</b>{" "}<span className="n"><svg className="i"><use href="#i-bell" /></svg>Junta el viernes</span>{" "}<span>Matemáticas<em>9.4</em></span>{" "}<span>Tarea de Ciencias<em>Mañana</em></span>{" "}<span>Colegiatura<em>Al corriente</em></span>
-              </div>
+            <div className="mini-phone">
+              <img src="/assets/capturas/app/app-inicio.jpg" alt="Eskolaria App: inicio de la familia con el selector de hijos y su avance escolar" width="720" height="1600" loading="lazy" />
             </div>
           </article>
         </div>
