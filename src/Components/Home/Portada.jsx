@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Celular from "./Celular";
 import Laptop from "./Laptop";
 import PantallaErp from "./PantallaErp";
@@ -8,16 +8,34 @@ import Tableta from "./Tableta";
 // después de la página, y aparece con un fundido cuando está listo.
 const FondoSeda = lazy(() => import("./FondoSeda"));
 
+// Carrusel de aparatos del escenario (main.css, .car): cada 6s pasa al centro el siguiente.
+// laptop, celular, iPad
+const aparatos = ['lap', 'cel', 'tab'];
+const LUGAR = ['centro', 'der', 'izq'];
+const CICLO = 6000;
+
 export default function Portada() {
-  // el celular y el iPad miden en proporción al ancho del escenario (--s), siempre más bajos que la laptop
   const escenario = useRef(null);
+  const [actual, setActual] = useState(0);
+  const [vuelta, setVuelta] = useState(0);
+
+  // --s: escala del celular y el iPad según el ancho del escenario (miden en px)
   useLayoutEffect(() => {
     const el = escenario.current;
-    const ro = new ResizeObserver(([e]) => el.style.setProperty('--s', (e.contentRect.width * 0.00055).toFixed(4)));
+    const ro = new ResizeObserver(([e]) => el.style.setProperty('--s', (e.contentRect.width * 0.001).toFixed(4)));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
+  // avanza solo; al elegir uno a mano el conteo vuelve a empezar (vuelta)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setActual(a => (a + 1) % aparatos.length), CICLO);
+    return () => clearInterval(t);
+  }, [vuelta]);
+
+  const elegir = i => { setActual(i); setVuelta(v => v + 1); };
+  const lugar = i => LUGAR[(i - actual + aparatos.length) % aparatos.length];
   return (
     <section className="hero" id="inicio">
       <Suspense fallback={null}><FondoSeda /></Suspense>
@@ -35,9 +53,15 @@ export default function Portada() {
           </div>
         </div>
         <div className="stage rv d3" ref={escenario}>
-          <Laptop className="hero-lap" label="Eskolaria en la web: inicio del sistema con alumnos, timbres CFDI, ventas, recibos, cobranza y eventos"><PantallaErp /></Laptop>
-          <div className="hero-cel"><Celular /></div>
-          <Tableta />
+          <div className={'car car-lap ' + lugar(0)} onClick={() => elegir(0)}>
+            <Laptop className="hero-lap" label="Eskolaria en la web: inicio del sistema con alumnos, timbres CFDI, ventas, recibos, cobranza y eventos"><PantallaErp /></Laptop>
+          </div>
+          <div className={'car car-cel ' + lugar(1)} onClick={() => elegir(1)}>
+            <div className="hero-cel"><Celular /></div>
+          </div>
+          <div className={'car car-tab ' + lugar(2)} onClick={() => elegir(2)}>
+            <Tableta />
+          </div>
         </div>
       </div>
     </section>
