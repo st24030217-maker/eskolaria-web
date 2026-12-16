@@ -26,7 +26,7 @@ export default function PiePagina({ base = '' }) {
             </ul>
           </div>
           <div>
-            <h4>Rápida</h4>
+            <h4>Accesos rápidos</h4>
             <ul>
               <li><a href={base + "#mision"}>Misión</a></li>
               <li><a href={base + "#crm"}>CRM</a></li>

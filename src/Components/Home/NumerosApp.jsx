@@ -8,11 +8,11 @@ export default function NumerosApp() {
         </div>
         <div className="count rv d1">
           <b>156<sup>k</sup></b>
-          <p>Total de usuarios que tenemos en Eskolaria App.</p>
+          <p>Usuarios en Eskolaria App.</p>
         </div>
         <div className="count rv d2">
           <b>42<sup>+</sup></b>
-          <p>Nuestras reviews en Eskolaria App.</p>
+          <p>Reseñas de Eskolaria App en las tiendas.</p>
         </div>
       </div>
     </section>

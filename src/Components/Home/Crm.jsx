@@ -4,7 +4,7 @@ export default function Crm() {
       <div className="wrap crm">
         <div className="sec-head">
           <div>
-            <div className="kicker rv">Prospecto con Eskolaria</div>
+            <div className="kicker rv">CRM escolar</div>
             <h2 className="display">El{" "}<em>CRM</em>{" "}de Eskolaria.</h2>
           </div>
           <p className="rv d1">

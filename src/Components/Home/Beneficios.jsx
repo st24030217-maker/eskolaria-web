@@ -8,8 +8,8 @@ export default function Beneficios() {
             <h2 className="display">Beneficios para los padres de familia con{" "}<em>Eskolaria.</em></h2>
           </div>
           <div className="rv d1" style={{ justifySelf: "end", maxWidth: "460px" }}>
-            <p style={{ color: "#B8B8BE", fontSize: "18px", lineHeight: "1.4" }}>La app de Eskolaria permite llevar el control de toda tu escuela desde tu celular.</p>
-            <a className="btn btn-red" href="#app" style={{ marginTop: "26px" }}>Descarga la App{" "}<span className="arr">→</span></a>
+            <p style={{ color: "#B8B8BE", fontSize: "18px", lineHeight: "1.4" }}>Con Eskolaria App sigues el día a día escolar de tus hijos desde tu celular.</p>
+            <a className="btn btn-red" href="#app" style={{ marginTop: "26px" }}>Descarga la app{" "}<span className="arr">→</span></a>
           </div>
         </div>
         <div className="fgrid five">

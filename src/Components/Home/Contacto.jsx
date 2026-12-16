@@ -28,7 +28,7 @@ export default function Contacto({ plan }) {
             <div className="kicker rv">Contáctanos</div>
             <h2 className="display">¿Listo para <em>comenzar?</em></h2>
           </div>
-          <p className="rv d1">Desde hace tiempo te estamos esperando a que te unas a Eskolaria.</p>
+          <p className="rv d1">Escríbenos o llámanos y te ayudamos a dar el primer paso con Eskolaria.</p>
         </div>
         <div className="contact">
           <div className="cinfo">
@@ -53,12 +53,12 @@ export default function Contacto({ plan }) {
           </div>
           <form className="form rv d1" id="contact-form" onSubmit={enviar}>
             <h3>¡Déjanos un mensaje!</h3>
-            <p>Ante cualquier duda que tengas durante el proceso, o sobre la información, no dudes en ponerte en contacto con nosotros.</p>
+            <p>¿Tienes dudas sobre Eskolaria o sobre el proceso? Escríbenos y te respondemos.</p>
             <label>Tu nombre<input type="text" name="name" autoComplete="name" placeholder="Escribe aquí tu nombre" required /></label>
             <label>Tu email<input type="email" name="email" autoComplete="email" placeholder="Escribe aquí tu email" required /></label>
             <label className="full">
               Escribe tu mensaje
-              <textarea name="message" placeholder="Escribe aquí el mensaje que nos quieras dar" required value={mensaje} onChange={e => setMensaje(e.target.value)} />
+              <textarea name="message" placeholder="Cuéntanos en qué te podemos ayudar" required value={mensaje} onChange={e => setMensaje(e.target.value)} />
             </label>
             <button type="submit" className="btn">Manda tu mensaje <span className="arr">→</span></button>
             <span className="sent" aria-live="polite">{enviado}</span>
