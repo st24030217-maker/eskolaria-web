@@ -1,4 +1,5 @@
 import { APP_STORE, PLAY_STORE } from '../../lib/tiendas';
+import { abrirTienda } from '../../lib/abrirTienda';
 
 // base: "index.html" cuando el pie está en otra página (las anclas son de la portada).
 export default function PiePagina({ base = '' }) {
@@ -10,7 +11,7 @@ export default function PiePagina({ base = '' }) {
             <img src="/assets/logo-eskolaria-blanco.png" alt="Eskolaria" />
             <p>Plataforma y App Móvil de gestión para servicios escolares.</p>
             <div className="f-stores">
-              <a href={APP_STORE} target="_blank" rel="noopener">App Store</a><a href={PLAY_STORE} target="_blank" rel="noopener">Play Store</a>
+              <a href={APP_STORE} target="_blank" rel="noopener" onClick={abrirTienda}>App Store</a><a href={PLAY_STORE} target="_blank" rel="noopener" onClick={abrirTienda}>Play Store</a>
             </div>
           </div>
           <div>
