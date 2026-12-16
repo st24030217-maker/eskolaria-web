@@ -1,23 +1,23 @@
-/* Pagos y facturación: el mensaje con los tickets arriba y el detalle de lo que incluye abajo. */
+/* Pagos y facturación: el mensaje con los tickets arriba y lo que incluye abajo, solo con los puntos (sin descripción, para no cargar de texto). */
 const detalle = [
   ['i-receipt', 'Facturación automática', [
-    ['Facturas y recibos automáticos', 'Matrículas, mensualidades, transporte, comedor, etc.'],
-    ['Personalización', 'Configura diferentes conceptos de cobro.'],
-    ['Recordatorios', 'Envía notificaciones automáticas de fechas de vencimiento.'],
+    'Facturas y recibos automáticos',
+    'Personalización',
+    'Recordatorios',
   ]],
   ['i-card', 'Múltiples métodos de pago', [
-    ['Pagos en línea', 'Tarjetas de crédito/débito, Apple Pay, OXXO, etc.'],
-    ['Pagos presenciales', 'Registro de pagos en efectivo o con terminales POS.'],
-    ['Pagos recurrentes', 'Configuración de cobros automáticos (p. ej., mensualidades).'],
+    'Pagos en línea',
+    'Pagos presenciales',
+    'Pagos recurrentes',
   ]],
   ['i-link', 'Integración con otros sistemas', [
-    ['Plataformas de gestión escolar', 'Centraliza información con control de asistencia, calificaciones, etc.'],
-    ['Contabilidad', 'Exporta datos financieros a software contable (fiscal/financiero).'],
+    'Plataformas de gestión escolar',
+    'Contabilidad',
   ]],
   ['i-alert', 'Control de deudas y morosidad', [
-    ['Seguimiento de pagos pendientes', 'Identifica estudiantes y familias con pagos atrasados.'],
-    ['Generación de reportes', 'Informes detallados de estado de cuentas, deudas y pagos.'],
-    ['Aplicación de recargos', 'Permite aplicar intereses por pagos fuera de plazo.'],
+    'Seguimiento de pagos pendientes',
+    'Generación de reportes',
+    'Aplicación de recargos',
   ]],
 ];
 
@@ -30,7 +30,7 @@ export default function Pagos() {
           <div className="kicker rv">Pagos y facturación</div>
           <h2 className="display rv mask">Cobrar ya no es{" "}<span>perseguir.</span></h2>
           <p className="rv d2">
-            Las familias pagan como les queda: en línea, con Apple Pay o con referencia en OXXO. Tú ves cada peso reflejado y facturas sin salir del sistema.
+            Las familias pagan como les queda: en línea, con Google Pay, Apple Pay o con referencia en OXXO. Tú ves cada peso reflejado y facturas sin salir del sistema.
           </p>
         </div>
         <div className="tickets">
@@ -53,11 +53,9 @@ export default function Pagos() {
           <article className={'fcard rv' + (i % 2 ? ' d1' : '')} key={titulo}>
             <span className="ico"><svg className="i"><use href={'#' + icono} /></svg></span>
             <h3>{titulo}</h3>
-            <dl>
-              {puntos.map(([dt, dd]) => (
-                <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>
-              ))}
-            </dl>
+            <ul>
+              {puntos.map(p => <li key={p}>{p}</li>)}
+            </ul>
           </article>
         ))}
       </div>
