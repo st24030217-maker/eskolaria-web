@@ -4,7 +4,7 @@ export default function Cifras() {
       <div className="wrap facts-grid">
         <div className="fact rv">
           <div className="ico"><svg className="i"><use href="#i-home" /></svg></div>
-          <div><b>4 portales</b><span>Dirección, administración, docentes y familias</span></div>
+          <div><b>3 portales</b><span>Administración, docentes y padres de familia</span></div>
         </div>
         <div className="fact rv d1">
           <div className="ico"><svg className="i"><use href="#i-chart" /></svg></div>
@@ -16,7 +16,7 @@ export default function Cifras() {
         </div>
         <div className="fact rv d3">
           <div className="ico"><svg className="i"><use href="#i-card" /></svg></div>
-          <div><b>OXXO</b><span>Pagos en línea o con referencia</span></div>
+          <div><b>Apple Pay y OXXO</b><span>Pagos en línea, con Apple Pay o con referencia</span></div>
         </div>
       </div>
     </section>

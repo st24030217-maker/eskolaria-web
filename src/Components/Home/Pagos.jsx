@@ -6,7 +6,7 @@ const detalle = [
     ['Recordatorios', 'Envía notificaciones automáticas de fechas de vencimiento.'],
   ]],
   ['i-card', 'Múltiples métodos de pago', [
-    ['Pagos en línea', 'Tarjetas de crédito/débito, OXXO, etc.'],
+    ['Pagos en línea', 'Tarjetas de crédito/débito, Apple Pay, OXXO, etc.'],
     ['Pagos presenciales', 'Registro de pagos en efectivo o con terminales POS.'],
     ['Pagos recurrentes', 'Configuración de cobros automáticos (p. ej., mensualidades).'],
   ]],
@@ -30,7 +30,7 @@ export default function Pagos() {
           <div className="kicker rv">Pagos y facturación</div>
           <h2 className="display rv mask">Cobrar ya no es{" "}<span>perseguir.</span></h2>
           <p className="rv d2">
-            Las familias pagan como les queda: en línea o con referencia en OXXO. Tú ves cada peso reflejado y facturas sin salir del sistema.
+            Las familias pagan como les queda: en línea, con Apple Pay o con referencia en OXXO. Tú ves cada peso reflejado y facturas sin salir del sistema.
           </p>
         </div>
         <div className="tickets">

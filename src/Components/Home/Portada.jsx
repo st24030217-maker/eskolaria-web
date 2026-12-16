@@ -12,7 +12,6 @@ export default function Portada() {
       <div className="hero-fade" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <div className="kicker rv">App para familias y escuelas · Hecho en México</div>
           <h1 className="display hero-t" aria-label="Comunicación educativa a través de la tecnología.">
             <span className="w"><span style={{ '--i': "0" }}>Comunicación</span></span><br />{" "}<span className="w"><span className="m" style={{ '--i': "1" }}>educativa</span></span>{" "}<span className="w"><span className="ghost-k" style={{ '--i': "2" }}><img src="/assets/isotipo.png" alt="" /></span></span><br />{" "}<span className="w"><span style={{ '--i': "3" }}>a</span></span>{" "}<span className="w"><span style={{ '--i': "3" }}>través</span></span>{" "}<span className="w"><span style={{ '--i': "4" }}>de</span></span>{" "}<span className="w"><span style={{ '--i': "4" }}>la</span></span><br />{" "}<span className="w"><span className="r" style={{ '--i': "5" }}>tecnología.</span></span>
           </h1>
