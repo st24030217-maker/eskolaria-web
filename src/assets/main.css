@@ -231,11 +231,10 @@ header.hide{transform:translateY(-100%)}
 .checks{list-style:none;display:grid;gap:10px;margin-bottom:34px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--ink)}
 .checks li svg{width:24px;height:24px;padding:4px;margin-top:-1px;flex:none;border-radius:50%;background:var(--red);color:#fff;stroke-width:3}
-/* app abierta (AppMovil.jsx): teléfono inclinado en 3D con tarjetas flotando alrededor.
+/* app abierta (AppMovil.jsx): teléfono inclinado en 3D con avisos que bajan de la isla.
    .appm-in mide siempre 440×600; en celular se escala desde el centro.
    --e = lo que falta de la entrada (1 − --p de .palm): el teléfono llega acostado y girado
-   y se endereza; las tarjetas vuelan desde fuera. --ax/--ay (−1…1) los pone site.js con
-   el mouse: el teléfono se inclina hacia el cursor y las tarjetas se mueven con profundidad. */
+   y se endereza. --ax/--ay (−1…1) los pone site.js con el mouse: el teléfono se inclina hacia el cursor. */
 .appm{position:relative;height:600px}
 .appm-in{--e:calc(1 - var(--p,1));position:absolute;left:50%;top:0;width:440px;height:600px;margin-left:-220px;perspective:1100px}
 .appm-glow{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,7,66,.42),rgba(255,7,66,.14) 55%,transparent);scale:calc(.3 + var(--p,1) * .7);opacity:var(--p,1)}
@@ -270,20 +269,22 @@ header.hide{transform:translateY(-100%)}
 .appm-grades div:nth-of-type(1) i{background-image:linear-gradient(var(--red),var(--red))}
 .appm-tabs{display:flex;justify-content:space-around;margin:auto -14px 0;padding:11px 0 20px;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:18px}
 .appm-tabs svg:first-child{color:var(--red)}
-.appm-float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;background:#fff;box-shadow:0 24px 44px -20px rgba(0,55,70,.4);color:var(--ink);font-size:12px;line-height:1.25;
-  --t:clamp(0, (1 - var(--e)) * 1.6 - var(--tarde,0), 1);
-  transform:translate(calc((1 - var(--t)) * var(--dx) + var(--ax,0) * var(--prof)), calc((1 - var(--t)) * var(--dy) + var(--ay,0) * var(--prof))) rotate(calc((1 - var(--t)) * var(--gira))) scale(calc(.6 + var(--t) * .4));
-  opacity:var(--t);filter:blur(calc((1 - var(--t)) * 14px));
-  transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:appm-flota 6s ease-in-out infinite}
-.appm-float i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:16px}
-.appm-float i.ok{background:#DDF5EC;color:var(--green)}
-.appm-float b{display:block;font-weight:600}
-.appm-float small{display:block;color:var(--muted);font-size:11px}
-/* cada tarjeta: de dónde viene (--dx/--dy/--gira), qué tan tarde llega y su profundidad al mouse */
-.appm-float.f1{left:-30px;top:96px;animation-delay:-2s;--dx:-320px;--dy:-140px;--gira:-25deg;--tarde:.1;--prof:-26px}
-.appm-float.f2{right:-24px;top:318px;animation-delay:-4s;--dx:340px;--dy:60px;--gira:22deg;--tarde:.3;--prof:34px}
-.appm-float.f3{left:4px;bottom:44px;gap:8px;padding:12px 16px;animation-delay:-1s;--dx:-260px;--dy:220px;--gira:18deg;--tarde:.5;--prof:-40px}
-.appm-float.f3 b{font-size:30px;font-weight:500;letter-spacing:-.04em;color:var(--red)}
+/* avisos tipo iPhone: salen de la isla, se quedan un momento y se recogen; tres en ciclo de 12 s */
+.appm-toasts{position:absolute;left:7px;right:7px;top:7px;z-index:3;pointer-events:none}
+.appm-toast{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:9px;padding:9px 12px 9px 9px;border-radius:22px;background:#0d0d0f;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;transform-origin:50% 0;animation:appm-toast 12s cubic-bezier(.2,.9,.25,1) infinite}
+.appm-toast:nth-child(2){animation-delay:4s}
+.appm-toast:nth-child(3){animation-delay:8s}
+.appm-toast i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:15px}
+.appm-toast i.ok{background:var(--green)}
+.appm-toast div{min-width:0}
+.appm-toast b{display:block;font-size:11px;font-weight:600}
+.appm-toast small{display:block;color:rgba(255,255,255,.7);font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appm-toast span{align-self:flex-start;margin-left:auto;color:rgba(255,255,255,.5);font-size:9px}
+@keyframes appm-toast{0%{opacity:0;scale:.32 .45;translate:0 -4px}5%{opacity:1;scale:1;translate:0 0}27%{opacity:1;scale:1;translate:0 0}32%,100%{opacity:0;scale:.32 .45;translate:0 -4px}}
+/* botones laterales del teléfono */
+.appm-phone::before,.appm-phone::after{content:"";position:absolute;width:3px;background:#26262a}
+.appm-phone::before{left:-3px;top:118px;height:52px;border-radius:2px 0 0 2px;box-shadow:0 66px 0 #26262a}
+.appm-phone::after{right:-3px;top:150px;height:82px;border-radius:0 2px 2px 0}
 @keyframes appm-flota{50%{translate:0 -12px}}
 @keyframes appm-late{50%{scale:1.08}}
 /* celular con pantalla de bloqueo: la foto continúa en la píldora de atrás (--p lo pone scrollFx) */
@@ -623,7 +624,7 @@ header.hide{transform:translateY(-100%)}
 }
 /* en celular el desenfoque animado es lo más caro: se quita y el movimiento se mantiene */
 @media (max-width:640px),(pointer:coarse){
-  .fx,.mvz-t,.appm-float,.mision .wd{filter:none!important}
+  .fx,.mvz-t,.mision .wd{filter:none!important}
 }
 
 /* ===== Movimiento reducido ===== */
@@ -638,4 +639,5 @@ header.hide{transform:translateY(-100%)}
   .mega-pin{position:relative;height:70vh}
   .mvz{height:auto;--q:1!important}
   .mvz-pin{position:relative}
+  .appm-toast:first-child{opacity:1}
 }
