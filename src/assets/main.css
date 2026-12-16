@@ -160,6 +160,10 @@ header.hide{transform:translateY(-100%)}
    al frente, sobre la esquina inferior izquierda del navegador; sin la píldora con foto de atrás.
    left = --x − 130px × escala deja la orilla izquierda del teléfono en --x. */
 .hero-cel .lock-pill{display:none}
+/* fondo de pantalla del celular de la portada: rojo Eskolaria con el isotipo blanco de marca de agua (sin foto) */
+.hero-cel .lock-phone{background:radial-gradient(120% 70% at 50% 18%,#ff4d76 0%,var(--red) 45%,#b8002f 100%)}
+.hero-cel .lock-phone::before{background:#fff;-webkit-mask:url(/assets/isotipo.png) 50% 74%/190px auto no-repeat;mask:url(/assets/isotipo.png) 50% 74%/190px auto no-repeat;opacity:.14}
+.hero-cel .lock-phone::after{opacity:.1}
 .hero-cel .lock-phone{box-shadow:0 0 0 1.5px #3a3a3e,0 60px 90px -30px rgba(0,55,70,.55)}
 .hero-cel{--s:.64;--x:-10px;position:absolute;left:calc(var(--x) - 130px * var(--s));top:170px;width:520px;height:560px;scale:var(--s);transform-origin:0 0;
   transform:perspective(1400px) rotateY(14deg) rotateX(4deg) rotateZ(-2deg);translate:calc(var(--h,0) * -40px) calc(var(--h,0) * -260px);rotate:calc(var(--h,0) * -6deg)}
