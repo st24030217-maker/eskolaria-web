@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import Celular from "./Celular";
 import Laptop from "./Laptop";
 import PantallaErp from "./PantallaErp";
@@ -9,6 +9,15 @@ import Tableta from "./Tableta";
 const FondoSeda = lazy(() => import("./FondoSeda"));
 
 export default function Portada() {
+  // el celular y el iPad miden en proporción al ancho del escenario (--s), siempre más bajos que la laptop
+  const escenario = useRef(null);
+  useLayoutEffect(() => {
+    const el = escenario.current;
+    const ro = new ResizeObserver(([e]) => el.style.setProperty('--s', (e.contentRect.width * 0.00055).toFixed(4)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <section className="hero" id="inicio">
       <Suspense fallback={null}><FondoSeda /></Suspense>
@@ -25,7 +34,7 @@ export default function Portada() {
             </div>
           </div>
         </div>
-        <div className="stage rv d3">
+        <div className="stage rv d3" ref={escenario}>
           <Laptop className="hero-lap" label="Eskolaria en la web: inicio del sistema con alumnos, timbres CFDI, ventas, recibos, cobranza y eventos"><PantallaErp /></Laptop>
           <div className="hero-cel"><Celular /></div>
           <Tableta />
