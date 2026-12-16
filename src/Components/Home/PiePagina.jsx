@@ -21,7 +21,7 @@ export default function PiePagina({ base = '' }) {
               <li><a href={base + "#beneficios"}>Beneficios</a></li>
               <li><a href={base + "#pagos"}>Pagos y facturación</a></li>
               <li><a href="preguntas.html">Preguntas frecuentes</a></li>
-              <li><a href="opiniones.html">Opiniones</a></li>
+              <li><a href={base + "#opiniones"}>Opiniones</a></li>
             </ul>
           </div>
           <div>

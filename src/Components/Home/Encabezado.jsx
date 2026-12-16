@@ -1,16 +1,12 @@
 import { useEffect, useRef } from 'react';
 import Dock from './Dock';
 
-// Las anclas (#nosotros…) son de la portada: desde otra página se les antepone
+// Las anclas (#inicio) son de la portada: desde otra página se les antepone
 // "index.html" con la prop base. "actual" marca la página en la que se está.
 // El tercer dato es el ícono del dock (Dock.jsx), que reemplaza al menú en celular.
 const enlaces = [
-  ['#nosotros', 'Nosotros', 'i-users'],
-  ['#beneficios', 'Beneficios', 'i-zap'],
-  ['#pagos', 'Pagos', 'i-card'],
-  ['#paquetes', 'Paquetes', 'i-receipt'],
+  ['#inicio', 'Inicio', 'i-home'],
   ['preguntas.html', 'Preguntas', 'i-help'],
-  ['opiniones.html', 'Opiniones', 'i-star'],
   ['dia.html', 'Un día', 'i-sun'],
 ];
 

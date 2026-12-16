@@ -1,11 +1,9 @@
 import { useMenu } from '../../lib/useMenu';
 
 const enlaces = [
+  ['index.html', 'Inicio'],
+  ['preguntas.html', 'Preguntas'],
   ['dia.html', 'Un día', true],
-  ['index.html#portales', 'Portales'],
-  ['index.html#pagos', 'Pagos'],
-  ['index.html#modulos', 'Módulos'],
-  ['opiniones.html', 'Opiniones'],
 ];
 
 export default function Encabezado() {

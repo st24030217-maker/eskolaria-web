@@ -8,6 +8,7 @@ import Encabezado from '../Components/Dia/Encabezado';
 import LineaDelDia from '../Components/Dia/LineaDelDia';
 import Demo from '../Components/Dia/Demo';
 import PiePagina from '../Components/Dia/PiePagina';
+import BotonArriba from '../Components/BotonArriba';
 
 /* Animaciones de scroll de "Un día con Eskolaria": [selector, efecto, retraso, tramo] */
 const FX = [
@@ -37,6 +38,7 @@ export default function DiaPage() {
         <Demo />
       </main>
       <PiePagina />
+      <BotonArriba />
     </>
   );
 }

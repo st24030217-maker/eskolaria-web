@@ -1,0 +1,19 @@
+/* Botón "volver arriba" (BotonArriba.jsx), compartido por todas las páginas: no depende
+   de las variables de main.css, dia.css ni legal.css, por eso lleva sus colores aquí. */
+.arriba{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border:0;border-radius:99px;background:#FF0742;color:#fff;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 0 0 4px rgba(255,7,66,.16),0 18px 36px -14px rgba(255,7,66,.7);
+  opacity:0;translate:0 24px;scale:.85;pointer-events:none;transition:opacity .35s ease,translate .5s cubic-bezier(.2,1.3,.35,1),scale .5s cubic-bezier(.2,1.3,.35,1),background .2s}
+.arriba.on{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.arriba svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s cubic-bezier(.2,1.3,.35,1)}
+.arriba:hover{background:#e00038}
+.arriba:hover svg{translate:0 -3px}
+.arriba:focus-visible{outline:3px solid #003746;outline-offset:3px}
+/* lo último a la derecha de cada pie (portada, Un día, legales) deja lugar al botón para que no lo tape */
+.f-bottom nav,.wrap.foot>span,.foot nav{margin-right:130px}
+@media (max-width:980px){.f-bottom nav,.wrap.foot>span,.foot nav{margin-right:60px}}
+/* en celular y tableta el botón queda redondo a la derecha; donde está el dock (abajo al centro) sube arriba de él */
+@media (max-width:980px){
+  .arriba{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}
+  .arriba.con-dock{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .arriba span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.arriba,.arriba svg{transition:none}}

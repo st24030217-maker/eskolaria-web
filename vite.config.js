@@ -19,7 +19,6 @@ export default defineConfig({
         dia: resolve(__dirname, 'dia.html'),
         privacidad: resolve(__dirname, 'privacidad.html'),
         terminos: resolve(__dirname, 'terminos.html'),
-        opiniones: resolve(__dirname, 'opiniones.html'),
         preguntas: resolve(__dirname, 'preguntas.html'),
       },
     },

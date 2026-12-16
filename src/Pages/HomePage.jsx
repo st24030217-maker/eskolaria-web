@@ -16,11 +16,13 @@ import NumerosApp from '../Components/Home/NumerosApp';
 import Crm from '../Components/Home/Crm';
 import Palma from '../Components/Home/Palma';
 import Modulos from '../Components/Home/Modulos';
+import Opiniones from '../Components/Home/Opiniones';
 import Paquetes from '../Components/Home/Paquetes';
 import Mision from '../Components/Home/Mision';
 import DescargaApp from '../Components/Home/DescargaApp';
 import Contacto from '../Components/Home/Contacto';
 import PiePagina from '../Components/Home/PiePagina';
+import BotonArriba from '../Components/BotonArriba';
 
 /* Animaciones de scroll de la portada: [selector, efecto, retraso, tramo] */
 const FX = [
@@ -73,11 +75,13 @@ export default function HomePage() {
         <Crm />
         <Modulos />
         <NumerosApp />
+        <Opiniones />
         <Paquetes onElegir={setPlan} />
         <Mision />
         <Contacto plan={plan} />
       </main>
       <PiePagina />
+      <BotonArriba conDock />
     </>
   );
 }
