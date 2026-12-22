@@ -16,4 +16,4 @@
   .arriba.con-dock{bottom:calc(84px + env(safe-area-inset-bottom))}
   .arriba span{display:none}
 }
-@media (prefers-reduced-motion:reduce){.arriba,.arriba svg{transition:none}}
+html.quieto .arriba,html.quieto .arriba svg{transition:none}

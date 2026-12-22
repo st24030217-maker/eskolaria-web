@@ -6,12 +6,11 @@ const FondoPalma = lazy(() => import('./FondoPalma'));
 
 export default function Palma() {
   return (
-    <section className="sec" id="palma" style={{ paddingBottom: "0" }}>
+    <section className="sec" id="palma">
       <div className="wrap">
         <div className="palm rv">
           <Suspense fallback={null}><FondoPalma /></Suspense>
           <div>
-            <div className="kicker">Eskolaria App</div>
             <h2 className="display">Todo en la palma de tu mano con{" "}<em>Eskolaria App.</em></h2>
             <ul className="checks">
               <li><svg className="i"><use href="#i-check" /></svg>Pagos desde tu celular.</li>

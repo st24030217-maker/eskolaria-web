@@ -31,8 +31,8 @@ export default function PiePagina({ base = '' }) {
               <li><a href={base + "#mision"}>Misión</a></li>
               <li><a href={base + "#crm"}>CRM</a></li>
               <li><a href={base + "#palma"}>Eskolaria App</a></li>
-              <li><a href={base + "#paquetes"}>Paquetes</a></li>
-              <li><a href={base + "#contacto"}>Contacto</a></li>
+              <li><a href="planes.html">Planes</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
               <li><a href="dia.html">Un día con Eskolaria</a></li>
             </ul>
           </div>

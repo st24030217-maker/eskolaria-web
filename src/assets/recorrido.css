@@ -1,0 +1,162 @@
+/* Portada con recorrido (Recorrido.jsx). Va después de main.css.
+   Un escenario fijo (.rec-stage) donde la laptop, el iPad y el celular cambian de lugar en cada
+   capítulo (data-c) con transiciones de duración fija. Los lugares de cada capítulo están juntos,
+   abajo de "capítulos": --x y --y en % del escenario, --k escala, --ry giro, --o opacidad. */
+
+.rec{position:relative;background:var(--white)}
+/* una sola pantalla: el recorrido avanza solo (Recorrido.jsx), no con la distancia de scroll */
+.rec-pista{position:relative;height:calc(100vh + 48px)}
+/* la sección que sigue sube como una hoja sobre el escenario */
+.rec + section{position:relative;z-index:2;margin-top:-48px;border-radius:48px 48px 0 0;box-shadow:0 -24px 60px -20px rgba(0,30,40,.18)}
+.rec-stage{position:sticky;top:0;height:100vh;overflow:hidden;container-type:size;perspective:1800px;color:var(--ink);
+  background:var(--white);transition:background 1.2s cubic-bezier(.65,0,.25,1)}
+.rec-stage[data-c="1"]{background:#fff4f6}
+
+/* halo rosa detrás del aparato del frente */
+.rec-halo{position:absolute;left:50%;top:50%;width:95cqh;height:95cqh;margin:-47.5cqh 0 0 -47.5cqh;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,7,66,.14),rgba(255,7,66,0));translate:calc(var(--hx,22) * 1cqw) 0;
+  transition:translate 1.4s cubic-bezier(.65,0,.25,1)}
+
+/* ===== aparatos: centrados en el escenario y movidos por sus variables ===== */
+.rec-dev{position:absolute;left:50%;top:50%;z-index:var(--z,1);transform-style:preserve-3d;
+  --gx:0;--gk:1;--gy:0;--gs:1;
+  transform:translate(-50%,-50%) translate(calc((var(--x,0) - var(--gx)) * var(--gk) * 1cqw), calc((var(--y,0) + var(--gy)) * 1cqh))
+    scale(calc(var(--k,1) * var(--gs))) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+  opacity:var(--o,1);filter:var(--bf,none);will-change:transform,opacity;
+  transition:transform 1.4s cubic-bezier(.65,0,.25,1) var(--t,0s),opacity 1s ease var(--t,0s),filter 1s ease var(--t,0s)}
+.rec-flota{animation:rec-flota 7s ease-in-out infinite}
+.rec-tab .rec-flota{animation-delay:-2.3s}
+.rec-cel .rec-flota{animation-delay:-4.6s}
+@keyframes rec-flota{50%{translate:0 -1.2cqh}}
+
+.rec-lap{width:calc(900px * var(--s,.8))}
+.rec-tab-caja{width:calc(420px * var(--s,.8));height:calc(600px * var(--s,.8))}
+.rec-cel-caja{position:relative;width:calc(260px * var(--s,.8));height:calc(560px * var(--s,.8))}
+.rec-cel .lock-cuerpo{animation:none}
+
+/* laptop: llega con la pantalla apagada, arranca con el isotipo y luego aparece la plataforma */
+.rec-lap .lm-pantalla::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,7,66,.22),rgba(255,7,66,0) 38%),#0b0c0f;
+  transition:opacity .9s ease .55s}
+.rec-lap .lm-pantalla>*{transition:scale 1.2s cubic-bezier(.2,.7,.2,1) .55s}
+.rec-stage:not(.abierta) .rec-lap .lm-pantalla>*{scale:1.04}
+.rec-lap .lm-tapa::before{content:"";position:absolute;z-index:7;left:50%;top:47%;width:9%;aspect-ratio:310/256;translate:-50% -50%;pointer-events:none;
+  background:#ff0742;-webkit-mask:url(/assets/isotipo.svg) center/contain no-repeat;mask:url(/assets/isotipo.svg) center/contain no-repeat;
+  opacity:0;scale:.85;transition:opacity .5s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+.listo:not(.abierta) .rec-lap .lm-tapa::before{opacity:1;scale:1;transition-delay:.55s}
+.abierta .rec-lap .lm-pantalla::before{opacity:0}
+
+/* ===== capítulos ===== */
+/* entrada (fase de Recorrido.jsx):
+   fuera → la laptop sube de frente con la pantalla apagada y enciende con el isotipo →
+   .abierta: aparece la plataforma y entran el iPad y el celular */
+.rec-stage:not(.listo) .rec-lap{--y:14;--rx:16deg;--k:.74;--o:0;--bf:blur(12px)}
+.rec-stage.listo:not(.abierta) .rec-lap{--y:5;--rx:4deg;--k:.8}
+.rec-stage:not(.abierta) .rec-tab{--x:-70;--ry:60deg;--o:0;--bf:blur(8px)}
+.rec-stage:not(.abierta) .rec-cel{--x:90;--ry:-60deg;--o:0;--bf:blur(8px)}
+.rec-stage.abierta[data-c="0"] .rec-lap{transition-duration:1.6s}
+.rec-stage.abierta[data-c="0"] .rec-tab{--t:.75s}
+.rec-stage.abierta[data-c="0"] .rec-cel{--t:.95s}
+
+/* 0 · portada: los tres juntos a la derecha del título; el iPad va encima de la laptop */
+[data-c="0"] .rec-lap{--x:24;--y:3;--k:.82;--z:1}
+[data-c="0"] .rec-tab{--x:6;--y:8;--k:.54;--ry:24deg;--z:2}
+[data-c="0"] .rec-cel{--x:41;--y:12;--k:.6;--ry:-16deg;--z:3}
+/* 1 · avisos: el celular al frente; los otros se van difuminados */
+[data-c="1"] .rec-cel{--x:22;--y:1;--k:1.22;--ry:-10deg;--z:3}
+[data-c="1"] .rec-lap{--x:80;--y:10;--k:.6;--o:0;--bf:blur(10px)}
+[data-c="1"] .rec-tab{--x:-45;--y:10;--k:.5;--ry:40deg;--o:0;--bf:blur(10px)}
+/* 2 · calificaciones: el iPad al frente y el celular a un lado */
+[data-c="2"] .rec-tab{--x:19;--y:1;--k:1.18;--ry:-8deg;--z:2}
+[data-c="2"] .rec-cel{--x:43;--y:15;--k:.6;--ry:-16deg;--z:3}
+[data-c="2"] .rec-lap{--x:85;--y:8;--k:.6;--o:0;--bf:blur(10px)}
+/* 3 · la escuela: la laptop al frente */
+[data-c="3"] .rec-lap{--x:25;--y:2;--k:.92;--z:2}
+[data-c="3"] .rec-cel{--x:44;--y:13;--k:.68;--ry:-14deg;--z:3}
+[data-c="3"] .rec-tab{--x:-50;--y:8;--k:.5;--ry:40deg;--o:0;--bf:blur(10px)}
+/* 4 · cierre: los tres se juntan al centro y se difuminan; queda el logo y "Todo conectado." */
+[data-c="4"] .rec-dev{--x:0;--y:4;--k:.45;--ry:0deg;--o:0;--bf:blur(24px)}
+[data-c="4"] .rec-halo{--hx:0;scale:1.4}
+[data-c="1"] .rec-halo{--hx:22}
+[data-c="2"] .rec-halo{--hx:19}
+
+/* ===== textos ===== */
+.rec-textos{position:absolute;inset:0;z-index:5;pointer-events:none}
+/* el texto se sale un poco del margen hacia la izquierda para dejar aire a los aparatos */
+.rec-texto{position:absolute;top:52%;left:max(28px, (100% - 1200px) / 2 - 70px);width:min(42cqw, 560px);translate:0 -50%;
+  display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.rec-texto a{pointer-events:auto}
+.rec-texto.sale{animation:rec-sale .5s ease both}
+@keyframes rec-sale{to{opacity:0;translate:0 calc(-50% - 30px);filter:blur(6px)}}
+.rec-texto .w>span{animation-delay:calc(var(--d,0s) + var(--i) * .07s)}
+/* cierre, por turnos y en el mismo lugar al centro:
+   .7s  el logo llega desenfocado mientras los aparatos se van
+   2.4s el logo se va y "Todo conectado." entra letra por letra
+   4.2s la frase hace zoom hasta salir de cuadro; a los 5.6s la página baja sola (Recorrido.jsx) */
+.rec-texto.cierre{top:0;bottom:0;left:0;right:0;width:auto;translate:none;display:grid;place-items:center;text-align:center}
+.rec-texto.cierre>*{grid-area:1/1}
+.rec-logo{width:min(50cqw, 560px);height:auto;
+  animation:rec-logo 1.3s cubic-bezier(.2,.8,.2,1) .7s both,rec-logo-sale .8s cubic-bezier(.5,0,.75,0) 2.4s forwards}
+@keyframes rec-logo{from{opacity:0;scale:.7;filter:blur(18px)}}
+@keyframes rec-logo-sale{to{opacity:0;scale:1.15;filter:blur(14px)}}
+.rec-fin{font-weight:300;font-size:clamp(44px,6.4vw,104px);letter-spacing:-.05em;line-height:1;color:var(--ink);white-space:nowrap;
+  animation:rec-zoom 1.3s cubic-bezier(.7,0,.3,1) 4.2s forwards}
+.rec-fin .rojo{color:var(--red)}
+.rec-fin span{display:inline-block;animation:rec-letra .9s cubic-bezier(.3,1.5,.5,1) calc(2.7s + var(--i) * .045s) both}
+@keyframes rec-letra{from{opacity:0;translate:0 50px;scale:.2;filter:blur(10px)}}
+@keyframes rec-zoom{60%{opacity:1}to{scale:14;opacity:0;filter:blur(6px)}}
+/* el título del hero, igual que antes (main.css lo tenía bajo .hero) */
+.rec h1.hero-t{font-size:clamp(44px,5.6vw,84px)}
+.rec h1 .r,.rec-h .r{color:var(--red)}
+.rec h1 .ghost-k{display:inline-grid;place-items:center;width:1.25em;height:.82em;margin:0 .06em;border-radius:100px;background:var(--red-soft);vertical-align:-.04em}
+.rec h1 .ghost-k img{height:.56em;width:auto}
+.rec-h{font-size:clamp(40px,4.6vw,72px);line-height:1}
+.rec-p{max-width:470px;font-size:18px;line-height:1.4;color:var(--ink-2);text-wrap:pretty}
+.rec-kicker{font-size:15px;font-weight:500;color:var(--red)}
+.rec-acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.rec-in{animation:rec-in .9s cubic-bezier(.2,.8,.2,1) var(--d,.1s) both}
+@keyframes rec-in{from{opacity:0;translate:0 24px;filter:blur(6px)}}
+
+/* puntos de los pasos y aviso de bajar */
+.rec-puntos{position:absolute;z-index:6;right:22px;top:50%;translate:0 -50%;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rec-puntos button{display:block;width:10px;height:10px;border:0;padding:0;border-radius:99px;background:var(--ink);opacity:.2;cursor:pointer;transition:height .4s,opacity .4s}
+.rec-puntos button[aria-current]{height:28px;opacity:1;background:var(--red)}
+.rec-puntos button:hover{opacity:.5}
+/* en automático, el punto activo se llena mientras dura su paso */
+.rec-puntos button{position:relative;overflow:hidden}
+.rec-puntos button[aria-current]{background:rgba(255,7,66,.28)}
+.rec-puntos button::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:50% 0;scale:1 1}
+.auto .rec-puntos button[aria-current]::after{animation:rec-llena var(--paso,4s) linear both}
+.rec-puntos button:not([aria-current])::after{opacity:0}
+@keyframes rec-llena{from{scale:1 0}to{scale:1 1}}
+.rec-puntos button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+@media (max-width:980px){
+  .rec-texto{top:calc(96px + 1cqh);left:22px;right:22px;width:auto;translate:none;gap:14px}
+  .rec-texto.sale{animation-name:rec-sale-m}
+  .rec-texto.cierre{top:0;left:0;right:0}
+  .rec-logo{width:72cqw}
+  .rec-fin{font-size:12cqw}
+  @keyframes rec-sale-m{to{opacity:0;translate:0 -30px;filter:blur(6px)}}
+  .rec h1.hero-t{font-size:clamp(34px,9.6vw,52px)}
+  .rec-h{font-size:clamp(32px,9vw,48px)}
+  .rec-p{font-size:16px}
+  .rec-stage[data-c="0"] .rec-p{display:none}
+  .rec-puntos{right:10px}
+  /* los aparatos van en la mitad de abajo: su grupo se recorre al centro y se achica */
+  .rec-dev{--gx:20;--gy:16;--gs:.78;--gk:1.55}
+  .rec-lap{width:calc(540px * var(--s,.8))}
+  .rec-halo{display:none}
+}
+
+/* modo ligero (movimiento.js): mismos tiempos, sin desenfoques ni flotado, que es lo que entrecorta en equipos lentos */
+html.ligero .rec-dev{filter:none!important}
+html.ligero .rec-flota{animation:none}
+html.ligero .rec-texto,html.ligero .rec-logo,html.ligero .rec-fin,html.ligero .rec-fin span{filter:none!important}
+
+/* solo si se vuelve a respetar "reducir movimiento" (movimiento.js → html.quieto) */
+html.quieto .rec-dev,html.quieto .rec-halo,html.quieto .rec-stage,html.quieto .rec-lap .lm-tapa{transition-duration:1ms!important;transition-delay:0s!important}
+html.quieto .rec-flota,html.quieto .rec-in,html.quieto .rec-texto.sale,html.quieto .rec-fin span{animation:none!important}
+html.quieto .rec-logo,html.quieto .rec-fin{animation:none!important}
+html.quieto .rec-puntos button::after{animation:none!important}
+html.quieto .rec-logo{opacity:0}

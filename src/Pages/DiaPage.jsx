@@ -4,10 +4,11 @@ import { initScrollFx } from '../lib/scrollFx';
 import { useHashScroll } from '../lib/useHashScroll';
 import Iconos from '../Components/Dia/Iconos';
 import BarraProgreso from '../Components/Dia/BarraProgreso';
-import Encabezado from '../Components/Dia/Encabezado';
+import IconosHome from '../Components/Home/Iconos';
+import Encabezado from '../Components/Home/Encabezado';
 import LineaDelDia from '../Components/Dia/LineaDelDia';
 import Demo from '../Components/Dia/Demo';
-import PiePagina from '../Components/Dia/PiePagina';
+import PiePagina from '../Components/Home/PiePagina';
 import BotonArriba from '../Components/BotonArriba';
 
 /* Animaciones de scroll de "Un día con Eskolaria": [selector, efecto, retraso, tramo] */
@@ -32,13 +33,15 @@ export default function DiaPage() {
     <>
       <Iconos />
       <BarraProgreso />
-      <Encabezado />
+      <IconosHome />
+      {/* el mismo menú y pie que el resto del sitio */}
+      <Encabezado base="index.html" actual="dia.html" />
       <main>
         <LineaDelDia />
         <Demo />
       </main>
-      <PiePagina />
-      <BotonArriba />
+      <PiePagina base="index.html" />
+      <BotonArriba conDock />
     </>
   );
 }

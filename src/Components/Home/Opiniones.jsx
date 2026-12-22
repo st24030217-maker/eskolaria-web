@@ -1,13 +1,13 @@
 import { opiniones } from '../../Data/opiniones';
+import Mision from './Mision';
 
-// Sección de la portada, antes de los paquetes.
+// Sección de la portada, antes de los paquetes. Abajo de las opiniones va la misión.
 export default function Opiniones() {
   return (
     <section className="sec" id="opiniones">
       <div className="wrap">
         <div className="sec-head solo">
           <div>
-            <div className="kicker rv">Opiniones</div>
             <h2 className="display">¿Qué dicen nuestros <em>clientes?</em></h2>
           </div>
         </div>
@@ -23,6 +23,7 @@ export default function Opiniones() {
             </figure>
           ))}
         </div>
+        <Mision />
       </div>
     </section>
   );

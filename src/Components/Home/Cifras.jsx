@@ -1,23 +1,33 @@
+import { ecosistema } from '../../Data/ecosistema';
+
+/* Ecosistema Eskolaria: GO, ERP, APP, FOOD y OFF (textos en src/Data/ecosistema.js; estilos en
+   src/assets/ecosistema.css). Sin mouse cada tarjeta muestra "Eskolaria", el producto y su logo
+   asomándose por la esquina; con el mouse se ensancha, el logo se va y sube la explicación.
+   Una luz sigue al mouse (--mx/--my). */
+
 export default function Cifras() {
+  const luz = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', e.clientX - r.left + 'px');
+    e.currentTarget.style.setProperty('--my', e.clientY - r.top + 'px');
+  };
+
   return (
-    <section className="facts" aria-label="Eskolaria en cifras">
-      <div className="wrap facts-grid">
-        <div className="fact rv">
-          <div className="ico"><svg className="i"><use href="#i-home" /></svg></div>
-          <div><b>3 portales</b><span>Administración, docentes y padres de familia</span></div>
-        </div>
-        <div className="fact rv d1">
-          <div className="ico"><svg className="i"><use href="#i-receipt" /></svg></div>
-          <div><b>CFDI</b><span>Facturación para padres sin salir del sistema</span></div>
-        </div>
-        <div className="fact rv d2">
-          <div className="ico"><svg className="i"><use href="#i-card" /></svg></div>
-          <div><b>Google Pay y Apple Pay</b><span>Pagos en línea con un toque desde el celular</span></div>
-        </div>
-        <div className="fact rv d3">
-          <div className="ico"><svg className="i"><use href="#i-pin" /></svg></div>
-          <div><b>Referencia OXXO</b><span>Pago en efectivo en cualquier tienda OXXO</span></div>
-        </div>
+    <section className="facts" aria-label="Ecosistema Eskolaria">
+      <div className="wrap eco-grid">
+        {ecosistema.map(([producto, texto], i) => (
+          <article className={'eco eco-' + producto.toLowerCase() + ' rv' + (i ? ' d' + i : '')} key={producto} onPointerMove={luz} tabIndex={0}>
+            <div className="eco-pie">
+              <div className="eco-logo" aria-hidden="true">
+                <span className="eco-nom">Eskolaria<em>{producto}</em></span><i className="eco-iso" />
+              </div>
+              <div className="eco-txt">
+                <b>{producto}<i>.</i></b>
+                <p>{texto}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

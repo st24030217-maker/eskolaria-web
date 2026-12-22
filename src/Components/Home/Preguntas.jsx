@@ -20,7 +20,6 @@ export default function Preguntas() {
       <div className="wrap">
         <div className="sec-head solo">
           <div>
-            <div className="kicker rv">Preguntas frecuentes</div>
             <h1 className="display">Lo que más nos <em>preguntan.</em></h1>
           </div>
         </div>

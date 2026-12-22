@@ -1,3 +1,4 @@
+import { quieto } from '../../lib/movimiento';
 import { useEffect, useRef, useState } from 'react';
 import { notificaciones } from '../../Data/notificaciones';
 
@@ -11,7 +12,7 @@ export default function Celular() {
   const [ping, setPing] = useState(false);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (quieto()) return;
     let siguiente = 1, visto = 0, id = 1;
     const timers = new Set();
     const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
@@ -49,27 +50,31 @@ export default function Celular() {
     <div className="lock-wrap">
       <figure className="lock" role="img" aria-label="Un celular con la pantalla de bloqueo recibiendo notificaciones de Eskolaria: pagos, calificaciones, avisos y tareas">
         <div className="lock-pill" />
-        <div className={'lock-phone' + (ping ? ' ping' : '')} ref={phone}>
-          <span className="island"><img src="/assets/isotipo.png" alt="" /><i /></span>
-          <img className="lock-logo" src="/assets/logo-eskolaria-blanco.png" alt="" width="600" height="150" />
-          <div className="lock-time"><small>lunes 15 de diciembre</small>9:41</div>
-          <div className="notifs">
-            {lista.map(({ id, msg: [titulo, texto], etapa, hace }) => (
-              <div className={'nw' + (etapa === 'in' ? '' : ' ' + etapa)} key={id}>
-                <div>
-                  <div className="notif">
-                    <span className="notif-ico"><img src="/assets/isotipo.png" alt="" /></span>
-                    <div>
-                      <p className="notif-top"><b>Eskolaria</b><span>{hace ? 'hace 1 min' : 'ahora'}</span></p>
-                      <p><b>{titulo}</b></p>
-                      <p>{texto}</p>
+        {/* el cuerpo lleva los botones laterales y se mueve con el teléfono (flota y vibra) */}
+        <div className="lock-cuerpo" ref={phone}>
+          <div className={'lock-phone' + (ping ? ' ping' : '')}>
+            <span className="island"><img src="/assets/isotipo.png" alt="" /><i /></span>
+            <img className="lock-logo" src="/assets/logo-eskolaria-blanco.png" alt="" width="600" height="150" />
+            <div className="lock-time"><small>lunes 15 de diciembre</small>9:41</div>
+            <div className="notifs">
+              {lista.map(({ id, msg: [titulo, texto], etapa, hace }) => (
+                <div className={'nw' + (etapa === 'in' ? '' : ' ' + etapa)} key={id}>
+                  <div>
+                    <div className="notif">
+                      <span className="notif-ico"><img src="/assets/isotipo.png" alt="" /></span>
+                      <div>
+                        <p className="notif-top"><b>Eskolaria</b><span>{hace ? 'hace 1 min' : 'ahora'}</span></p>
+                        <p><b>{titulo}</b></p>
+                        <p>{texto}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <span className="home-bar" />
+            <span className="lock-brillo" aria-hidden="true" />
           </div>
-          <span className="home-bar" />
         </div>
       </figure>
     </div>

@@ -4,7 +4,6 @@ export default function Nosotros() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <div className="kicker rv">Sobre nosotros</div>
             <h2 className="display">Servicios escolares,{" "}<em>integrados.</em></h2>
           </div>
           <p className="rv d1">

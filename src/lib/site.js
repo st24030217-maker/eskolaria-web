@@ -1,9 +1,10 @@
+import { quieto } from './movimiento';
 /* Comportamiento general de las páginas: aparición al hacer scroll, encabezado,
    barra de progreso, línea del día, botones magnéticos y tarjetas con inclinación 3D.
    Devuelve una función que lo apaga todo (para el desmontaje de React). */
 export function initSite() {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = quieto();
   const fine = matchMedia('(pointer: fine)').matches;
   const off = [];
 
@@ -13,6 +14,12 @@ export function initSite() {
   }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   $$('.rv, .kicker').forEach(el => io.observe(el));
   off.push(() => io.disconnect());
+
+  /* Las animaciones que se repiten solo corren en la sección que está en pantalla: fuera de ella
+     se pausan (.fuera en main.css) y no le roban cuadros al scroll. */
+  const vistas = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fuera', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  $$('main > section, main > div').forEach(s => vistas.observe(s));
+  off.push(() => vistas.disconnect());
 
   /* Línea del día: resalta el momento actual */
   const slots = $$('.slot');
@@ -27,9 +34,12 @@ export function initSite() {
 
   if (!reduce) {
     const hdr = $('#hdr'), bar = $('#progress'), ghost = $('#ghost'), rail = $('#rail'), tl = $('#timeline'), pay = $('#pagos');
-    let lastY = scrollY, raf = 0, recorrido = 0;
+    let lastY = scrollY, raf = 0, recorrido = 0, prevVh = 0, primera = true;
     const frame = () => {
       const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
+      /* sin scroll no hay nada que mover: no se toca la página */
+      if (!dy && vh === prevVh && !primera) { raf = requestAnimationFrame(frame); return; }
+      prevVh = vh; primera = false;
       if (hdr) {
         hdr.classList.toggle('solid', y > 40);
         // Se esconde al bajar y solo vuelve al subir de verdad (80 px seguidos).

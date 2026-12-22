@@ -1,9 +1,9 @@
 import LegalLayout from '../Layout/LegalLayout';
 
-/* Texto legal: viene del sitio de Eskolaria-Landing (RESO). */
+/* Texto legal: el mismo que publica eskolaria.com/terminos-y-condiciones (RESO). */
 export default function TermsPage() {
   return (
-    <LegalLayout titulo="Términos y condiciones de uso del portal escolar">
+    <LegalLayout titulo="Términos y" enfasis="condiciones." subtitulo="De uso del Portal Escolar de Eskolaria.">
         <article className="legal">
           <p>
             Bienvenido(a) al Portal Escolar de{" "}<strong>RESO SISTEMAS SA DE CV</strong>{" "}(en adelante, &quot;Eskolaria&quot;). Los presentes Términos y Condiciones regulan el acceso y uso de nuestra plataforma web y aplicación móvil (en adelante, &quot;el Portal&quot;), dirigida a padres de familia, tutores y alumnos (en adelante, &quot;el Usuario&quot; o &quot;los Usuarios&quot;).

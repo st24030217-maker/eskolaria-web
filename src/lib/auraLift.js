@@ -1,3 +1,4 @@
+import { quieto } from './movimiento';
 /* Versión web de aura-lift (reacticx): al elegir algo, la tarjeta "se levanta" (sube y se
    estira un poco desde abajo), la recorren de abajo hacia arriba tres auras de color, sale
    un anillo de luz desde el centro de abajo y la parte baja se desenfoca un instante.
@@ -7,7 +8,7 @@
 const DURA = 2400;
 
 export function auraLift(tarjeta, { ms = 1200, claro = false } = {}) {
-  if (!tarjeta || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  if (!tarjeta || quieto()) return Promise.resolve();
   tarjeta.querySelector(':scope > .aura')?.remove();
 
   const capa = document.createElement('div');

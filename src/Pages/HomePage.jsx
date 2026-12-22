@@ -1,12 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { initSite } from '../lib/site';
 import { initScrollFx } from '../lib/scrollFx';
 import { useHashScroll } from '../lib/useHashScroll';
 import Iconos from '../Components/Home/Iconos';
-import BarraProgreso from '../Components/Home/BarraProgreso';
 import Encabezado from '../Components/Home/Encabezado';
-import Portada from '../Components/Home/Portada';
-import UnaEscuela from '../Components/Home/UnaEscuela';
+import Recorrido from '../Components/Home/Recorrido';
 import Cifras from '../Components/Home/Cifras';
 import Nosotros from '../Components/Home/Nosotros';
 import Portales from '../Components/Home/Portales';
@@ -15,21 +13,18 @@ import Pagos from '../Components/Home/Pagos';
 import NumerosApp from '../Components/Home/NumerosApp';
 import Crm from '../Components/Home/Crm';
 import Palma from '../Components/Home/Palma';
-import Modulos from '../Components/Home/Modulos';
 import Opiniones from '../Components/Home/Opiniones';
-import Paquetes from '../Components/Home/Paquetes';
-import Mision from '../Components/Home/Mision';
 import DescargaApp from '../Components/Home/DescargaApp';
-import Contacto from '../Components/Home/Contacto';
 import PiePagina from '../Components/Home/PiePagina';
 import BotonArriba from '../Components/BotonArriba';
 
-/* Animaciones de scroll de la portada: [selector, efecto, retraso, tramo] */
+/* Animaciones de scroll de la portada: [selector, efecto, retraso, tramo].
+   La misión (.mision-box) lleva las suyas al final de la lista y su título no se anima,
+   por eso se excluye de la primera. */
 const FX = [
-  ['section:not(.hero):not(.cta):not(.mega) h2.display', 'rise', 0, .8],
-  ['section:not(.hero) .kicker', 'wipe', 0, .5],
+  ['section:not(.hero):not(.cta):not(.mega):not(.rec) h2.display:not(.mision-box *)', 'rise', 0, .8],
   ['.day-head > p, .pay-grid p, .paper > .wrap > p', 'soft', .05, .7],
-  ['.fact', i => (i % 2 ? 'r' : 'l'), i => i * .06, .8],
+  ['.eco', i => (i % 2 ? 'r' : 'l'), i => i * .06, .8],
   ['.cell', i => ['l', 'r', 'flip', 'r'][i % 4], i => (i % 2) * .08, .85],
   ['.row', i => (i % 2 ? 'r' : 'l'), i => (i % 2) * .05, .7],
   ['.cta-box', 'window', 0, 1],
@@ -45,11 +40,13 @@ const FX = [
   ['.qa details', 'slide', i => i * .04, .6],
   ['.cbox', 'l', i => i * .06, .7],
   ['.form', 'r', 0, .8],
+  /* misión: la tarjeta y el título quedan fijos; la frase principal se escribe palabra por
+     palabra con su --p (main.css, .mision .wd) y el texto de apoyo aparece al final */
+  ['.mision', 'escribe', .05, 1.35],
+  ['.mision-txt > p:not(.mision)', 'fade', .45, .5],
 ];
 
 export default function HomePage() {
-  const [plan, setPlan] = useState(null);
-
   useEffect(() => {
     const apagarSitio = initSite();
     const apagarFx = initScrollFx(FX);
@@ -60,25 +57,19 @@ export default function HomePage() {
   return (
     <>
       <Iconos />
-      <BarraProgreso />
       <Encabezado />
       <main>
-        <Portada />
-        <UnaEscuela />
+        <Recorrido />
         <Cifras />
         <Nosotros />
         <Portales />
         <Beneficios />
         <Palma />
-        <DescargaApp />
         <Pagos />
         <Crm />
-        <Modulos />
         <NumerosApp />
         <Opiniones />
-        <Paquetes onElegir={setPlan} />
-        <Mision />
-        <Contacto plan={plan} />
+        <DescargaApp />
       </main>
       <PiePagina />
       <BotonArriba conDock />

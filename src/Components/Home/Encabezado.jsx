@@ -1,3 +1,4 @@
+import { quieto } from '../../lib/movimiento';
 import { useEffect, useRef } from 'react';
 import Dock from './Dock';
 
@@ -8,6 +9,8 @@ const enlaces = [
   ['#inicio', 'Inicio', 'i-home'],
   ['preguntas.html', 'Preguntas', 'i-help'],
   ['dia.html', 'Un día', 'i-sun'],
+  ['planes.html', 'Planes', 'i-receipt'],
+  ['contacto.html', 'Contacto', 'i-mail'],
 ];
 
 export default function Encabezado({ base = '', actual }) {
@@ -18,7 +21,7 @@ export default function Encabezado({ base = '', actual }) {
      la que está bajo el mouse crece y las vecinas un poco menos. */
   useEffect(() => {
     const ul = lista.current;
-    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!matchMedia('(pointer: fine)').matches || quieto()) return;
     const links = [...ul.querySelectorAll('a')];
     const mueve = e => links.forEach(a => {
       const r = a.getBoundingClientRect();

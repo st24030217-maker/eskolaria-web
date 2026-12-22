@@ -1,0 +1,148 @@
+/* Video promocional vertical (src/Components/Promo/PromoEskolaria.jsx).
+   Todo se mide contra la caja (container-type:size): 100cqw de ancho, formato 9:16.
+   Cada escena se monta de nuevo al empezar y dura --dur; sus animaciones usan ese tiempo completo,
+   así siempre hay algo moviéndose. El giro del teléfono se anima con variables registradas
+   (--rx, --ry, --rz, --ty, --s), para combinar la entrada y el flotado en un solo transform. */
+
+@property --rx{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ry{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --rz{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ty{syntax:'<length-percentage>';inherits:false;initial-value:0px}
+@property --s{syntax:'<number>';inherits:false;initial-value:1}
+
+.pr{--pr-rojo:#ff0742;--pr-petroleo:#003746;--pr-petroleo-2:#0b5a6b;--pr-negro:#0e1112;--pr-blanco:#ffffff;--pr-claro:#eaf1f2;
+  --pr-gruesa:"Archivo","Geist","Inter",sans-serif;--pr-sans:"Geist","Inter",system-ui,sans-serif;
+  --pr-rebote:cubic-bezier(.3,1.45,.45,1);--pr-suave:cubic-bezier(.2,.75,.2,1);
+  position:relative;aspect-ratio:9/16;overflow:hidden;container-type:size;border-radius:inherit;background:var(--pr-petroleo);font-family:var(--pr-sans)}
+.pr-escena{position:absolute;inset:0;perspective:150cqw;overflow:hidden}
+/* luz de fondo que crece durante la escena: le da profundidad y movimiento al color */
+.pr-escena::before{content:"";position:absolute;left:50%;top:55%;width:150cqw;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  animation:pr-luz var(--dur,1s) ease-out both}
+@keyframes pr-luz{from{scale:.55;opacity:.4}to{scale:1.1;opacity:1}}
+.pr-escena.petroleo{background:var(--pr-petroleo)}
+.pr-escena.petroleo::before{background:radial-gradient(closest-side,rgba(20,120,140,.55),rgba(0,55,70,0))}
+.pr-escena.rojo{background:var(--pr-rojo)}
+.pr-escena.rojo::before{background:radial-gradient(closest-side,rgba(255,110,140,.5),rgba(255,7,66,0))}
+.pr-escena.negro{background:var(--pr-negro)}
+.pr-escena.negro::before{background:radial-gradient(closest-side,rgba(0,90,110,.45),rgba(0,0,0,0))}
+.pr-escena.blanco{background:var(--pr-blanco)}
+.pr-escena.blanco::before{background:radial-gradient(closest-side,rgba(0,55,70,.09),rgba(255,255,255,0))}
+.pr-escena.claro{background:var(--pr-claro)}
+.pr-escena.claro::before{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))}
+
+/* ===== teléfono en 3D con grosor ===== */
+.pr-tel{position:absolute;width:66cqw;transform-style:preserve-3d}
+.pr-tel-cuerpo{position:relative;aspect-ratio:9/19.4;padding:1.8cqw;border-radius:9.5cqw;background:#0b0c0d;transform-style:preserve-3d;
+  transform:translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(var(--s));
+  box-shadow:0 0 0 .55cqw #34393d inset,.5cqw .25cqw 0 #2c3135,1cqw .5cqw 0 #22262a,1.5cqw .75cqw 0 #181b1e,2cqw 1cqw 0 #111315,
+    3cqw 9cqw 16cqw -4cqw rgba(0,0,0,.55)}
+.pr-tel-derecha .pr-tel-cuerpo{box-shadow:0 0 0 .55cqw #34393d inset,-.5cqw .25cqw 0 #2c3135,-1cqw .5cqw 0 #22262a,-1.5cqw .75cqw 0 #181b1e,-2cqw 1cqw 0 #111315,
+    -3cqw 9cqw 16cqw -4cqw rgba(0,0,0,.55)}
+.pr-tel-pantalla{position:relative;width:100%;height:100%;border-radius:7.8cqw;overflow:hidden;background:#fff}
+.pr-tel-pantalla>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* reflejo que barre la pantalla */
+.pr-tel-pantalla::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);
+  translate:-60% 0;animation:pr-brillo var(--dur,1s) ease-in-out both;pointer-events:none}
+@keyframes pr-brillo{to{translate:60% 0}}
+.pr-tel-isla{position:absolute;left:50%;top:3.6cqw;width:18cqw;height:5.2cqw;margin-left:-9cqw;border-radius:5cqw;background:#000;transform:translateZ(1px)}
+.pr-pos-centro{left:50%;top:50%;margin-left:-33cqw;translate:0 -50%}
+.pr-pos-abajo{left:50%;top:41cqh;margin-left:-33cqw}
+.pr-tel-chico{width:48cqw;margin-left:-24cqw}
+
+/* movimientos del teléfono: cada uno dura toda la escena (--dur) */
+.pr-gira-entra .pr-tel-cuerpo{animation:pr-gira-entra var(--dur,1.6s) cubic-bezier(.2,.7,.25,1) both}
+@keyframes pr-gira-entra{
+  0%{--ry:-75deg;--rx:24deg;--rz:-12deg;--ty:70cqh;--s:.8}
+  40%{--ry:-24deg;--rx:12deg;--rz:5deg;--ty:0cqh;--s:1}
+  100%{--ry:-12deg;--rx:7deg;--rz:2deg;--ty:-2cqh;--s:1.04}}
+.pr-acerca .pr-tel-cuerpo{animation:pr-acerca var(--dur,1.2s) cubic-bezier(.2,.7,.25,1) both}
+@keyframes pr-acerca{
+  0%{--s:1.5;--ry:0deg;--rx:0deg}
+  35%{--s:1;--ry:-4deg}
+  100%{--s:.95;--ry:-12deg;--rx:5deg;--rz:-2deg}}
+.pr-sube .pr-tel-cuerpo{animation:pr-sube var(--dur,1.4s) cubic-bezier(.2,.7,.25,1) both}
+@keyframes pr-sube{
+  0%{--ty:75cqh;--rz:-10deg;--ry:-35deg;--rx:15deg}
+  40%{--ty:0cqh;--rz:3deg;--ry:-14deg;--rx:8deg}
+  100%{--ty:-4cqh;--rz:1deg;--ry:-6deg;--rx:5deg}}
+/* "Todo en tu mano": el teléfono sigue donde se quedó, sin volver a entrar */
+.pr-sigue .pr-tel-cuerpo{animation:pr-sigue var(--dur,.6s) linear both}
+@keyframes pr-sigue{from{--ty:-4cqh;--rz:1deg;--ry:-6deg;--rx:5deg}to{--ty:-6cqh;--rz:0deg;--ry:-3deg;--rx:4deg}}
+.pr-sigue-2 .pr-tel-cuerpo{animation:pr-sigue-2 var(--dur,.7s) ease-in both}
+@keyframes pr-sigue-2{from{--ty:-6cqh;--rz:0deg;--ry:-3deg;--rx:4deg;--s:1}to{--ty:-10cqh;--rz:-2deg;--ry:4deg;--rx:3deg;--s:1.08}}
+.pr-voltea .pr-tel-cuerpo{animation:pr-voltea var(--dur,1.6s) cubic-bezier(.2,.7,.25,1) both}
+@keyframes pr-voltea{
+  0%{--ry:95deg;--rz:6deg;--s:.85}
+  40%{--ry:20deg;--rz:-3deg;--s:1}
+  100%{--ry:12deg;--rx:6deg;--rz:-2deg;--s:1.03}}
+
+/* ===== avisos que se salen de la pantalla hacia la cámara ===== */
+.pr-aviso{position:absolute;z-index:3;display:flex;gap:3.2cqw;align-items:center;width:76cqw;padding:3.8cqw 4.2cqw;border-radius:5cqw;background:#fff;color:var(--pr-negro);
+  box-shadow:0 6cqw 12cqw -3cqw rgba(0,0,0,.4);font-size:3.6cqw;line-height:1.25}
+.pr-aviso b{display:block;font-size:4.4cqw;margin-bottom:.4cqw}
+.pr-aviso-ico{flex:none;position:relative;width:10.5cqw;height:10.5cqw;border-radius:3cqw;background:var(--pr-rojo)}
+.pr-aviso-ico::after{content:"";position:absolute;inset:2.2cqw;background:#fff;-webkit-mask:url(/assets/isotipo.svg) center/contain no-repeat;mask:url(/assets/isotipo.svg) center/contain no-repeat}
+.pr-aviso.rojo{background:var(--pr-rojo);color:#fff}
+.pr-aviso.rojo .pr-aviso-ico{background:#fff}
+.pr-aviso.rojo .pr-aviso-ico::after{background:var(--pr-rojo)}
+.pr-aviso.petroleo{background:var(--pr-petroleo);color:#fff}
+.pr-aviso-a{left:4cqw;top:62cqh;rotate:-6deg}
+.pr-aviso-b{left:6cqw;top:22cqh;rotate:5deg}
+.pr-aviso-c{left:16cqw;top:66cqh;rotate:-5deg}
+.pr-sale{animation:pr-sale .7s var(--pr-rebote) .4s both,pr-deriva var(--dur,1.4s) ease-in-out .4s both}
+@keyframes pr-sale{from{opacity:0;scale:.35;translate:0 10cqh}}
+@keyframes pr-deriva{to{margin-top:-3cqh}}
+
+.pr-nota{position:absolute;z-index:3;left:5cqw;top:58cqh;display:flex;align-items:center;gap:4cqw;padding:4cqw 5.5cqw;border-radius:5cqw;background:var(--pr-petroleo);color:#fff;rotate:-7deg;
+  box-shadow:0 6cqw 12cqw -3cqw rgba(0,0,0,.45)}
+.pr-nota span{font-size:3.8cqw;line-height:1.2}
+.pr-nota b{font-family:var(--pr-gruesa);font-stretch:80%;font-weight:800;font-size:15cqw;line-height:1}
+
+.pr-ticket{position:absolute;z-index:3;left:6cqw;right:6cqw;top:68cqh;display:flex;align-items:center;justify-content:space-between;padding:4.5cqw 5cqw;border-radius:5cqw;background:#fff;rotate:-4deg;
+  box-shadow:0 6cqw 12cqw -3cqw rgba(0,0,0,.4)}
+.pr-ticket span{display:block;font-size:3.4cqw;color:#5f6669}
+.pr-ticket b{font-size:5cqw;color:var(--pr-negro)}
+.pr-ticket em{font-style:normal;font-weight:800;font-size:4.2cqw;padding:1.8cqw 3.4cqw;border:.7cqw solid var(--pr-rojo);color:var(--pr-rojo);border-radius:2cqw;rotate:-10deg;text-transform:uppercase}
+
+/* ===== títulos gruesos en dos renglones ===== */
+.pr-titulo{position:absolute;z-index:2;left:6cqw;right:6cqw;top:7cqh;font-family:var(--pr-gruesa);font-stretch:75%;font-weight:800;font-size:18.5cqw;line-height:.86;letter-spacing:-.01em;color:#fff}
+.pr-renglon{display:block;overflow:hidden;padding-bottom:.04em}
+.pr-renglon>span{display:block;animation:pr-renglon .6s var(--pr-suave) both}
+.pr-renglon-2{text-align:right}
+.pr-renglon-2>span{animation-delay:.1s}
+@keyframes pr-renglon{from{translate:0 108%}}
+.pr-quieto .pr-renglon>span{animation:none}
+
+/* ===== pastillas alrededor del teléfono ===== */
+.pr-pildoras{position:absolute;inset:0;z-index:3}
+.pr-pildora{position:absolute;padding:3.4cqw 6cqw;border-radius:99px;font-family:var(--pr-gruesa);font-stretch:85%;font-weight:700;font-size:6.6cqw;white-space:nowrap;
+  box-shadow:0 4cqw 9cqw -3cqw rgba(0,0,0,.4);
+  animation:pr-pildora .6s var(--pr-rebote) calc(.15s + var(--i) * .08s) both,pr-deriva var(--dur,1.4s) ease-in-out both}
+.pr-pildora.rojo{background:var(--pr-rojo);color:#fff}
+.pr-pildora.negro{background:var(--pr-negro);color:#fff}
+.pr-pildora.petroleo{background:var(--pr-petroleo);color:#fff}
+.pr-pildora:nth-child(1){left:4cqw;top:14cqh;rotate:-12deg}
+.pr-pildora:nth-child(2){right:4cqw;top:24cqh;rotate:10deg}
+.pr-pildora:nth-child(3){left:2cqw;top:40cqh;rotate:8deg}
+.pr-pildora:nth-child(4){right:6cqw;top:54cqh;rotate:-9deg}
+.pr-pildora:nth-child(5){left:6cqw;top:70cqh;rotate:-6deg}
+.pr-pildora:nth-child(6){right:4cqw;top:80cqh;rotate:12deg}
+@keyframes pr-pildora{from{scale:0;translate:0 6cqh}}
+
+/* ===== marca y cierre ===== */
+.pr-pop{animation:pr-pop .8s var(--pr-rebote) both}
+@keyframes pr-pop{from{scale:.2;opacity:0;rotate:-8deg}}
+.pr-aparece{animation:pr-aparece .7s ease .45s both}
+@keyframes pr-aparece{from{opacity:0;translate:0 3cqh}}
+.pr-marca{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqw;color:#fff;text-align:center}
+.pr-marca img{width:70cqw}
+.pr-marca span{font-size:5cqw;max-width:66cqw;line-height:1.25}
+.pr-presenta{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--pr-gruesa);font-stretch:75%;font-weight:800;font-size:17cqw;line-height:.9;color:#fff}
+.pr-presenta span{animation:pr-renglon .6s var(--pr-suave) both}
+.pr-presenta span:last-child{color:var(--pr-rojo);animation-delay:.12s}
+.pr-logo-grande{position:absolute;z-index:2;left:50%;top:50%;width:82cqw;margin:-10cqw 0 0 -41cqw}
+
+.pr-bloqueo{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 18%,#ff4d76 0%,var(--pr-rojo) 45%,#b8002f 100%);color:#fff;display:flex;flex-direction:column;align-items:center}
+.pr-hora{margin-top:22cqw;font-family:var(--pr-gruesa);font-weight:600;font-size:19cqw;line-height:1}
+.pr-fecha{font-size:4cqw;opacity:.85;margin-top:1cqw}
+.pr-aviso-bloqueo{position:relative;width:90%;margin-top:12cqw;font-size:3.3cqw;rotate:0deg}

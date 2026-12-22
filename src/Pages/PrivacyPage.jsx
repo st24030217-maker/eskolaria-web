@@ -1,14 +1,14 @@
 import LegalLayout from '../Layout/LegalLayout';
 
-/* Texto legal: viene del sitio de Eskolaria-Landing (RESO). */
+/* Texto legal: el mismo que publica eskolaria.com/privacidad (RESO). */
 export default function PrivacyPage() {
   return (
-    <LegalLayout titulo="Aviso de privacidad">
+    <LegalLayout titulo="Aviso de" enfasis="privacidad." fecha="05 de mayo de 2026">
         <article className="legal">
           <p>
             <strong>RESO SISTEMAS SA DE CV</strong>{" "}(en adelante, &quot;Eskolaria&quot;), con domicilio ubicado en Calle Gonzalez Ortega Sur 477, Colonia Centro, Torreón, Código Postal 27000, Coahuila, es el responsable del uso, tratamiento y protección de sus datos personales y los de su menor hijo(a) o pupilo(a). Al respecto le informamos lo siguiente:
           </p>
-          <h4>1. DATOS PERSONALES QUE RECABAMOS</h4>
+          <h4>1. Datos personales que recabamos</h4>
           <p>Para llevar a cabo las finalidades descritas en el presente aviso de privacidad, utilizaremos los siguientes datos personales:</p>
           <h5>De los Alumnos (Menores de edad):</h5>
           <p>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           <p>
             Eskolaria recopila datos de ubicación precisos para habilitar la funcionalidad de &quot;Pick up&quot; y logística escolar, permitiendo el rastreo en tiempo real para la seguridad de los alumnos durante el proceso de entrega. Este acceso a la ubicación puede ocurrir incluso cuando la aplicación está cerrada o no está en uso, siempre y cuando el servicio de Pick up esté activo. Estos datos se utilizan exclusivamente para los fines mencionados y no se comparten con terceros para fines publicitarios.
           </p>
-          <h4>2. FINALIDADES DEL TRATAMIENTO DE DATOS</h4>
+          <h4>2. Finalidades del tratamiento de datos</h4>
           <p>Sus datos personales y los de su hijo(a) o pupilo(a) serán utilizados para las siguientes finalidades:</p>
           <p><strong>A) Finalidades Primarias (Necesarias para el servicio educativo):</strong></p>
           <ol>
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
           <p>
             Si usted no desea que los datos sean tratados para las finalidades secundarias, puede manifestar su negativa enviando un correo a{" "}<strong>contacto@eskolaria.com</strong>.
           </p>
-          <h4>3. TRANSFERENCIA DE DATOS PERSONALES</h4>
+          <h4>3. Transferencia de datos personales</h4>
           <p>
             Le informamos que sus datos personales y los de su menor hijo(a) pueden ser compartidos dentro y fuera del país con los siguientes destinatarios y para los siguientes fines:
           </p>
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
               <strong>Proveedores de Plataformas Tecnológicas (El Portal Escolar):</strong>{" "}Con el único fin de alojar la información académica para su consulta remota. Estos proveedores están obligados contractualmente a mantener la confidencialidad de la información y no utilizarla para fines distintos.
             </li>
           </ul>
-          <h4>4. DERECHOS ARCO (Acceso, Rectificación, Cancelación y Oposición)</h4>
+          <h4>4. Derechos ARCO (Acceso, Rectificación, Cancelación y Oposición)</h4>
           <p>
             Usted tiene derecho a conocer qué datos personales tenemos de usted y su menor hijo(a), para qué los utilizamos y las condiciones del uso que les damos (Acceso). Asimismo, es su derecho solicitar la corrección de su información personal en caso de que esté desactualizada, sea inexacta o incompleta (Rectificación); que la eliminemos de nuestros registros o bases de datos cuando considere que no está siendo utilizada adecuadamente (Cancelación); así como oponerse al uso de sus datos personales para fines específicos (Oposición).
           </p>
@@ -78,11 +78,11 @@ export default function PrivacyPage() {
           <p>
             <strong>Correo electrónico:</strong>{" "}contacto@esklaria.com<br />{" "}<strong>Departamento responsable:</strong>{" "}Area administrativa.<br />{" "}<strong>Procedimiento:</strong>{" "}Su solicitud deberá contener: nombre del titular, nombre del alumno, documento que acredite la identidad (INE) o representación legal, y una descripción clara del derecho que busca ejercer. Le responderemos en un plazo máximo de 20 días hábiles.
           </p>
-          <h4>5. USO DE COOKIES Y TECNOLOGÍAS DE RASTREO EN EL PORTAL ESCOLAR</h4>
+          <h4>5. Uso de cookies y tecnologías de rastreo en el Portal Escolar</h4>
           <p>
             Le informamos que en nuestra página de Internet y Portal Escolar utilizamos cookies, web beacons u otras tecnologías, a través de las cuales es posible monitorear su comportamiento como usuario de internet. Los datos que obtenemos (como horario de navegación, tiempo en la página y secciones consultadas) se utilizan exclusivamente para fines estadísticos, mejorar el rendimiento del sistema y garantizar la seguridad de su sesión activa.
           </p>
-          <h4>6. CAMBIOS AL AVISO DE PRIVACIDAD</h4>
+          <h4>6. Cambios al aviso de privacidad</h4>
           <p>
             El presente aviso de privacidad puede sufrir modificaciones, cambios o actualizaciones derivadas de nuevos requerimientos legales, de nuestras propias necesidades por los servicios educativos que ofrecemos, o por nuestras prácticas de privacidad.
           </p>
@@ -92,7 +92,6 @@ export default function PrivacyPage() {
             <li>Publicación en la página web principal de Eskolaria.</li>
             <li>Envío de un correo electrónico a la dirección que nos haya proporcionado.</li>
           </ol>
-          <div className="text-center mt-5"><p>Última actualización: 05 de mayo de 2026</p></div>
         </article>
     </LegalLayout>
   );

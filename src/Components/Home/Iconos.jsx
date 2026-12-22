@@ -65,6 +65,19 @@ export default function Iconos() {
       </symbol>
       <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" /></symbol>
       <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></symbol>
+      {/* ecosistema (Cifras.jsx): pickup, celular y sin internet */}
+      <symbol id="i-car" viewBox="0 0 24 24">
+        <path d="M5 17H3v-5l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v5h-2M9 17h6M3 12h18" />
+        <circle cx="7" cy="17" r="2" />
+        <circle cx="17" cy="17" r="2" />
+      </symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <path d="M11 18h2" />
+      </symbol>
+      <symbol id="i-wifioff" viewBox="0 0 24 24">
+        <path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.3-2.6M19 12.9a10 10 0 0 0-2.2-1.6M1.4 9a16 16 0 0 1 4.6-3M22.6 9A16 16 0 0 0 10.5 4.6M12 20h.01" />
+      </symbol>
       {/* iconos del dock del menú en celular (Dock.jsx) */}
       <symbol id="i-users" viewBox="0 0 24 24">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />

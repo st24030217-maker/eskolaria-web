@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 const CORREO = 'hola@eskolaria.com';
 
-/* Contacto sin servidor: el formulario abre el correo con el mensaje listo.
-   plan llega desde Paquetes cuando alguien elige uno. */
+/* Contacto sin servidor (vive en contacto.html): el formulario abre el correo con el mensaje listo.
+   plan llega de planes.html (?plan=…) cuando alguien elige uno. */
 export default function Contacto({ plan }) {
   const [mensaje, setMensaje] = useState('');
   const [enviado, setEnviado] = useState('');
@@ -21,12 +21,11 @@ export default function Contacto({ plan }) {
   };
 
   return (
-    <section className="sec" id="contacto">
+    <section className="sec pag-aparte" id="contacto">
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <div className="kicker rv">Contáctanos</div>
-            <h2 className="display">¿Listo para <em>comenzar?</em></h2>
+            <h1 className="display">¿Listo para <em>comenzar?</em></h1>
           </div>
           <p className="rv d1">Escríbenos o llámanos y te ayudamos a dar el primer paso con Eskolaria.</p>
         </div>

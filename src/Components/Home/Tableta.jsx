@@ -1,3 +1,4 @@
+import { quieto as reducir } from '../../lib/movimiento';
 import { useEffect, useState } from 'react';
 
 /* iPad de la portada (main.css, .hero-tab). Ciclo: pantalla de inicio con apps → un dedo toca el
@@ -5,7 +6,7 @@ import { useEffect, useState } from 'react';
    la app se cierra encogiéndose hacia su ícono y vuelve a empezar.
    El inicio mide en cqw (ancho de la pantalla): el ícono de Eskolaria va en la fila 1, columna 2,
    y su centro (38.3%, 30%) es el origen de la animación de abrir y cerrar. */
-const capturas = ['app-calificaciones', 'app-agenda', 'app-noticias'];
+const capturas = ['app-pedido', 'app-calificaciones', 'app-escolar'];
 
 const glifos = {
   calendario: 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
@@ -39,7 +40,7 @@ function Glifo({ g, color }) {
 }
 
 export default function Tableta() {
-  const quieto = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto = typeof window !== 'undefined' && reducir();
   const [fase, setFase] = useState(quieto ? 'app' : 'inicio');
   const [actual, setActual] = useState(0);
 
@@ -59,7 +60,7 @@ export default function Tableta() {
   const abierta = fase === 'app';
 
   return (
-    <figure className="hero-tab" role="img" aria-label="Eskolaria App en tableta: se abre desde la pantalla de inicio y muestra calificaciones, agenda y noticias">
+    <figure className="hero-tab" role="img" aria-label="Eskolaria App en tableta: se abre desde la pantalla de inicio y muestra un pedido pagado, calificaciones y seguimiento escolar">
       <div className="tab-marco">
         <span className="tab-camara" aria-hidden="true" />
         <div className={'tab-pantalla' + (abierta ? ' abierta' : '')}>

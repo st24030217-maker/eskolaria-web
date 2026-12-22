@@ -1,27 +1,56 @@
-import BotonArriba from '../Components/BotonArriba';
+import { useEffect, useRef, useState } from 'react';
+import PaginaAparte from './PaginaAparte';
 
-/* Marco común de las páginas legales: encabezado con regreso al inicio, título y pie. */
-export default function LegalLayout({ titulo, children }) {
+/* Marco de las páginas legales (privacidad.html, terminos.html) con el mismo encabezado y pie de
+   la portada. Arma un índice lateral con los h4 del texto y marca el apartado que se está leyendo.
+   El texto legal es el mismo que publica eskolaria.com. */
+export default function LegalLayout({ titulo, enfasis, subtitulo, fecha, children }) {
+  const texto = useRef(null);
+  const [indice, setIndice] = useState([]);
+  const [activo, setActivo] = useState(null);
+
+  useEffect(() => {
+    const hs = [...texto.current.querySelectorAll('h4')];
+    hs.forEach((h, i) => { h.id = `apartado-${i + 1}`; });
+    setIndice(hs.map(h => ({ id: h.id, texto: h.textContent.replace(/^\d+\.\s*/, '') })));
+
+    // el apartado activo es el último cuyo título ya pasó el primer tercio de la pantalla
+    const medir = () => {
+      const linea = innerHeight * 0.33;
+      let id = hs[0]?.id ?? null;
+      for (const h of hs) if (h.getBoundingClientRect().top < linea) id = h.id;
+      setActivo(id);
+    };
+    medir();
+    addEventListener('scroll', medir, { passive: true });
+    return () => removeEventListener('scroll', medir);
+  }, []);
+
   return (
-    <>
-      <header className="top">
+    <PaginaAparte>
+      <section className="sec pag-aparte legal-pag">
         <div className="wrap">
-          <a href="index.html" aria-label="Eskolaria inicio"><img src="/assets/logo-eskolaria.png" alt="Eskolaria" /></a>{' '}
-          <a className="pill" href="index.html">← Volver al inicio</a>
+          <div className="sec-head solo">
+            <div>
+              <h1 className="display">{titulo}{' '}<em>{enfasis}</em></h1>
+              {subtitulo && <p className="legal-sub">{subtitulo}</p>}
+            </div>
+          </div>
+          <div className="legal-cuerpo">
+            <nav className="legal-indice" aria-label="Apartados">
+              <ol>
+                {indice.map(a => (
+                  <li key={a.id}>
+                    <a href={`#${a.id}`} aria-current={a.id === activo ? 'true' : undefined}>{a.texto}</a>
+                  </li>
+                ))}
+              </ol>
+              {fecha && <p className="legal-fecha">Última actualización: {fecha}</p>}
+            </nav>
+            <div ref={texto}>{children}</div>
+          </div>
         </div>
-      </header>
-      <main className="wrap doc">
-        <span className="kicker">Legal</span>
-        <h1>{titulo}</h1>
-        {children}
-      </main>
-      <footer className="foot">
-        <div className="wrap">
-          <span>© {new Date().getFullYear()} Eskolaria · Desarrollado por Grupo RESO</span>
-          <nav><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos y condiciones</a></nav>
-        </div>
-      </footer>
-      <BotonArriba />
-    </>
+      </section>
+    </PaginaAparte>
   );
 }

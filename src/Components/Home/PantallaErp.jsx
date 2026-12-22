@@ -38,8 +38,8 @@ const menu = [
 const cifras = [
   { t: 'Alumnos', c: 'az', i: 'persona', n: 1153 },
   { t: 'Timbres CFDI', c: 'am', i: 'persona', n: 18 },
-  { t: 'Ventas', c: 'ro', i: 'dinero', fijo: '$0.00' },
-  { t: 'Recibos', c: 've', i: 'persona', fijo: '0' },
+  { t: 'Ventas', c: 'ro', i: 'dinero', fijo: '$248,500.00' },
+  { t: 'Recibos', c: 've', i: 'persona', n: 342 },
 ];
 
 export default function PantallaErp() {
@@ -88,10 +88,10 @@ export default function PantallaErp() {
 
         <div className="erp-card erp-eventos">
           <b>Eventos</b>
-          <em className="erp-cuantos">1 Eventos</em>
+          <em className="erp-cuantos">1 Evento</em>
           <div className="erp-ev">
             <span>16</span>
-            <b>A</b>
+            <b>Festival navideño</b>
             <small>Dic - 2026 <em>Asistencia confirmada</em></small>
           </div>
         </div>

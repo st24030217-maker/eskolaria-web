@@ -12,7 +12,6 @@ export default function DescargaApp() {
         <div className="cta-box rv">
           <div className="ring" aria-hidden="true" />
           <div className="c">
-            <div className="kicker" style={{ margin: "0 auto 26px", background: "rgba(255,255,255,.12)", color: "#fff" }}>Para familias</div>
             <h2 className="display">La escuela de tus hijos en tu celular:{" "}<br /><TextoRota textos={PALABRAS} /></h2>
             <p>Todo en Eskolaria App. Descárgala gratis.</p>
             <div className="stores">

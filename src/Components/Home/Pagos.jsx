@@ -27,7 +27,6 @@ export default function Pagos() {
       <div className="ghost" id="ghost" aria-hidden="true">cobrado · facturado · cobrado</div>
       <div className="wrap pay-grid">
         <div>
-          <div className="kicker rv">Pagos y facturación</div>
           <h2 className="display rv mask">Cobrar ya no es{" "}<span>perseguir.</span></h2>
           <p className="rv d2">
             Las familias pagan como les queda: en línea, con Google Pay, Apple Pay o con referencia en OXXO. Tú ves cada peso reflejado y facturas sin salir del sistema.

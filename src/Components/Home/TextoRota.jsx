@@ -1,3 +1,4 @@
+import { quieto } from '../../lib/movimiento';
 import { useEffect, useRef, useState } from 'react';
 
 // Palabra que rota dentro de una pastilla (movimiento de animated-text de reacticx):
@@ -12,7 +13,7 @@ export default function TextoRota({ textos, intervalo = 2000 }) {
   const palabra = useRef(null);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (quieto()) return;
     let visible = false;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(caja.current);

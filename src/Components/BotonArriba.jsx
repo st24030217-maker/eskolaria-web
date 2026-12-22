@@ -1,3 +1,4 @@
+import { quieto as reducir } from '../lib/movimiento';
 import { useEffect, useState } from 'react';
 import '../assets/arriba.css';
 
@@ -23,7 +24,7 @@ export default function BotonArriba({ conDock = false }) {
   }, []);
 
   const subir = () => {
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = reducir();
     window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
   };
 

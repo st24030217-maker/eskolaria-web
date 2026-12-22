@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+﻿import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
@@ -20,6 +20,10 @@ export default defineConfig({
         privacidad: resolve(__dirname, 'privacidad.html'),
         terminos: resolve(__dirname, 'terminos.html'),
         preguntas: resolve(__dirname, 'preguntas.html'),
+        planes: resolve(__dirname, 'planes.html'),
+        contacto: resolve(__dirname, 'contacto.html'),
+        historias: resolve(__dirname, 'historias.html'),
+        promo: resolve(__dirname, 'promo.html'),
       },
     },
   },

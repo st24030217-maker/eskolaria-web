@@ -4,7 +4,6 @@ export default function Beneficios() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <div className="kicker rv">Beneficios</div>
             <h2 className="display">Beneficios para los padres de familia con{" "}<em>Eskolaria.</em></h2>
           </div>
           <div className="rv d1" style={{ justifySelf: "end", maxWidth: "460px" }}>
