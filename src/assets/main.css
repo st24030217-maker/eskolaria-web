@@ -428,7 +428,7 @@ html.quieto .doc-fila em,html.quieto .doc-fila svg{animation:none}
 /* ===== Eskolaria App: todo en la palma de tu mano ===== */
 /* el celular va inclinado y solo ocupa el centro de su caja de 440: a la derecha lleva menos relleno
    para que el borde visible del celular quede a la misma distancia de la orilla que el texto (80) */
-.palm{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:80px 24px 80px 80px;border-radius:48px;background:var(--red-soft);overflow:hidden}
+.palm{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:80px 24px 80px 80px;border-radius:48px;background:var(--red-soft);overflow:clip}
 /* el texto queda al centro óptico del celular (que va un poco más abajo por la inclinación) */
 @media (min-width:961px){.palm > div:has(> h2){padding-top:34px}}
 /* fondo con shader (FondoPalma.jsx): a media resolución y escalado, detrás del contenido */
@@ -564,7 +564,9 @@ html.quieto .doc-fila em,html.quieto .doc-fila svg{animation:none}
 .store b{font-weight:400;font-size:18px;letter-spacing:-.02em}
 
 /* ===== Pagos y facturación ===== */
-.pay{position:relative;overflow:hidden;padding:150px 0;color:var(--ink);background:linear-gradient(90deg,rgba(242,242,240,.97) 0%,rgba(242,242,240,.9) 42%,rgba(242,242,240,.45) 75%,rgba(242,242,240,.25) 100%),url("https://images.unsplash.com/photo-1758598304167-ebf66988f924?fm=jpg&q=70&w=2400&auto=format&fit=crop") center/cover no-repeat var(--bone)}
+/* clip y no hidden: recorta igual, pero no se vuelve contenedor de scroll y las entradas de adentro
+   pueden ir con el motor nativo (scrollFx.js) */
+.pay{position:relative;overflow:clip;padding:150px 0;color:var(--ink);background:linear-gradient(90deg,rgba(242,242,240,.97) 0%,rgba(242,242,240,.9) 42%,rgba(242,242,240,.45) 75%,rgba(242,242,240,.25) 100%),url("https://images.unsplash.com/photo-1758598304167-ebf66988f924?fm=jpg&q=70&w=2400&auto=format&fit=crop") center/cover no-repeat var(--bone)}
 .pay .ghost{display:none}
 .pay-grid{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
 .pay h2{font-size:clamp(46px,6.6vw,104px);margin:0 0 26px}

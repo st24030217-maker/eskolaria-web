@@ -68,6 +68,46 @@ export function initSite() {
     raf = requestAnimationFrame(frame);
     off.push(() => cancelAnimationFrame(raf));
 
+    /* Scroll suave propio para rueda y trackpad: la página se desliza con la misma inercia en
+       cualquier laptop (no a saltos de 100 px donde el sistema no suaviza la rueda), y como las
+       entradas siguen al scroll, se ven igual de suaves en todas. La inercia se mide en tiempo, no
+       en cuadros: igual en 60 Hz o 120 Hz. El dedo (celular) y el teclado siguen siendo nativos.
+       Se registra al final para ver primero a la portada y a la escena "Una escuela", que frenan la
+       rueda (preventDefault) mientras corren: entonces no se toca. */
+    const SUAVE = .1;   // fracción del camino que recorre por cuadro de 60 Hz: más bajo = más inercia
+    let meta = 0, actual = 0, activo = false, puesto = null, antes = 0, rafS = 0;
+    const tope = () => document.documentElement.scrollHeight - innerHeight;
+    // si bajo el cursor hay algo con su propio scroll que todavía puede moverse, se deja nativo
+    const scrollInterno = (el, dy) => {
+      for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+        if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)
+          && (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return true;
+      }
+      return false;
+    };
+    const paso = now => {
+      // alguien más movió la página (un enlace, un scroll automático): se le cede
+      if (puesto !== null && Math.abs(scrollY - puesto) > 2) { activo = false; puesto = null; return; }
+      const k = 1 - Math.pow(1 - SUAVE, Math.min(now - antes, 100) / 16.67); antes = now;
+      actual += (meta - actual) * k;
+      if (Math.abs(meta - actual) < .5) actual = meta;
+      scrollTo({ top: actual, behavior: 'instant' });
+      puesto = scrollY;
+      if (actual === meta) { activo = false; puesto = null; return; }
+      rafS = requestAnimationFrame(paso);
+    };
+    const rueda = e => {
+      if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      if (!d || scrollInterno(e.target, d)) return;
+      e.preventDefault();
+      if (!activo) { meta = actual = scrollY; antes = performance.now(); }
+      meta = Math.max(0, Math.min(tope(), meta + d));
+      if (!activo) { activo = true; puesto = null; rafS = requestAnimationFrame(paso); }
+    };
+    const alta = setTimeout(() => addEventListener('wheel', rueda, { passive: false }), 0);
+    off.push(() => { clearTimeout(alta); removeEventListener('wheel', rueda); cancelAnimationFrame(rafS); });
+
     if (fine) {
       const on = (el, type, fn) => { el.addEventListener(type, fn); off.push(() => el.removeEventListener(type, fn)); };
       /* Inclinación 3D con brillo en tarjetas */

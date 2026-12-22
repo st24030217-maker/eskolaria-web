@@ -51,7 +51,7 @@ export function initScrollFx(registros) {
       el.classList.remove('rv', 'mask', 'in', 'd1', 'd2', 'd3');
       const nombre = typeof efecto === 'function' ? efecto(i) : efecto;
       el.classList.add('fx', 'fx-' + nombre);
-      const it = { el, d: typeof retraso === 'function' ? retraso(i) : retraso, span: tramo };
+      const it = { el, nombre, d: typeof retraso === 'function' ? retraso(i) : retraso, span: tramo };
       if (DESDE[nombre] && !el.matches('.count, .palm')) {
         // queda en pausa en su punto de salida hasta que se asome
         it.dur = 1000;
@@ -76,6 +76,36 @@ export function initScrollFx(registros) {
   let settled = false;
   const measure = () => { items.forEach(it => { it.top = absTop(it.el); it.h = it.el.offsetHeight; }); settled = false; };
   measure();
+
+  /* Motor nativo (ViewTimeline): el navegador mueve la entrada pegada al scroll en la tarjeta de
+     video, sin pasar por este script en cada cuadro; así no se traba aunque la página esté ocupada.
+     Mismo tramo que el de respaldo: empieza al asomar por abajo y termina arriba de media pantalla.
+     Se queda con el respaldo (abajo, en frame) si el navegador no lo tiene, si el bloque vive dentro
+     de un contenedor con su propio scroll (overflow hidden/auto: la línea de tiempo nunca avanzaría)
+     o si está tan abajo que la página se acaba antes de completarlo. */
+  if (typeof ViewTimeline !== 'undefined') {
+    const raiz = document.documentElement, vh = innerHeight, maxY = raiz.scrollHeight - vh;
+    const scrollPropio = el => {
+      for (let n = el.parentElement; n && n !== document.body && n !== raiz; n = n.parentElement) {
+        const o = getComputedStyle(n);
+        if (/hidden|auto|scroll/.test(o.overflowX + o.overflowY)) return true;
+      }
+      return false;
+    };
+    for (const it of items) {
+      if (!it.anim) continue;
+      const fin = .68 + it.span * .08 + it.d * .3;   // en altos de pantalla desde que asoma
+      if (it.top - vh + fin * vh > maxY - vh * .15 || scrollPropio(it.el)) continue;
+      it.anim.cancel();
+      // 'backwards': al terminar se suelta (el último cuadro es el bloque en su lugar) y el hover vuelve a funcionar
+      it.anim = it.el.animate(cuadros(DESDE[it.nombre]), {
+        fill: 'backwards', timeline: new ViewTimeline({ subject: it.el }),
+        rangeStart: `cover ${(it.d * 30).toFixed(1)}vh`, rangeEnd: `cover ${(fin * 100).toFixed(1)}vh`,
+      });
+      it.nativo = true;
+    }
+  }
+
   const ro = new ResizeObserver(measure);
   ro.observe(document.body);
   addEventListener('load', measure);
@@ -113,6 +143,7 @@ export function initScrollFx(registros) {
     const ticketTops = tickets.map(t => t.getBoundingClientRect().top);
     const maxY = document.documentElement.scrollHeight - vh;
     for (const it of items) {
+      if (it.nativo) continue;   // lo mueve el navegador
       /* Sigue al scroll: empieza cuando el bloque asoma por abajo (95 % de la pantalla) y termina
          a media pantalla (45 %). El retraso recorre el tramo un poco hacia abajo, en escalera.
          Si la página se acaba antes, el tramo se acorta para terminar justo al final. */
