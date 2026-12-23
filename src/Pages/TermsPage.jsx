@@ -23,7 +23,7 @@ export default function TermsPage() {
           </ul>
           <h4>2. Acceso y Seguridad de la Cuenta</h4>
           <p>
-            <strong>Credenciales:</strong>{" "}El acceso al Portal requiere de un nombre de usuario y contraseña proporcionados por el Colegio. Estas credenciales son de uso personal, confidencial e intransferible.<br />{" "}<strong>Responsabilidad:</strong>{" "}El Usuario es el único responsable de mantener la confidencialidad de sus credenciales. Cualquier acción realizada dentro del Portal utilizando su cuenta será responsabilidad exclusiva del Usuario (padre, madre o tutor legal).<br />{" "}<strong>Notificación de vulnerabilidad:</strong>{" "}Si el Usuario sospecha que su contraseña ha sido comprometida o que existe un uso no autorizado de su cuenta, deberá notificarlo inmediatamente al Colegio a través del correo:{" "}<strong>soporte@eskolaria.com</strong>.
+            <strong>Credenciales:</strong>{" "}El acceso al Portal requiere de un nombre de usuario y contraseña proporcionados por el Colegio. Estas credenciales son de uso personal, confidencial e intransferible.<br />{" "}<strong>Responsabilidad:</strong>{" "}El Usuario es el único responsable de mantener la confidencialidad de sus credenciales. Cualquier acción realizada dentro del Portal utilizando su cuenta será responsabilidad exclusiva del Usuario (padre, madre o tutor legal).<br />{" "}<strong>Notificación de vulnerabilidad:</strong>{" "}Si el Usuario sospecha que su contraseña ha sido comprometida o que existe un uso no autorizado de su cuenta, deberá notificarlo inmediatamente al Colegio a través del correo:{" "}<strong>hola@eskolaria.com</strong>.
           </p>
           <h4>3. Privacidad y Protección de Datos Personales</h4>
           <p>
@@ -74,7 +74,7 @@ export default function TermsPage() {
             <h5>Contacto:</h5>
             <p>Para dudas o aclaraciones sobre el uso del Portal, por favor comuníquese a:</p>
             <p>
-              <strong>Teléfono:</strong>{" "}+52 554 814 4255<br />{" "}<strong>Correo Electrónico:</strong>{" "}contacto@eskolaria.com<br />{" "}<strong>Dirección:</strong>{" "}Calle Gonzalez Ortega Sur 477 Colonia Centro, CP 27000, Torreón, Coahuila.
+              <strong>Teléfono:</strong>{" "}+52 554 814 4255<br />{" "}<strong>Correo Electrónico:</strong>{" "}hola@eskolaria.com<br />{" "}<strong>Dirección:</strong>{" "}Calle Gonzalez Ortega Sur 477 Colonia Centro, CP 27000, Torreón, Coahuila.
             </p>
           </div>
         </article>

@@ -51,7 +51,7 @@ export default function PrivacyPage() {
             </li>
           </ol>
           <p>
-            Si usted no desea que los datos sean tratados para las finalidades secundarias, puede manifestar su negativa enviando un correo a{" "}<strong>contacto@eskolaria.com</strong>.
+            Si usted no desea que los datos sean tratados para las finalidades secundarias, puede manifestar su negativa enviando un correo a{" "}<strong>hola@eskolaria.com</strong>.
           </p>
           <h4>3. Transferencia de datos personales</h4>
           <p>

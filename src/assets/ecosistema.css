@@ -61,10 +61,10 @@
   .eco-txt{position:relative;padding:14px 96px 16px 16px}
 }
 .eco:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.eco b{display:block;margin-top:2px;font-weight:350;font-size:clamp(30px,2.4vw,36px);line-height:.95;letter-spacing:-.045em;color:var(--ink)}
+.eco b{display:block;margin-top:2px;font-weight:350;font-size:clamp(28px,2.2vw,32px);line-height:.95;letter-spacing:-.045em;color:var(--ink)}
 .eco b i{font-style:normal;color:var(--c);display:inline-block;transition:transform .6s var(--ease)}
 .eco:hover b i{transform:translateY(-.18em) scale(1.3)}
-.eco p{margin-top:6px;max-width:40ch;font-size:14px;line-height:1.35;color:var(--ink-2);text-wrap:pretty}
+.eco p{margin-top:6px;max-width:none;font-size:14px;line-height:1.35;color:var(--ink-2);text-wrap:pretty}
 
 /* responsivo */
 @media (max-width:960px){
