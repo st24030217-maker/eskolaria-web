@@ -56,8 +56,12 @@
   .eco:hover .eco-nom,.eco:focus-visible .eco-nom{opacity:0}
   .eco:hover .eco-txt,.eco:focus-visible .eco-txt{opacity:1;transform:none;transition-delay:.18s}
 }
-/* sin mouse (celular, tableta): va directo la explicación, con la altura que necesita */
-@media (hover:none){.eco-logo{display:none}.eco-pie{height:auto}.eco-txt{position:relative;padding:14px 16px 16px}}
+/* sin mouse (celular, tableta): va directo la explicación, con el círculo asomándose a la derecha */
+@media (hover:none){
+  .eco-pie{height:auto;min-height:104px}
+  .eco-nom{display:none}
+  .eco-txt{position:relative;padding:14px 96px 16px 16px}
+}
 .eco:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 .eco b{display:block;margin-top:2px;font-weight:350;font-size:clamp(30px,2.4vw,36px);line-height:.95;letter-spacing:-.045em;color:var(--ink)}
 .eco b i{font-style:normal;color:var(--c);display:inline-block;transition:transform .6s var(--ease)}
