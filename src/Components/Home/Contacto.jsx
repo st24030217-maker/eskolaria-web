@@ -2,22 +2,32 @@ import { useEffect, useState } from 'react';
 
 const CORREO = 'hola@eskolaria.com';
 
-/* Contacto sin servidor (vive en contacto.html): el formulario abre el correo con el mensaje listo.
-   plan llega de planes.html (?plan=…) cuando alguien elige uno. */
+/* Contacto (vive en contacto.html): el formulario se manda a /api/contacto (función de Vercel con SMTP)
+   y llega a hola@eskolaria.com. plan llega de planes.html (?plan=…) cuando alguien elige uno. */
 export default function Contacto({ plan }) {
   const [mensaje, setMensaje] = useState('');
-  const [enviado, setEnviado] = useState('');
+  const [estado, setEstado] = useState('');      // '', 'enviando', 'ok' o 'error'
+  const [aviso, setAviso] = useState('');
 
   useEffect(() => {
     if (plan) setMensaje(m => m || `Hola, me interesa el plan ${plan}. ¿Me pueden dar más información?`);
   }, [plan]);
 
-  const enviar = e => {
+  const enviar = async e => {
     e.preventDefault();
-    const f = e.currentTarget, nombre = f.elements.name.value.trim(), email = f.elements.email.value.trim();
-    const cuerpo = `${mensaje.trim()}\n\n${nombre}\n${email}`;
-    location.href = `mailto:${CORREO}?subject=${encodeURIComponent(`Mensaje de ${nombre} desde eskolaria.com`)}&body=${encodeURIComponent(cuerpo)}`;
-    setEnviado('Se abrió tu correo con el mensaje listo para enviar.');
+    if (estado === 'enviando') return;
+    const f = e.currentTarget;
+    const datos = { nombre: f.elements.name.value.trim(), email: f.elements.email.value.trim(), mensaje: mensaje.trim(), web: f.elements.web.value };
+    setEstado('enviando'); setAviso('Enviando tu mensaje…');
+    try {
+      const r = await fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || '');
+      f.reset(); setMensaje('');
+      setEstado('ok'); setAviso('¡Listo! Recibimos tu mensaje y te respondemos pronto.');
+    } catch (err) {
+      setEstado('error'); setAviso(err.message || `No se pudo enviar. Escríbenos a ${CORREO}.`);
+    }
   };
 
   return (
@@ -59,8 +69,10 @@ export default function Contacto({ plan }) {
               Escribe tu mensaje
               <textarea name="message" placeholder="Cuéntanos en qué te podemos ayudar" required value={mensaje} onChange={e => setMensaje(e.target.value)} />
             </label>
-            <button type="submit" className="btn">Manda tu mensaje <span className="arr">→</span></button>
-            <span className="sent" aria-live="polite">{enviado}</span>
+            {/* campo trampa para bots: oculto a las personas */}
+            <input type="text" name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+            <button type="submit" className="btn" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : <>Manda tu mensaje <span className="arr">→</span></>}</button>
+            <span className="sent" aria-live="polite">{aviso}{estado === 'error' && <> <a href={'mailto:' + CORREO}>Abrir correo</a></>}</span>
           </form>
         </div>
       </div>
