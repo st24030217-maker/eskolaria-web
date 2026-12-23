@@ -22,16 +22,23 @@
    y los aparatos que deben irse se quedaban encima del texto. El giro sale igual con la perspectiva del escenario. */
 .rec-dev{position:absolute;left:50%;top:50%;z-index:var(--z,1);
   --gx:0;--gk:1;--gy:0;--gs:1;
-  transform:translate(-50%,-50%) translate(calc((var(--x,0) - var(--gx)) * var(--gk) * 1cqw), calc((var(--y,0) + var(--gy)) * 1cqh))
+  transform:translate(-50%,-50%) translate(calc((var(--x,0) - var(--gx)) * var(--gk) * 1cqw), calc((var(--y,0) + var(--gy)) * 1cqh + var(--dy,0px)))
     scale(calc(var(--k,1) * var(--gs))) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
   opacity:var(--o,1);filter:var(--bf,none);will-change:transform,opacity;
-  transition:transform 1.4s cubic-bezier(.65,0,.25,1) var(--t,0s),opacity 1s ease var(--t,0s),filter 1s ease var(--t,0s)}
+  transition:transform 1.4s cubic-bezier(.65,0,.25,1) var(--t,0s),opacity 1s ease var(--t,0s),filter 1s ease var(--t,0s),--fa 1.4s cubic-bezier(.65,0,.25,1) var(--t,0s)}
 .rec-flota{animation:rec-flota 7s ease-in-out infinite}
-.rec-tab .rec-flota{animation-delay:-2.3s}
-.rec-cel .rec-flota{animation-delay:-4.6s}
-@keyframes rec-flota{50%{translate:0 -1.2cqh}}
+/* los tres flotan al mismo tiempo y, con --fa (escala del aparato del frente ÷ la propia), la misma
+   distancia en pantalla aunque vayan a otra escala: así los de al lado no se despegan del piso */
+@property --fa{syntax:"<number>";inherits:true;initial-value:1}
+@keyframes rec-flota{50%{translate:0 calc(-1.2cqh * var(--fa,1))}}
 
-.rec-lap{width:calc(900px * var(--s,.8))}
+/* altos sin escalar de cada aparato, para pararlos al ras del de enfrente:
+   laptop .653 × ancho (--lw × --s; tapa 16:10 con marco) + --lb de base; iPad 600 × --s; celular 560 × --s.
+   El de al lado usa la misma --y que el del frente y --dy baja su centro la diferencia de medias alturas. */
+.rec-stage{--lw:900;--lb:16px;
+  --hl:calc(.653px * var(--lw) * var(--s,.8) + var(--lb));--ht:calc(600px * var(--s,.8));--hc:calc(560px * var(--s,.8))}
+@media (max-width:640px){.rec-stage{--lb:10px}}
+.rec-lap{width:calc(var(--lw) * 1px * var(--s,.8))}
 .rec-tab-caja{width:calc(420px * var(--s,.8));height:calc(600px * var(--s,.8))}
 .rec-cel-caja{position:relative;width:calc(260px * var(--s,.8));height:calc(560px * var(--s,.8))}
 .rec-cel .lock-cuerpo{animation:none}
@@ -52,32 +59,35 @@
 /* entrada (fase de Recorrido.jsx):
    fuera → la laptop sube de frente con la pantalla apagada y enciende con el isotipo →
    .abierta: aparece la plataforma y entran el iPad y el celular */
-.rec-stage:not(.listo) .rec-lap{--y:14;--rx:16deg;--k:.74;--o:0;--bf:blur(12px)}
-.rec-stage.listo:not(.abierta) .rec-lap{--y:5;--rx:4deg;--k:.8}
-.rec-stage:not(.abierta) .rec-tab{--x:-70;--ry:60deg;--o:0;--bf:blur(8px)}
-.rec-stage:not(.abierta) .rec-cel{--x:90;--ry:-60deg;--o:0;--bf:blur(8px)}
+.rec-stage:not(.listo) .rec-lap{--y:14;--k:.74;--o:0;--bf:blur(12px)}
+.rec-stage.listo:not(.abierta) .rec-lap{--y:5;--k:.8}
+.rec-stage:not(.abierta) .rec-tab{--x:-70;--o:0;--bf:blur(8px)}
+.rec-stage:not(.abierta) .rec-cel{--x:90;--o:0;--bf:blur(8px)}
 .rec-stage.abierta[data-c="0"] .rec-lap{transition-duration:1.6s}
 .rec-stage.abierta[data-c="0"] .rec-tab{--t:.75s}
 .rec-stage.abierta[data-c="0"] .rec-cel{--t:.95s}
 
-/* 0 · portada: los tres juntos a la derecha del título; el iPad va encima de la laptop */
+/* 0 · portada: los tres juntos a la derecha del título, de frente y parados al ras de la base de la laptop;
+   el iPad va encima de la laptop por la izquierda y el celular por la derecha */
 [data-c="0"] .rec-lap{--x:24;--y:3;--k:.82;--z:1}
-[data-c="0"] .rec-tab{--x:6;--y:8;--k:.54;--ry:24deg;--z:2}
-[data-c="0"] .rec-cel{--x:41;--y:12;--k:.6;--ry:-16deg;--z:3}
+[data-c="0"] .rec-tab{--x:6;--y:3;--k:.54;--z:2;--fa:calc(.82 / .54);--dy:calc(var(--gs) * (var(--hl) * .82 - var(--ht) * .54) / 2)}
+[data-c="0"] .rec-cel{--x:39;--y:3;--k:.6;--z:3;--fa:calc(.82 / .6);--dy:calc(var(--gs) * (var(--hl) * .82 - var(--hc) * .6) / 2)}
 /* 1 · avisos: el celular al frente; los otros se van difuminados */
-[data-c="1"] .rec-cel{--x:22;--y:1;--k:1.22;--ry:-10deg;--z:3}
+[data-c="1"] .rec-cel{--x:22;--y:1;--k:1.22;--z:3}
 [data-c="1"] .rec-lap{--x:80;--y:10;--k:.6;--o:0;--bf:blur(10px)}
-[data-c="1"] .rec-tab{--x:-45;--y:10;--k:.5;--ry:40deg;--o:0;--bf:blur(10px)}
-/* 2 · calificaciones: el iPad al frente y el celular a un lado */
-[data-c="2"] .rec-tab{--x:19;--y:1;--k:1.18;--ry:-8deg;--z:2}
-[data-c="2"] .rec-cel{--x:43;--y:15;--k:.6;--ry:-16deg;--z:3}
+[data-c="1"] .rec-tab{--x:-45;--y:10;--k:.5;--o:0;--bf:blur(10px)}
+/* 2 · calificaciones: el iPad al frente y el celular encima de su orilla derecha, al ras de su base
+   (antes iba suelto y se encimaba con los puntos de los pasos) */
+[data-c="2"] .rec-tab{--x:19;--y:1;--k:1.18;--z:2}
+[data-c="2"] .rec-cel{--x:36;--y:1;--k:.6;--z:3;--fa:calc(1.18 / .6);--dy:calc(var(--gs) * (var(--ht) * 1.18 - var(--hc) * .6) / 2)}
 [data-c="2"] .rec-lap{--x:85;--y:8;--k:.6;--o:0;--bf:blur(10px)}
-/* 3 · la escuela: la laptop al frente */
-[data-c="3"] .rec-lap{--x:25;--y:2;--k:.92;--z:2}
-[data-c="3"] .rec-cel{--x:44;--y:13;--k:.68;--ry:-14deg;--z:3}
-[data-c="3"] .rec-tab{--x:-50;--y:8;--k:.5;--ry:40deg;--o:0;--bf:blur(10px)}
+/* 3 · la escuela: la laptop al frente (un poco más chica: a .92 se cortaba por la derecha) y el
+   celular encima de su esquina derecha, al ras de su base */
+[data-c="3"] .rec-lap{--x:22;--y:2;--k:.84;--z:2}
+[data-c="3"] .rec-cel{--x:40;--y:2;--k:.64;--z:3;--fa:calc(.84 / .64);--dy:calc(var(--gs) * (var(--hl) * .84 - var(--hc) * .64) / 2)}
+[data-c="3"] .rec-tab{--x:-50;--y:8;--k:.5;--o:0;--bf:blur(10px)}
 /* 4 · cierre: los tres se juntan al centro y se difuminan; queda el logo y "Todo conectado." */
-[data-c="4"] .rec-dev{--x:0;--y:4;--k:.45;--ry:0deg;--o:0;--bf:blur(24px)}
+[data-c="4"] .rec-dev{--x:0;--y:4;--k:.45;--o:0;--bf:blur(24px)}
 [data-c="4"] .rec-halo{--hx:0;scale:1.4}
 [data-c="1"] .rec-halo{--hx:22}
 [data-c="2"] .rec-halo{--hx:19}
@@ -156,7 +166,7 @@
   .rec-puntos{right:10px}
   /* los aparatos van en la mitad de abajo: su grupo se recorre al centro y se achica */
   .rec-dev{--gx:20;--gy:16;--gs:.78;--gk:1.55}
-  .rec-lap{width:calc(540px * var(--s,.8))}
+  .rec-stage{--lw:540}
   .rec-halo{display:none}
 }
 
