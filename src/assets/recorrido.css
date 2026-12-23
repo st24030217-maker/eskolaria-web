@@ -18,7 +18,9 @@
   transition:translate 1.4s cubic-bezier(.65,0,.25,1)}
 
 /* ===== aparatos: centrados en el escenario y movidos por sus variables ===== */
-.rec-dev{position:absolute;left:50%;top:50%;z-index:var(--z,1);transform-style:preserve-3d;
+/* sin transform-style:preserve-3d: en Safari/iPad (WebKit) hace que se ignoren la opacidad y el desenfoque,
+   y los aparatos que deben irse se quedaban encima del texto. El giro sale igual con la perspectiva del escenario. */
+.rec-dev{position:absolute;left:50%;top:50%;z-index:var(--z,1);
   --gx:0;--gk:1;--gy:0;--gs:1;
   transform:translate(-50%,-50%) translate(calc((var(--x,0) - var(--gx)) * var(--gk) * 1cqw), calc((var(--y,0) + var(--gy)) * 1cqh))
     scale(calc(var(--k,1) * var(--gs))) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
@@ -131,6 +133,13 @@
 @keyframes rec-llena{from{scale:1 0}to{scale:1 1}}
 .rec-puntos button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
+/* iPad horizontal y laptops chicas: los aparatos miden lo mismo que en 1440 y se salían por la derecha,
+   encima de los puntos; aquí se achican y se recorren un poco a la izquierda */
+@media (min-width:981px) and (max-width:1366px){
+  .rec-dev{--gs:.82;--gx:4}
+  .rec-puntos{right:14px}
+}
+
 @media (max-width:980px){
   .rec-texto{top:calc(96px + 1cqh);left:22px;right:22px;width:auto;translate:none;gap:14px}
   .rec-texto.sale{animation-name:rec-sale-m}
@@ -142,6 +151,8 @@
   .rec-h{font-size:clamp(32px,9vw,48px)}
   .rec-p{font-size:16px}
   .rec-stage[data-c="0"] .rec-p{display:none}
+  /* en tableta sí cabe la frase de la portada, y llena el hueco entre los botones y los aparatos */
+  @media (min-width:600px){.rec-stage[data-c="0"] .rec-p{display:block}}
   .rec-puntos{right:10px}
   /* los aparatos van en la mitad de abajo: su grupo se recorre al centro y se achica */
   .rec-dev{--gx:20;--gy:16;--gs:.78;--gk:1.55}
