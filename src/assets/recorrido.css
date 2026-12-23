@@ -169,6 +169,12 @@
   .rec-stage{--lw:540}
   .rec-halo{display:none}
 }
+/* tableta vertical: con los valores del celular los aparatos quedaban chicos, separados y muy abajo;
+   aquí van más grandes, más juntos (encimados como en escritorio) y más arriba.
+   Desde 820px: abajo de eso Recorrido.jsx ya calcula un --s más grande y no hace falta */
+@media (min-width:820px) and (max-width:980px){
+  .rec-dev{--gs:1.05;--gk:1.2;--gy:12}
+}
 
 /* modo ligero (movimiento.js): mismos tiempos, sin desenfoques ni flotado, que es lo que entrecorta en equipos lentos */
 html.ligero .rec-dev{filter:none!important}
