@@ -221,23 +221,14 @@ h1{margin-top:18px;font-weight:300;font-size:clamp(46px,6.6vw,104px);line-height
     ctx.globalAlpha = 1;
   }
 
-  /* ── entradas: glitch y subida ── */
-  const GLITCH = [
-    { offset: 0, opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-.05em)', textShadow: '-.12em 0 0 rgba(255,7,66,.8), .07em 0 0 rgba(0,55,70,.25)' },
-    { offset: .3, opacity: 1, clipPath: 'inset(0 38% 0 0)', transform: 'translateX(.035em)', textShadow: '.09em 0 0 rgba(255,7,66,.65), -.05em 0 0 rgba(0,55,70,.3)' },
-    { offset: .55, opacity: .8, clipPath: 'inset(0 0 0 0)', transform: 'translateX(-.018em)', textShadow: '-.045em 0 0 rgba(255,7,66,.55), .025em 0 0 rgba(0,55,70,.2)' },
-    { offset: .78, opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'translateX(.008em)', textShadow: '.015em 0 0 rgba(255,7,66,.35), 0 0 0 rgba(0,55,70,0)' },
-    { offset: 1, opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'none', textShadow: '0 0 0 rgba(255,7,66,0), 0 0 0 rgba(0,55,70,0)' }
-  ];
+  /* ── entradas: suben suave ── */
   const quita = el => () => el.classList.remove('ent', 'pre');
-  const glitch = (el, delay = 0) => { const a = el.animate(GLITCH, { duration: 900, delay, easing: 'steps(14, end)', fill: 'backwards' }); a.onfinish = quita(el); return a; };
   const sube = (el, delay, dur, dy) => { const a = el.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: dur, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); a.onfinish = quita(el); return a; };
 
-  let introLista = RM;
   if (!RM) {
     sube(logo, 0, 700, 8);
     sube($('.over'), 150, 700, 10);
-    lines.forEach((l, i) => { const a = glitch(l, 260 + i * 130); if (i === lines.length - 1) a.addEventListener('finish', () => { introLista = true; }); });
+    lines.forEach((l, i) => sube(l, 260 + i * 130, 900, 22));
     sube($('.lede'), 900, 800, 14);
     // el cierre aparece cuando llega a la pantalla
     const io = new IntersectionObserver(es => es.forEach(en => {
@@ -268,16 +259,6 @@ h1{margin-top:18px;font-weight:300;font-size:clamp(46px,6.6vw,104px);line-height
     const k = clamp((.95 - e) / .42);
     copy.style.opacity = k > 0 ? (1 - k).toFixed(3) : '';
     copy.style.transform = k > 0 ? `translateY(${(-5 * k).toFixed(2)}vh)` : '';
-    if (introLista) {
-      const j = k > 0 && k < 1 ? (((Math.floor(k * 16) * 9301 + 49297) % 233280) / 233280 - .5) : 0;
-      lines.forEach((l, i) => {
-        if (k <= 0) { l.style.transform = l.style.textShadow = l.style.clipPath = ''; return; }
-        const o = j * .09 * (i % 2 ? -1 : 1);
-        l.style.transform = `translateX(${o.toFixed(4)}em)`;
-        l.style.textShadow = `${(-1.6 * o).toFixed(4)}em 0 0 rgba(255,7,66,${(.7 * k + .15).toFixed(3)}), ${(.8 * o).toFixed(4)}em 0 0 rgba(0,55,70,.25)`;
-        l.style.clipPath = `inset(0 ${(k * k * 100).toFixed(2)}% 0 0)`;
-      });
-    }
     const nf = 1 - clamp((.85 - e) / .4);
     logo.style.opacity = nf < 1 ? nf.toFixed(3) : '';
     baja.style.opacity = (.3 * clamp((1.18 - e) < .02 ? 1 : 1 - (1.18 - e) / .08)).toFixed(3);
